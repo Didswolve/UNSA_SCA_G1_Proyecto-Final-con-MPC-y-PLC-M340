@@ -1,0 +1,49 @@
+﻿Coherencia f_term vs balances_bomba_integrada: 0.000e+00
+Qfer maximo del lote nominal: 29.31 W a las 55.4 h
+
+=== MADURACION ===
+Equilibrio: Tb=-1.50 C, Tg=-20.00 C, Te=-22.48 C, Qfer=0.00 W
+Entradas:   alpha=0.0039, P=108.69 W (21.5 % de Pnom)
+Polos (1/s): [-7.658e-06 -2.669e-05 -0.00516]
+Constantes de tiempo (h): [36.27 10.41 0.05383]
+Ganancia estatica G0 [Tb;Tg] por [alpha, P(W)]:
+   1.0e+03 *
+
+   -1.8573   -0.0001
+    1.2725   -0.0002
+
+rank ctrb=3, rank obsv(Tb,Tg)=3, rank obsv(Tb)=3
+Validacion alpha +20%  : error relativo 6.29e-02 | dTb=-0.6351 C, dTg=0.8326 C a 12 h
+Validacion P +25 W     : error relativo 3.60e-02 | dTb=-0.3610 C, dTg=-2.6850 C a 12 h
+
+=== FERMENTACION ===
+Equilibrio: Tb=13.00 C, Tg=-20.00 C, Te=-22.42 C, Qfer=29.31 W
+Entradas:   alpha=0.0020, P=105.87 W (20.9 % de Pnom)
+Polos (1/s): [-2.25e-05 -1.394e-05 -0.005155]
+Constantes de tiempo (h): [12.35 19.93 0.05389]
+Ganancia estatica G0 [Tb;Tg] por [alpha, P(W)]:
+   1.0e+03 *
+
+   -2.1468   -0.0000
+    4.1921   -0.0002
+
+rank ctrb=3, rank obsv(Tb,Tg)=3, rank obsv(Tb)=3
+Validacion alpha +20%  : error relativo 3.38e-02 | dTb=-0.5730 C, dTg=0.9453 C a 12 h
+Validacion P +25 W     : error relativo 3.70e-02 | dTb=-0.1830 C, dTg=-2.9062 C a 12 h
+
+Polos discretos |z| por Ts (fermentacion):
+  Ts=  30 s: [0.99933 0.99958 0.85673]
+  Ts=  60 s: [0.99865 0.99916 0.73398]
+  Ts= 120 s: [0.9973 0.99833 0.53872]
+  Ts= 300 s: [0.99327 0.99583 0.21302]
+  Ts= 600 s: [0.98659 0.99167 0.045376]
+
+cumple = 0
+   -0.0305         0
+    0.0485         0
+         0   -0.0001
+
+   -0.0550         0
+    0.0874         0
+         0   -0.0001
+

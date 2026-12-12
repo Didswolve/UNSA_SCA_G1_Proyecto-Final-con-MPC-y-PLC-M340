@@ -1,0 +1,38 @@
+# Configuración de banco y credenciales locales
+.env
+.env.*
+*.key
+*.pem
+**/*PLC_real*.STU
+**/*PLC_real*.ZEF
+**/*plc_real*.ZEF
+**/base_proyecto.ZEF
+**/*_real.ZEF
+**/*.bak
+
+# Archivos generados durante los ensayos
+*.asv
+*.slxc
+slprj/
+src/04b_mpc_bomba/resultados_mpc_hinf.mat
+src/06b_hil_bomba/repeticion_casos.csv
+src/06b_hil_bomba/resultado_*.mat
+src/06b_hil_bomba/resultado_*.png
+src/07_factory_io/resultado*.mat
+
+# Entorno y archivos auxiliares
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+Thumbs.db
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.lof
+*.lot
+informe/Informe_MPC_M340_UNSA.pdf

@@ -1,0 +1,14 @@
+\documentclass[border=3pt]{standalone}\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,tikz}\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\definecolor{azulA}{HTML}{102C57}\definecolor{azulB}{HTML}{235894}\definecolor{azulC}{HTML}{377DC3}\definecolor{gris}{HTML}{647382}\definecolor{borde}{HTML}{BED4EB}\definecolor{fondo}{HTML}{EEF4FC}
+\tikzset{c/.style={draw=azulC,fill=fondo,line width=.8pt,align=center,minimum height=1.2cm,font=\small},k/.style={c,draw=azulA,line width=1.2pt},
+q/.style={-{Latex[length=2.2mm]},line width=1.1pt,azulA},l/.style={line width=1.1pt,azulA},s/.style={-{Latex[length=2mm]},dashed,line width=.8pt,azulB},sl/.style={dashed,line width=.8pt,azulB},
+e/.style={font=\footnotesize,align=center},su/.style={draw=azulA,circle,line width=.9pt,fill=white,minimum size=5.5mm,inner sep=0},
+ins/.style={draw=azulA,circle,line width=.9pt,fill=white,minimum size=9mm,inner sep=0,font=\scriptsize,align=center},ro/.style={k,diamond,aspect=2.1,inner sep=1pt,font=\footnotesize},
+es/.style={k,rounded corners=8pt,minimum height=1.6cm,minimum width=2.9cm}}
+\begin{document}\begin{tikzpicture}
+\node[es] (e0) at (0,0) {\textbf{0}\\Reposo}; \node[es] (e1) at (5.2,0) {\textbf{1}\\Fermentaci\'on\\13 $^\circ$C}; \node[es] (e2) at (10.6,0) {\textbf{2}\\Descenso\\24 h};
+\node[es] (e3) at (10.6,-3.6) {\textbf{3}\\Mantenimiento\\$-1{,}5$ $^\circ$C}; \node[es] (e4) at (5.2,-3.6) {\textbf{4}\\Lote terminado}; \node[es,draw=azulB,dashed] (e5) at (0,-3.6) {\textbf{5}\\Fallo: salidas a 0};
+\draw[q] (e0)-- node[above,e]{marcha y\\$K=0$} (e1); \draw[q] (e1)-- node[above,e]{$t\ge120$ h y\\sin az\'ucar} (e2); \draw[q] (e2)-- node[right,e]{24 h} (e3); \draw[q] (e3)-- node[above,e]{$t=240$ h} (e4);
+\draw[s] (e1.south west) -- node[right,e,pos=.45]{\ fallo en 1, 2 o 3} (e5.north east);
+\draw[s] (e1.north) -- ++(0,.75) -| node[pos=.25,above,e]{paro en 1, 2 o 3} (e0.north);
+\end{tikzpicture}\end{document}

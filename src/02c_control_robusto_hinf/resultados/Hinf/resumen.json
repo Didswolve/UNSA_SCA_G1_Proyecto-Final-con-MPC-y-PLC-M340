@@ -1,0 +1,165 @@
+{
+  "escenarios": [
+    {
+      "caso": 1,
+      "error_Tb_C": 9.43091517784378E-5,
+      "error_Tg_C": 0.36802453001287461,
+      "error_Tg_ultimas6h_C": 0.013772771542498674,
+      "Tb_final_C": -1.5000000001878429,
+      "Tg_min_C": -20.368024530012875,
+      "Tg_max_C": -19.822756228082195,
+      "Pmin_W": 77.876009007941178,
+      "Pmax_W": 191.00882587258224,
+      "dPmax_Ws": 0.24281123049743486,
+      "porcentaje_saturacion": 0,
+      "residuo_energia_J": 6.05359673500061E-8,
+      "IAE_glicol_Kh": 13.612279363272444,
+      "criterios": {
+        "finitos": true,
+        "concentraciones": true,
+        "seguimiento_cerveza": true,
+        "seguimiento_glicol": true,
+        "regimen_final": true,
+        "final_cerveza": true,
+        "potencia": true,
+        "energia": true,
+        "chaqueta": true
+      },
+      "cumple": true
+    },
+    {
+      "caso": 2,
+      "error_Tb_C": 0.10246115512638276,
+      "error_Tg_C": 0.55964737262016939,
+      "error_Tg_ultimas6h_C": 0.011847908616207548,
+      "Tb_final_C": -1.5000000002883209,
+      "Tg_min_C": -20.368024530012875,
+      "Tg_max_C": -19.524005363089117,
+      "Pmin_W": 0,
+      "Pmax_W": 285.85481577226091,
+      "dPmax_Ws": 1,
+      "porcentaje_saturacion": 0.02083260997882018,
+      "residuo_energia_J": 5.3085386753082275E-8,
+      "IAE_glicol_Kh": 21.047578655849964,
+      "criterios": {
+        "finitos": true,
+        "concentraciones": true,
+        "seguimiento_cerveza": true,
+        "seguimiento_glicol": true,
+        "regimen_final": true,
+        "final_cerveza": true,
+        "potencia": true,
+        "energia": true,
+        "chaqueta": true
+      },
+      "cumple": true
+    },
+    {
+      "caso": 3,
+      "error_Tb_C": 9.5785013097371419E-5,
+      "error_Tg_C": 0.37573980849930066,
+      "error_Tg_ultimas6h_C": 0.017863904322819479,
+      "Tb_final_C": -1.4999999731416447,
+      "Tg_min_C": -20.3757398084993,
+      "Tg_max_C": -19.784876161796571,
+      "Pmin_W": 53.246106476658923,
+      "Pmax_W": 239.14791876741103,
+      "dPmax_Ws": 0.70853909584747377,
+      "porcentaje_saturacion": 0,
+      "residuo_energia_J": 4.6566128730773926E-8,
+      "IAE_glicol_Kh": 13.696853940812062,
+      "criterios": {
+        "finitos": true,
+        "concentraciones": true,
+        "seguimiento_cerveza": true,
+        "seguimiento_glicol": true,
+        "regimen_final": true,
+        "final_cerveza": true,
+        "potencia": true,
+        "energia": true,
+        "chaqueta": true
+      },
+      "cumple": true
+    },
+    {
+      "caso": 4,
+      "error_Tb_C": 0.0001115895561920599,
+      "error_Tg_C": 0.79980398560305233,
+      "error_Tg_ultimas6h_C": 0.00084526314194022234,
+      "Tb_final_C": -1.5000000007130043,
+      "Tg_min_C": -20.30813939434433,
+      "Tg_max_C": -19.200196014396948,
+      "Pmin_W": 148.43472432317083,
+      "Pmax_W": 451.90304820126227,
+      "dPmax_Ws": 0.49313414593288862,
+      "porcentaje_saturacion": 0,
+      "residuo_energia_J": 4.5147316996008158E-8,
+      "IAE_glicol_Kh": 16.157431651996717,
+      "criterios": {
+        "finitos": true,
+        "concentraciones": true,
+        "seguimiento_cerveza": true,
+        "seguimiento_glicol": true,
+        "regimen_final": true,
+        "final_cerveza": true,
+        "potencia": true,
+        "energia": true,
+        "chaqueta": true
+      },
+      "cumple": true
+    },
+    {
+      "caso": 5,
+      "error_Tb_C": 0.0664382721810739,
+      "error_Tg_C": 0.59019466772799234,
+      "error_Tg_ultimas6h_C": 0.092023749293932866,
+      "Tb_final_C": -1.4670796485746607,
+      "Tg_min_C": -20.322243357988437,
+      "Tg_max_C": -19.409805332272008,
+      "Pmin_W": 48.431177454797563,
+      "Pmax_W": 347.24256745672852,
+      "dPmax_Ws": 0.55364736073645138,
+      "porcentaje_saturacion": 0,
+      "residuo_energia_J": 8.541974239051342E-8,
+      "IAE_glicol_Kh": 26.371288416665752,
+      "criterios": {
+        "finitos": true,
+        "concentraciones": true,
+        "seguimiento_cerveza": true,
+        "seguimiento_glicol": true,
+        "regimen_final": true,
+        "final_cerveza": true,
+        "potencia": true,
+        "energia": true,
+        "chaqueta": true
+      },
+      "cumple": true
+    }
+  ],
+  "refinamiento": {
+    "error_Tb_C": 7.5011661548884945E-8,
+    "error_Tg_C": 0.00084546178758770907,
+    "error_Te_K": 0.00645687428442443,
+    "cumple": true
+  },
+  "equivalencia": [
+    {
+      "caso": 1,
+      "error_estados": 0,
+      "error_mandos": 0,
+      "cumple": true
+    },
+    {
+      "caso": 5,
+      "error_estados": 0,
+      "error_mandos": 0,
+      "cumple": true
+    }
+  ],
+  "gamma": 0.78253451830630172,
+  "margen_robusto_lineal_inferior": 1.317948199935415,
+  "cumple_desempeno_robusto_lineal": false,
+  "garantia_variacion_temporal_arbitraria": false,
+  "validacion_fisica": false,
+  "cumple_pruebas": true
+}

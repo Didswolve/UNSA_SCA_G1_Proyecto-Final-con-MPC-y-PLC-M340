@@ -1,0 +1,25 @@
+\documentclass[border=3pt]{standalone}\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,tikz}\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\definecolor{azulA}{HTML}{102C57}\definecolor{azulB}{HTML}{235894}\definecolor{azulC}{HTML}{377DC3}\definecolor{gris}{HTML}{647382}\definecolor{borde}{HTML}{BED4EB}\definecolor{fondo}{HTML}{EEF4FC}
+\tikzset{c/.style={draw=azulC,fill=fondo,line width=.8pt,align=center,minimum height=1.2cm,font=\small},k/.style={c,draw=azulA,line width=1.2pt},
+q/.style={-{Latex[length=2.2mm]},line width=1.1pt,azulA},l/.style={line width=1.1pt,azulA},s/.style={-{Latex[length=2mm]},dashed,line width=.8pt,azulB},sl/.style={dashed,line width=.8pt,azulB},
+e/.style={font=\footnotesize,align=center},su/.style={draw=azulA,circle,line width=.9pt,fill=white,minimum size=5.5mm,inner sep=0},
+ins/.style={draw=azulA,circle,line width=.9pt,fill=white,minimum size=9mm,inner sep=0,font=\scriptsize,align=center},ro/.style={k,diamond,aspect=2.1,inner sep=1pt,font=\footnotesize},
+es/.style={k,rounded corners=8pt,minimum height=1.6cm,minimum width=2.9cm}}
+\begin{document}\begin{tikzpicture}
+\node[k,rounded corners=10pt,minimum width=3.2cm,minimum height=.8cm] (i) at (0,0) {Inicio del ciclo};
+\node[c,minimum width=4.4cm,minimum height=1.1cm] (p) at (0,-1.6) {Protecciones y etapa\\del lote};
+\node[ro] (n) at (0,-3.6) {?`Muestra\\nueva?};
+\node[c,minimum width=4.4cm,minimum height=1.1cm] (o) at (0,-5.6) {Referencia, observador\\y l\'imite de $Q_j$};
+\node[ro] (m) at (0,-7.6) {?`$K$ m\'ultiplo\\de 10?};
+\node[c,minimum width=4.4cm,minimum height=1.1cm] (f) at (0,-9.6) {Preparar el vector $f$\\y poner barridos a 0};
+\node[ro] (u) at (7,-1.6) {?`C\'alculo en\\curso?};
+\node[ro] (b) at (7,-3.6) {?`Barridos\\$<80$?};
+\node[k,minimum width=4.2cm,minimum height=1.1cm] (c) at (7,-5.6) {10 barridos del\\descenso de coordenadas};
+\node[ro] (t) at (7,-7.6) {?`Barridos\\$=80$?};
+\node[c,minimum width=4.2cm,minimum height=1.1cm] (h) at (7,-9.6) {H$_\infty$, mezcla $\alpha$, predicci\'on\\del observador y acuse};
+\node[k,rounded corners=10pt,minimum width=4.2cm,minimum height=.8cm] (z) at (7,-11.4) {Escribir salidas y terminar};
+\draw[q] (i)--(p); \draw[q] (p)--(n); \draw[q] (n)-- node[right,e]{s\'i} (o); \draw[q] (o)--(m); \draw[q] (m)-- node[right,e]{s\'i} (f);
+\draw[l] (n.east)-- node[above,e]{no} (3.3,-3.6); \draw[l] (m.east)-- node[above,e]{no} (3.3,-7.6); \draw[q] (f.east)-|(3.3,-1.6) -- (u); \draw[q] (u)-- node[right,e]{s\'i} (b); \draw[q] (u.east)-- node[above,e]{no} (11.1,-1.6) |- (z.east); \fill[azulA] (3.3,-7.6) circle (2pt) (3.3,-3.6) circle (2pt);
+\draw[q] (b)-- node[right,e]{s\'i} (c); \draw[q] (c)--(t); \draw[q] (t)-- node[right,e]{s\'i} (h); \draw[q] (h)--(z);
+\draw[l] (b.west) ; \draw[q] (b.east)-- node[above,e]{no} (10.2,-3.6) |- ([yshift=.0cm]h.east); \draw[q] (t.west)-- node[above,e,pos=.4]{no} (4.5,-7.6) |- (z.west);
+\end{tikzpicture}\end{document}

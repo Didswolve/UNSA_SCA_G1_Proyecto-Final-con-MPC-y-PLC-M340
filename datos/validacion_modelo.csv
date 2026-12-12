@@ -1,0 +1,9 @@
+punto,escalon,error_rel_pct,error_Tb_C,error_Tg_C
+maduracion,Qj +20%,0.2415,0.00023,0.00295
+maduracion,Qj -20%,0.1958,0.00014,0.00240
+maduracion,P +25 W,3.7438,0.00025,0.11896
+maduracion,P -25 W,3.9368,0.00033,0.13510
+fermentacion,Qj +20%,0.3988,0.00460,0.00244
+fermentacion,Qj -20%,0.3831,0.00443,0.00217
+fermentacion,P +25 W,3.7742,0.00011,0.12064
+fermentacion,P -25 W,3.9826,0.00013,0.13758

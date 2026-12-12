@@ -1,0 +1,4 @@
+Modelo de referencia Pilsen/lager v1.0.1 de Abad L. Aguilar M.
+01: cinco escenarios simulados de 360 h, paso de 0,25 h. Reimplementación de las ecuaciones y del objetivo de sim_fermentacion_maduracion_pilsen_PID_MPC_v3.m en Python/C con SciPy SLSQP en lugar de fmincon.
+02: ocho PNG originales del repositorio, incluidas tres figuras de Simulink. El archivo .slx y el script dependiente de out no se ejecutaron en este entorno.
+03: seis imágenes aportadas por el usuario.

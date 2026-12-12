@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<VariablesExchangeFile>
+  <fileHeader company="Schneider Automation" product="Control Expert V16.2" content="Variable source file" />
+  <contentHeader name="Fermentador_M340" version="0.0.1" />
+  <dataBlock>
+    <variables name="Marcha" typeName="EBOOL" topologicalAddress="%M100">
+      <comment>S1 marcha, 1 = pulsado</comment>
+    </variables>
+    <variables name="Paro" typeName="EBOOL" topologicalAddress="%M101">
+      <comment>S0 paro, 1 = peticion de paro</comment>
+    </variables>
+    <variables name="FinS" typeName="EBOOL" topologicalAddress="%M102">
+      <comment>SF1 fin biologico, S &lt;= 0.001 S0</comment>
+    </variables>
+    <variables name="FlujoOK" typeName="EBOOL" topologicalAddress="%M103">
+      <comment>FS1 caudal presente en la chaqueta</comment>
+    </variables>
+    <variables name="PermFrio" typeName="EBOOL" topologicalAddress="%M104">
+      <comment>Permiso de presion y grupo frigorifico</comment>
+    </variables>
+    <variables name="FbVent" typeName="EBOOL" topologicalAddress="%M105">
+      <comment>Auxiliar KM2 ventilador confirmado</comment>
+    </variables>
+    <variables name="FbBomba" typeName="EBOOL" topologicalAddress="%M106">
+      <comment>Auxiliar KM3 bomba confirmada</comment>
+    </variables>
+    <variables name="SegOK" typeName="EBOOL" topologicalAddress="%M107">
+      <comment>Permiso general y sobrecargas sanos</comment>
+    </variables>
+    <variables name="Comp" typeName="EBOOL" topologicalAddress="%M110">
+      <comment>KM1 compresor</comment>
+    </variables>
+    <variables name="Activo" typeName="EBOOL" topologicalAddress="%M111">
+      <comment>Lote en marcha</comment>
+    </variables>
+    <variables name="VentCond" typeName="EBOOL" topologicalAddress="%M112">
+      <comment>KM2 ventilador del condensador</comment>
+    </variables>
+    <variables name="BombaGlicol" typeName="EBOOL" topologicalAddress="%M113">
+      <comment>KM3 bomba de glicol</comment>
+    </variables>
+    <variables name="Fallo" typeName="EBOOL" topologicalAddress="%M114">
+      <comment>Alarma memorizada</comment>
+    </variables>
+    <variables name="Tb100" typeName="INT" topologicalAddress="%MW300">
+      <comment>TT1 cerveza, centesimas de C</comment>
+    </variables>
+    <variables name="Tg100" typeName="INT" topologicalAddress="%MW301">
+      <comment>TT2 glicol, centesimas de C</comment>
+    </variables>
+    <variables name="Ta100" typeName="INT" topologicalAddress="%MW302">
+      <comment>Ambiente, centesimas de C</comment>
+    </variables>
+    <variables name="Qfer10" typeName="INT" topologicalAddress="%MW303">
+      <comment>Calor de fermentacion, decimas de W</comment>
+    </variables>
+    <variables name="K" typeName="INT" topologicalAddress="%MW304">
+      <comment>Reloj virtual 0..28800, 30 s por paso</comment>
+    </variables>
+    <variables name="Val1000" typeName="INT" topologicalAddress="%MW310">
+      <comment>V1 mezcladora, 0..1000</comment>
+    </variables>
+    <variables name="Ref100" typeName="INT" topologicalAddress="%MW311">
+      <comment>Consigna, centesimas de C</comment>
+    </variables>
+    <variables name="Etapa" typeName="INT" topologicalAddress="%MW312">
+      <comment>0 reposo 1 fermenta 2 rampa 3 mantiene 4 fin 5 fallo</comment>
+    </variables>
+    <variables name="Ack" typeName="INT" topologicalAddress="%MW313">
+      <comment>Ultima muestra procesada</comment>
+    </variables>
+    <variables name="Inicio" typeName="BOOL">
+      <comment>Arranque valido del lote</comment>
+    </variables>
+    <variables name="Paso" typeName="BOOL">
+      <comment>Nueva muestra valida</comment>
+    </variables>
+    <variables name="Vencio" typeName="BOOL">
+      <comment>Vigilancia de comunicaciones vencida</comment>
+    </variables>
+    <variables name="Circula" typeName="BOOL">
+      <comment>Circulacion confirmada</comment>
+    </variables>
+    <variables name="VioFlujo" typeName="BOOL">
+      <comment>Hubo circulacion en el lote</comment>
+    </variables>
+    <variables name="F1" typeName="BOOL">
+      <comment>Fallo de permisos o comunicacion</comment>
+    </variables>
+    <variables name="F2" typeName="BOOL">
+      <comment>Fallo de circulacion</comment>
+    </variables>
+    <variables name="F3" typeName="BOOL">
+      <comment>Fallo de ventilador</comment>
+    </variables>
+    <variables name="Dem" typeName="BOOL">
+      <comment>Demanda de frio del deposito</comment>
+    </variables>
+    <variables name="OnAnt" typeName="BOOL">
+      <comment>Comp en el ciclo anterior</comment>
+    </variables>
+    <variables name="Calcula" typeName="BOOL">
+      <comment>Habilita calculo termico y PI</comment>
+    </variables>
+    <variables name="Integrar" typeName="BOOL">
+      <comment>Permiso anti-windup</comment>
+    </variables>
+    <variables name="K0" typeName="INT">
+      <comment>Muestra de inicio de la rampa</comment>
+    </variables>
+    <variables name="Ult" typeName="INT">
+      <comment>Muestra de la ultima conmutacion de KM1</comment>
+    </variables>
+    <variables name="Kv" typeName="INT">
+      <comment>Muestra de la peticion al ventilador</comment>
+    </variables>
+    <variables name="Pend" typeName="REAL">
+      <comment>Pendiente de consigna, C/s</comment>
+    </variables>
+    <variables name="Ref" typeName="REAL">
+      <comment>Consigna, C</comment>
+    </variables>
+    <variables name="Tb" typeName="REAL">
+      <comment>Cerveza, C</comment>
+    </variables>
+    <variables name="Tg" typeName="REAL">
+      <comment>Glicol, C</comment>
+    </variables>
+    <variables name="Ta" typeName="REAL">
+      <comment>Ambiente, C</comment>
+    </variables>
+    <variables name="Qf" typeName="REAL">
+      <comment>Calor de fermentacion, W</comment>
+    </variables>
+    <variables name="Err" typeName="REAL">
+      <comment>Error Tb - Ref, C</comment>
+    </variables>
+    <variables name="TinMin" typeName="REAL">
+      <comment>Entrada minima a la chaqueta, C</comment>
+    </variables>
+    <variables name="D" typeName="REAL">
+      <comment>Salto termico disponible, C</comment>
+    </variables>
+    <variables name="Qmax" typeName="REAL">
+      <comment>Capacidad maxima de la chaqueta, W</comment>
+    </variables>
+    <variables name="FF" typeName="REAL">
+      <comment>Compensacion, W</comment>
+    </variables>
+    <variables name="Qraw" typeName="REAL">
+      <comment>Demanda sin limitar, W</comment>
+    </variables>
+    <variables name="Integ" typeName="REAL">
+      <comment>Acumulador integral, C s</comment>
+    </variables>
+    <variables name="Q" typeName="REAL">
+      <comment>Demanda limitada, W</comment>
+    </variables>
+    <variables name="Alfa" typeName="REAL">
+      <comment>Fraccion de glicol frio, 0..1</comment>
+    </variables>
+    <variables name="G" typeName="REAL">
+      <comment>Factor intermedio de Alfa</comment>
+    </variables>
+    <variables name="Cd" typeName="REAL">
+      <comment>Caudal por calor especifico, W/K</comment>
+      <variableInit value="674.07434" />
+    </variables>
+    <variables name="Ef" typeName="REAL">
+      <comment>Efectividad de la chaqueta</comment>
+      <variableInit value="0.26768047" />
+    </variables>
+    <variables name="Vigila" typeName="TON">
+      <comment>Vigilancia PC/PLC de 5 s</comment>
+    </variables>
+    <variables name="FlancoMarcha" typeName="R_TRIG">
+      <comment>Flanco ascendente de Marcha</comment>
+    </variables>
+  </dataBlock>
+</VariablesExchangeFile>

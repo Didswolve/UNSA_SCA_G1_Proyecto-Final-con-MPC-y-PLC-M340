@@ -1,0 +1,1119 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<STExchangeFile>
+  <fileHeader company="Schneider Automation" product="Control Expert V16.2" content="ST source file" />
+  <contentHeader name="MPC_M340" version="0.0.1" />
+  <program>
+    <identProgram name="MPC_Datos" type="section" task="MAST" />
+    <STSource>(* Generado por exportar_mpc_st.m. No editar a mano. *)
+IF NOT DatosOK THEN
+    mH[0,0] := 7.48705677E-02;
+    mH[0,1] := 5.71662748E-02;
+    mH[0,2] := 1.16220354E-01;
+    mH[0,3] := 1.99996289E-01;
+    mH[0,4] := 3.67525015E-01;
+    mH[0,5] := 0.0;
+    mH[0,6] := 0.0;
+    mH[0,7] := 0.0;
+    mH[0,8] := 0.0;
+    mH[0,9] := 0.0;
+    mH[1,0] := 5.71662748E-02;
+    mH[1,1] := 7.22699717E-02;
+    mH[1,2] := 1.11414216E-01;
+    mH[1,3] := 2.00329894E-01;
+    mH[1,4] := 3.68138067E-01;
+    mH[1,5] := 0.0;
+    mH[1,6] := 0.0;
+    mH[1,7] := 0.0;
+    mH[1,8] := 0.0;
+    mH[1,9] := 0.0;
+    mH[2,0] := 1.16220354E-01;
+    mH[2,1] := 1.11414216E-01;
+    mH[2,2] := 2.40598812E-01;
+    mH[2,3] := 3.96662829E-01;
+    mH[2,4] := 7.38119384E-01;
+    mH[2,5] := 0.0;
+    mH[2,6] := 0.0;
+    mH[2,7] := 0.0;
+    mH[2,8] := 0.0;
+    mH[2,9] := 0.0;
+    mH[3,0] := 1.99996289E-01;
+    mH[3,1] := 2.00329894E-01;
+    mH[3,2] := 3.96662829E-01;
+    mH[3,3] := 7.89228413E-01;
+    mH[3,4] := 1.47864051E+00;
+    mH[3,5] := 0.0;
+    mH[3,6] := 0.0;
+    mH[3,7] := 0.0;
+    mH[3,8] := 0.0;
+    mH[3,9] := 0.0;
+    mH[4,0] := 3.67525015E-01;
+    mH[4,1] := 3.68138067E-01;
+    mH[4,2] := 7.38119384E-01;
+    mH[4,3] := 1.47864051E+00;
+    mH[4,4] := 4.12690048E+00;
+    mH[4,5] := 0.0;
+    mH[4,6] := 0.0;
+    mH[4,7] := 0.0;
+    mH[4,8] := 0.0;
+    mH[4,9] := 0.0;
+    mH[5,0] := 0.0;
+    mH[5,1] := 0.0;
+    mH[5,2] := 0.0;
+    mH[5,3] := 0.0;
+    mH[5,4] := 0.0;
+    mH[5,5] := 1.60000000E+03;
+    mH[5,6] := -8.00000000E+02;
+    mH[5,7] := 0.0;
+    mH[5,8] := 0.0;
+    mH[5,9] := 0.0;
+    mH[6,0] := 0.0;
+    mH[6,1] := 0.0;
+    mH[6,2] := 0.0;
+    mH[6,3] := 0.0;
+    mH[6,4] := 0.0;
+    mH[6,5] := -8.00000000E+02;
+    mH[6,6] := 1.60000000E+03;
+    mH[6,7] := -8.00000000E+02;
+    mH[6,8] := 0.0;
+    mH[6,9] := 0.0;
+    mH[7,0] := 0.0;
+    mH[7,1] := 0.0;
+    mH[7,2] := 0.0;
+    mH[7,3] := 0.0;
+    mH[7,4] := 0.0;
+    mH[7,5] := 0.0;
+    mH[7,6] := -8.00000000E+02;
+    mH[7,7] := 1.60000000E+03;
+    mH[7,8] := -8.00000000E+02;
+    mH[7,9] := 0.0;
+    mH[8,0] := 0.0;
+    mH[8,1] := 0.0;
+    mH[8,2] := 0.0;
+    mH[8,3] := 0.0;
+    mH[8,4] := 0.0;
+    mH[8,5] := 0.0;
+    mH[8,6] := 0.0;
+    mH[8,7] := -8.00000000E+02;
+    mH[8,8] := 1.60000000E+03;
+    mH[8,9] := -8.00000000E+02;
+    mH[9,0] := 0.0;
+    mH[9,1] := 0.0;
+    mH[9,2] := 0.0;
+    mH[9,3] := 0.0;
+    mH[9,4] := 0.0;
+    mH[9,5] := 0.0;
+    mH[9,6] := 0.0;
+    mH[9,7] := 0.0;
+    mH[9,8] := -8.00000000E+02;
+    mH[9,9] := 8.00000000E+02;
+    mHx[0,0] := 1.80173000E+00;
+    mHx[0,1] := 0.0;
+    mHx[0,2] := 0.0;
+    mHx[0,3] := 0.0;
+    mHx[0,4] := 0.0;
+    mHx[0,5] := 0.0;
+    mHx[0,6] := 0.0;
+    mHx[0,7] := -8.10778498E-01;
+    mHx[0,8] := 0.0;
+    mHx[0,9] := 0.0;
+    mHx[1,0] := 1.79848539E+00;
+    mHx[1,1] := 0.0;
+    mHx[1,2] := 0.0;
+    mHx[1,3] := 0.0;
+    mHx[1,4] := 0.0;
+    mHx[1,5] := 0.0;
+    mHx[1,6] := 0.0;
+    mHx[1,7] := -8.09318422E-01;
+    mHx[1,8] := 0.0;
+    mHx[1,9] := 0.0;
+    mHx[2,0] := 3.56225688E+00;
+    mHx[2,1] := 0.0;
+    mHx[2,2] := 0.0;
+    mHx[2,3] := 0.0;
+    mHx[2,4] := 0.0;
+    mHx[2,5] := 0.0;
+    mHx[2,6] := 0.0;
+    mHx[2,7] := -1.60301559E+00;
+    mHx[2,8] := 0.0;
+    mHx[2,9] := 0.0;
+    mHx[3,0] := 6.81079540E+00;
+    mHx[3,1] := 0.0;
+    mHx[3,2] := 0.0;
+    mHx[3,3] := 0.0;
+    mHx[3,4] := 0.0;
+    mHx[3,5] := 0.0;
+    mHx[3,6] := 0.0;
+    mHx[3,7] := -3.06485792E+00;
+    mHx[3,8] := 0.0;
+    mHx[3,9] := 0.0;
+    mHx[4,0] := 1.57318299E+01;
+    mHx[4,1] := 0.0;
+    mHx[4,2] := 0.0;
+    mHx[4,3] := 0.0;
+    mHx[4,4] := 0.0;
+    mHx[4,5] := 0.0;
+    mHx[4,6] := 0.0;
+    mHx[4,7] := -7.07932343E+00;
+    mHx[4,8] := 0.0;
+    mHx[4,9] := 0.0;
+    mHx[5,0] := 0.0;
+    mHx[5,1] := 0.0;
+    mHx[5,2] := 0.0;
+    mHx[5,3] := 0.0;
+    mHx[5,4] := 0.0;
+    mHx[5,5] := 0.0;
+    mHx[5,6] := 0.0;
+    mHx[5,7] := 0.0;
+    mHx[5,8] := 0.0;
+    mHx[5,9] := 0.0;
+    mHx[6,0] := 0.0;
+    mHx[6,1] := 0.0;
+    mHx[6,2] := 0.0;
+    mHx[6,3] := 0.0;
+    mHx[6,4] := 0.0;
+    mHx[6,5] := 0.0;
+    mHx[6,6] := 0.0;
+    mHx[6,7] := 0.0;
+    mHx[6,8] := 0.0;
+    mHx[6,9] := 0.0;
+    mHx[7,0] := 0.0;
+    mHx[7,1] := 0.0;
+    mHx[7,2] := 0.0;
+    mHx[7,3] := 0.0;
+    mHx[7,4] := 0.0;
+    mHx[7,5] := 0.0;
+    mHx[7,6] := 0.0;
+    mHx[7,7] := 0.0;
+    mHx[7,8] := 0.0;
+    mHx[7,9] := 0.0;
+    mHx[8,0] := 0.0;
+    mHx[8,1] := 0.0;
+    mHx[8,2] := 0.0;
+    mHx[8,3] := 0.0;
+    mHx[8,4] := 0.0;
+    mHx[8,5] := 0.0;
+    mHx[8,6] := 0.0;
+    mHx[8,7] := 0.0;
+    mHx[8,8] := 0.0;
+    mHx[8,9] := 0.0;
+    mHx[9,0] := 0.0;
+    mHx[9,1] := 0.0;
+    mHx[9,2] := 0.0;
+    mHx[9,3] := 0.0;
+    mHx[9,4] := 0.0;
+    mHx[9,5] := 0.0;
+    mHx[9,6] := 0.0;
+    mHx[9,7] := 0.0;
+    mHx[9,8] := 0.0;
+    mHx[9,9] := 0.0;
+    mHr[0,0] := -3.74687674E+00;
+    mHr[0,1] := -3.74063714E+00;
+    mHr[0,2] := -3.73440794E+00;
+    mHr[0,3] := -3.72818911E+00;
+    mHr[0,4] := -3.72198064E+00;
+    mHr[0,5] := -3.71578250E+00;
+    mHr[0,6] := -3.70959469E+00;
+    mHr[0,7] := -3.70341718E+00;
+    mHr[0,8] := -3.69724996E+00;
+    mHr[0,9] := -3.69109301E+00;
+    mHr[0,10] := -3.68494631E+00;
+    mHr[0,11] := -3.67880985E+00;
+    mHr[0,12] := -3.67268361E+00;
+    mHr[0,13] := -3.66656756E+00;
+    mHr[0,14] := -3.66046171E+00;
+    mHr[0,15] := -3.65436602E+00;
+    mHr[0,16] := -3.64828048E+00;
+    mHr[0,17] := -3.64220508E+00;
+    mHr[0,18] := -3.63613979E+00;
+    mHr[0,19] := -3.63008461E+00;
+    mHr[0,20] := -3.62403951E+00;
+    mHr[0,21] := -3.61800447E+00;
+    mHr[0,22] := -3.61197948E+00;
+    mHr[0,23] := -3.60596453E+00;
+    mHr[1,0] := 0.0;
+    mHr[1,1] := -3.74687674E+00;
+    mHr[1,2] := -3.74063714E+00;
+    mHr[1,3] := -3.73440794E+00;
+    mHr[1,4] := -3.72818911E+00;
+    mHr[1,5] := -3.72198064E+00;
+    mHr[1,6] := -3.71578250E+00;
+    mHr[1,7] := -3.70959469E+00;
+    mHr[1,8] := -3.70341718E+00;
+    mHr[1,9] := -3.69724996E+00;
+    mHr[1,10] := -3.69109301E+00;
+    mHr[1,11] := -3.68494631E+00;
+    mHr[1,12] := -3.67880985E+00;
+    mHr[1,13] := -3.67268361E+00;
+    mHr[1,14] := -3.66656756E+00;
+    mHr[1,15] := -3.66046171E+00;
+    mHr[1,16] := -3.65436602E+00;
+    mHr[1,17] := -3.64828048E+00;
+    mHr[1,18] := -3.64220508E+00;
+    mHr[1,19] := -3.63613979E+00;
+    mHr[1,20] := -3.63008461E+00;
+    mHr[1,21] := -3.62403951E+00;
+    mHr[1,22] := -3.61800447E+00;
+    mHr[1,23] := -3.61197948E+00;
+    mHr[2,0] := 0.0;
+    mHr[2,1] := 0.0;
+    mHr[2,2] := -3.74687674E+00;
+    mHr[2,3] := -7.48751388E+00;
+    mHr[2,4] := -7.47504508E+00;
+    mHr[2,5] := -7.46259705E+00;
+    mHr[2,6] := -7.45016975E+00;
+    mHr[2,7] := -7.43776314E+00;
+    mHr[2,8] := -7.42537719E+00;
+    mHr[2,9] := -7.41301187E+00;
+    mHr[2,10] := -7.40066714E+00;
+    mHr[2,11] := -7.38834297E+00;
+    mHr[2,12] := -7.37603932E+00;
+    mHr[2,13] := -7.36375616E+00;
+    mHr[2,14] := -7.35149345E+00;
+    mHr[2,15] := -7.33925117E+00;
+    mHr[2,16] := -7.32702927E+00;
+    mHr[2,17] := -7.31482773E+00;
+    mHr[2,18] := -7.30264650E+00;
+    mHr[2,19] := -7.29048556E+00;
+    mHr[2,20] := -7.27834487E+00;
+    mHr[2,21] := -7.26622440E+00;
+    mHr[2,22] := -7.25412411E+00;
+    mHr[2,23] := -7.24204398E+00;
+    mHr[3,0] := 0.0;
+    mHr[3,1] := 0.0;
+    mHr[3,2] := 0.0;
+    mHr[3,3] := 0.0;
+    mHr[3,4] := -3.74687674E+00;
+    mHr[3,5] := -7.48751388E+00;
+    mHr[3,6] := -1.12219218E+01;
+    mHr[3,7] := -1.49501109E+01;
+    mHr[3,8] := -1.49252148E+01;
+    mHr[3,9] := -1.49003602E+01;
+    mHr[3,10] := -1.48755469E+01;
+    mHr[3,11] := -1.48507750E+01;
+    mHr[3,12] := -1.48260443E+01;
+    mHr[3,13] := -1.48013548E+01;
+    mHr[3,14] := -1.47767065E+01;
+    mHr[3,15] := -1.47520991E+01;
+    mHr[3,16] := -1.47275328E+01;
+    mHr[3,17] := -1.47030073E+01;
+    mHr[3,18] := -1.46785227E+01;
+    mHr[3,19] := -1.46540789E+01;
+    mHr[3,20] := -1.46296758E+01;
+    mHr[3,21] := -1.46053133E+01;
+    mHr[3,22] := -1.45809914E+01;
+    mHr[3,23] := -1.45567100E+01;
+    mHr[4,0] := 0.0;
+    mHr[4,1] := 0.0;
+    mHr[4,2] := 0.0;
+    mHr[4,3] := 0.0;
+    mHr[4,4] := 0.0;
+    mHr[4,5] := 0.0;
+    mHr[4,6] := 0.0;
+    mHr[4,7] := 0.0;
+    mHr[4,8] := -3.74687674E+00;
+    mHr[4,9] := -7.48751388E+00;
+    mHr[4,10] := -1.12219218E+01;
+    mHr[4,11] := -1.49501109E+01;
+    mHr[4,12] := -1.86720916E+01;
+    mHr[4,13] := -2.23878741E+01;
+    mHr[4,14] := -2.60974688E+01;
+    mHr[4,15] := -2.98008859E+01;
+    mHr[4,16] := -3.34981359E+01;
+    mHr[4,17] := -3.71892289E+01;
+    mHr[4,18] := -4.08741752E+01;
+    mHr[4,19] := -4.45529851E+01;
+    mHr[4,20] := -4.82256687E+01;
+    mHr[4,21] := -5.18922362E+01;
+    mHr[4,22] := -5.55526979E+01;
+    mHr[4,23] := -5.92070640E+01;
+    mHr[5,0] := 0.0;
+    mHr[5,1] := 0.0;
+    mHr[5,2] := 0.0;
+    mHr[5,3] := 0.0;
+    mHr[5,4] := 0.0;
+    mHr[5,5] := 0.0;
+    mHr[5,6] := 0.0;
+    mHr[5,7] := 0.0;
+    mHr[5,8] := 0.0;
+    mHr[5,9] := 0.0;
+    mHr[5,10] := 0.0;
+    mHr[5,11] := 0.0;
+    mHr[5,12] := 0.0;
+    mHr[5,13] := 0.0;
+    mHr[5,14] := 0.0;
+    mHr[5,15] := 0.0;
+    mHr[5,16] := 0.0;
+    mHr[5,17] := 0.0;
+    mHr[5,18] := 0.0;
+    mHr[5,19] := 0.0;
+    mHr[5,20] := 0.0;
+    mHr[5,21] := 0.0;
+    mHr[5,22] := 0.0;
+    mHr[5,23] := 0.0;
+    mHr[6,0] := 0.0;
+    mHr[6,1] := 0.0;
+    mHr[6,2] := 0.0;
+    mHr[6,3] := 0.0;
+    mHr[6,4] := 0.0;
+    mHr[6,5] := 0.0;
+    mHr[6,6] := 0.0;
+    mHr[6,7] := 0.0;
+    mHr[6,8] := 0.0;
+    mHr[6,9] := 0.0;
+    mHr[6,10] := 0.0;
+    mHr[6,11] := 0.0;
+    mHr[6,12] := 0.0;
+    mHr[6,13] := 0.0;
+    mHr[6,14] := 0.0;
+    mHr[6,15] := 0.0;
+    mHr[6,16] := 0.0;
+    mHr[6,17] := 0.0;
+    mHr[6,18] := 0.0;
+    mHr[6,19] := 0.0;
+    mHr[6,20] := 0.0;
+    mHr[6,21] := 0.0;
+    mHr[6,22] := 0.0;
+    mHr[6,23] := 0.0;
+    mHr[7,0] := 0.0;
+    mHr[7,1] := 0.0;
+    mHr[7,2] := 0.0;
+    mHr[7,3] := 0.0;
+    mHr[7,4] := 0.0;
+    mHr[7,5] := 0.0;
+    mHr[7,6] := 0.0;
+    mHr[7,7] := 0.0;
+    mHr[7,8] := 0.0;
+    mHr[7,9] := 0.0;
+    mHr[7,10] := 0.0;
+    mHr[7,11] := 0.0;
+    mHr[7,12] := 0.0;
+    mHr[7,13] := 0.0;
+    mHr[7,14] := 0.0;
+    mHr[7,15] := 0.0;
+    mHr[7,16] := 0.0;
+    mHr[7,17] := 0.0;
+    mHr[7,18] := 0.0;
+    mHr[7,19] := 0.0;
+    mHr[7,20] := 0.0;
+    mHr[7,21] := 0.0;
+    mHr[7,22] := 0.0;
+    mHr[7,23] := 0.0;
+    mHr[8,0] := 0.0;
+    mHr[8,1] := 0.0;
+    mHr[8,2] := 0.0;
+    mHr[8,3] := 0.0;
+    mHr[8,4] := 0.0;
+    mHr[8,5] := 0.0;
+    mHr[8,6] := 0.0;
+    mHr[8,7] := 0.0;
+    mHr[8,8] := 0.0;
+    mHr[8,9] := 0.0;
+    mHr[8,10] := 0.0;
+    mHr[8,11] := 0.0;
+    mHr[8,12] := 0.0;
+    mHr[8,13] := 0.0;
+    mHr[8,14] := 0.0;
+    mHr[8,15] := 0.0;
+    mHr[8,16] := 0.0;
+    mHr[8,17] := 0.0;
+    mHr[8,18] := 0.0;
+    mHr[8,19] := 0.0;
+    mHr[8,20] := 0.0;
+    mHr[8,21] := 0.0;
+    mHr[8,22] := 0.0;
+    mHr[8,23] := 0.0;
+    mHr[9,0] := 0.0;
+    mHr[9,1] := 0.0;
+    mHr[9,2] := 0.0;
+    mHr[9,3] := 0.0;
+    mHr[9,4] := 0.0;
+    mHr[9,5] := 0.0;
+    mHr[9,6] := 0.0;
+    mHr[9,7] := 0.0;
+    mHr[9,8] := 0.0;
+    mHr[9,9] := 0.0;
+    mHr[9,10] := 0.0;
+    mHr[9,11] := 0.0;
+    mHr[9,12] := 0.0;
+    mHr[9,13] := 0.0;
+    mHr[9,14] := 0.0;
+    mHr[9,15] := 0.0;
+    mHr[9,16] := 0.0;
+    mHr[9,17] := 0.0;
+    mHr[9,18] := 0.0;
+    mHr[9,19] := 0.0;
+    mHr[9,20] := 0.0;
+    mHr[9,21] := 0.0;
+    mHr[9,22] := 0.0;
+    mHr[9,23] := 0.0;
+    mFe[0] := 4.85959224E-02;
+    mFe[1] := 4.85939182E-02;
+    mFe[2] := 9.71757898E-02;
+    mFe[3] := 1.94208022E-01;
+    mFe[4] := 6.68391026E-01;
+    mFe[5] := -1.58889618E-01;
+    mFe[6] := -1.59850312E-01;
+    mFe[7] := -3.24493324E-01;
+    mFe[8] := -6.98292774E-01;
+    mFe[9] := -4.43316990E+01;
+    mDi[0] := 1.33563833E+01;
+    mDi[1] := 1.38370056E+01;
+    mDi[2] := 4.15629649E+00;
+    mDi[3] := 1.26706031E+00;
+    mDi[4] := 2.42312604E-01;
+    mDi[5] := 6.25000000E-04;
+    mDi[6] := 6.25000000E-04;
+    mDi[7] := 6.25000000E-04;
+    mDi[8] := 6.25000000E-04;
+    mDi[9] := 1.25000000E-03;
+    oA[0,0] := -1.66652778E-04;
+    oA[0,1] := 0.0;
+    oA[0,2] := 0.0;
+    oA[0,3] := 7.49937502E-05;
+    oA[0,4] := 0.0;
+    oA[1,0] := 0.0;
+    oA[1,1] := -5.37641423E-03;
+    oA[1,2] := 5.23855379E-03;
+    oA[1,3] := 0.0;
+    oA[1,4] := 1.18878153E-04;
+    oA[2,0] := 0.0;
+    oA[2,1] := 1.31835811E-01;
+    oA[2,2] := -1.38406865E-01;
+    oA[2,3] := 0.0;
+    oA[2,4] := 8.06100399E-06;
+    oA[3,0] := 0.0;
+    oA[3,1] := 0.0;
+    oA[3,2] := 0.0;
+    oA[3,3] := 0.0;
+    oA[3,4] := 0.0;
+    oA[4,0] := 0.0;
+    oA[4,1] := 0.0;
+    oA[4,2] := 0.0;
+    oA[4,3] := 0.0;
+    oA[4,4] := 0.0;
+    oB[0,0] := -7.49937504E-05;
+    oB[0,1] := 0.0;
+    oB[1,0] := 1.18878153E-04;
+    oB[1,1] := -8.73495417E-06;
+    oB[2,0] := 8.06100401E-06;
+    oB[2,1] := -3.02004972E-03;
+    oB[3,0] := 0.0;
+    oB[3,1] := 0.0;
+    oB[4,0] := 0.0;
+    oB[4,1] := 0.0;
+    oL[0,0] := 3.07393314E-01;
+    oL[0,1] := 3.28072046E-18;
+    oL[1,0] := 8.20180115E-17;
+    oL[1,1] := 1.65753565E-01;
+    oL[2,0] := -9.19993690E-16;
+    oL[2,1] := 9.58571753E-02;
+    oL[3,0] := 1.38704991E+02;
+    oL[3,1] := 6.00962130E-14;
+    oL[4,0] := -7.58186731E-13;
+    oL[4,1] := 6.08913946E+01;
+    hAk[0,0] := 9.99975000E-01;
+    hAk[0,1] := 0.0;
+    hAk[0,2] := 0.0;
+    hAk[0,3] := 0.0;
+    hAk[1,0] := 7.25154001E-02;
+    hAk[1,1] := 5.26506042E-01;
+    hAk[1,2] := 9.71744573E+00;
+    hAk[1,3] := 7.56875776E-03;
+    hAk[2,0] := 1.25693360E-02;
+    hAk[2,1] := -2.07228614E-03;
+    hAk[2,2] := 6.84357260E-01;
+    hAk[2,3] := 1.31191801E-03;
+    hAk[3,0] := 4.45779343E+00;
+    hAk[3,1] := -7.34949208E-01;
+    hAk[3,2] := -1.09902511E+02;
+    hAk[3,3] := -5.34720093E-01;
+    hBk[0] := 9.37488281E-01;
+    hBk[1] := 3.39915938E-02;
+    hBk[2] := 5.89187626E-03;
+    hBk[3] := 2.08959067E+00;
+    hCk[0] := -7.64088768E+00;
+    hCk[1] := 1.25974082E+00;
+    hCk[2] := 1.88604469E+02;
+    hCk[3] := 2.38596669E+00;
+    hAw[0] := -2.14406979E-07;
+    hAw[1] := 3.53489325E-08;
+    hAw[2] := 5.29233200E-06;
+    hAw[3] := 6.69513716E-08;
+    hDk := -3.58166610E+00;
+    cPh0 := 1.91008826E+02;
+    cPs := 2.00000000E+02;
+    cPmax := 5.05670074E+02;
+    cDP := 3.00000000E+01;
+    cHuQ := 5.00000000E-03;
+    cHuR := 8.00000000E+02;
+    cDRg := 3.00000000E-02;
+    cTb0 := -1.50000000E+00;
+    cTg0 := -2.00000000E+01;
+    cQj0 := 4.77777778E+01;
+    cPm0 := 1.08690569E+02;
+    cCd := 6.74074340E+02;
+    cEf := 2.67680466E-01;
+    DatosOK := TRUE;
+END_IF;
+</STSource>
+  </program>
+  <program>
+    <identProgram name="MPC_Control" type="section" task="MAST" />
+    <STSource>(* ===================================================================== *)
+(* MPC + H INFINITO - Modicon M340 - seccion ST de la tarea MAST         *)
+(* Traduccion de 04b_mpc_bomba/control_mpc_hinf.m                        *)
+(* MPC cada 10 muestras (300 s): frio a la cerveza Qj y consigna RgObj.  *)
+(* H infinito cada muestra (30 s): potencia del compresor Pot.           *)
+(* Las matrices las carga la seccion MPC_Datos (generada por MATLAB).    *)
+(* El calculo del MPC se reparte en 8 ciclos para no alargar la tarea.   *)
+(* ===================================================================== *)
+
+(* ---------- 1: arranque, paro y protecciones ---------- *)
+
+IF %S13 THEN
+    Activo := FALSE;
+    Fallo := FALSE;
+    Ocupado := FALSE;
+    Etapa := 0;
+    Ack := -1;
+END_IF;
+
+FlancoMarcha(CLK := Marcha);
+Inicio := FlancoMarcha.Q AND NOT %S13 AND DatosOK AND NOT Activo AND NOT Paro AND SegOK AND PermFrio AND (K = 0);
+
+IF Inicio THEN
+    Activo := TRUE;
+    Fallo := FALSE;
+    Ocupado := FALSE;
+    VioCampo := FALSE;
+    Etapa := 1;
+    Ack := -1;
+    K0 := 0;
+END_IF;
+
+(* Bomba y ventilador confirmados *)
+Circula := FbBomba AND FlujoOK;
+CampoOK := Circula AND FbVent;
+IF Activo AND CampoOK THEN
+    VioCampo := TRUE;
+END_IF;
+
+(* Vigilancias en segundos reales: comunicacion 5 s, arranque de campo 3 s *)
+Nueva := Activo AND NOT Paro AND CampoOK AND NOT Ocupado AND (K = Ack + 1);
+Vigila(IN := Activo AND NOT Nueva AND NOT Ocupado, PT := T#5s);
+Espera(IN := Activo AND NOT CampoOK, PT := T#3s);
+
+F1 := (Activo AND NOT SegOK) OR (Activo AND NOT PermFrio) OR (Activo AND Vigila.Q);
+F2 := Activo AND NOT Circula AND (VioCampo OR Espera.Q);
+F3 := Activo AND NOT FbVent AND (VioCampo OR Espera.Q);
+IF F1 OR F2 OR F3 THEN
+    Fallo := TRUE;
+    Etapa := 5;
+    Activo := FALSE;
+END_IF;
+
+IF Paro AND NOT Fallo THEN
+    Etapa := 0;
+    Activo := FALSE;
+END_IF;
+
+Nueva := Nueva AND Activo;
+
+(* ---------- 2: nueva muestra ---------- *)
+
+IF Nueva THEN
+    Ocupado := TRUE;
+    Barrido := 80;
+    Tb := INT_TO_REAL(Tb1000) / 1000.0;
+    Tg := INT_TO_REAL(Tg1000) / 1000.0;
+
+    (* Memorias al empezar el lote *)
+    IF K = 0 THEN
+        FOR i := 0 TO 4 DO
+            xo[i] := 0.0;
+        END_FOR;
+        FOR i := 0 TO 3 DO
+            xk[i] := 0.0;
+        END_FOR;
+        FOR i := 0 TO 9 DO
+            z[i] := 0.0;
+        END_FOR;
+        TbAnt := Tb1000;
+        TgAnt := Tg1000;
+        Pot := cPh0;
+        QjObj := cQj0;
+        RgObj := -20.0;
+        Rg := -20.0;
+    END_IF;
+
+    (* Etapas: fermentacion, rampa de 24 h, mantenimiento *)
+    IF (Etapa = 1) AND (K &gt;= 14400) AND FinS THEN
+        K0 := K;
+        Etapa := 2;
+    END_IF;
+    IF (Etapa = 2) AND (K - K0 &gt;= 2880) THEN
+        Etapa := 3;
+    END_IF;
+    (* Muestra en que empieza la rampa; se conoce de antemano si ya no hay azucar *)
+    KRampa := 32000;
+    IF FinS THEN
+        KRampa := 14400;
+    END_IF;
+    IF Etapa &gt;= 2 THEN
+        KRampa := K0;
+    END_IF;
+    Ref := 13.0 - LIMIT(0.0, 14.5 * INT_TO_REAL(K - KRampa) / 2880.0, 14.5);
+
+    (* Observador: correccion con las temperaturas medidas.                  *)
+    (* xo[0] y xo[1] guardan estimada - medida: un REAL no distingue cambios *)
+    (* menores de 1E-6 C si se guarda la temperatura completa.               *)
+    e1 := INT_TO_REAL(Tb1000 - TbAnt) / 1000.0 - xo[0];
+    e2 := INT_TO_REAL(Tg1000 - TgAnt) / 1000.0 - xo[1];
+    TbAnt := Tb1000;
+    TgAnt := Tg1000;
+    xo[0] := -e1;
+    xo[1] := -e2;
+    FOR i := 0 TO 4 DO
+        xo[i] := xo[i] + oL[i,0] * e1 + oL[i,1] * e2;
+    END_FOR;
+    xd[0] := Tb - cTb0 + xo[0];
+    xd[1] := Tg - cTg0 + xo[1];
+    FOR i := 2 TO 4 DO
+        xd[i] := xo[i];
+    END_FOR;
+
+    (* Mayor frio admisible: entrada a la chaqueta no inferior a -3 C ni a Tb - 5 *)
+    Qmax := MAX(0.0, cCd * cEf * MIN(Tb - MAX(-3.0, Tb - 5.0), Tb - Tg));
+
+    (* ---------- 3: MPC, preparacion del problema ---------- *)
+    IF (K MOD 10) = 0 THEN
+        Barrido := 0;
+        FOR i := 0 TO 2 DO
+            xp[i] := xd[i];
+        END_FOR;
+        FOR i := 0 TO 3 DO
+            xp[i + 3] := xk[i];
+        END_FOR;
+        xp[7] := xo[3];
+        xp[8] := xo[4];
+        xp[9] := 1.0;
+        (* rf = referencia futura - cerveza estimada: evita restar numeros grandes *)
+        FOR j := 0 TO 23 DO
+            rf[j] := 13.0 - LIMIT(0.0, 14.5 * INT_TO_REAL(K - KRampa + 10 * j + 10) / 2880.0, 14.5) - Tb - xo[0];
+        END_FOR;
+        FOR i := 0 TO 9 DO
+            suma := mFe[i];
+            FOR j := 0 TO 9 DO
+                suma := suma + mHx[i,j] * xp[j];
+            END_FOR;
+            FOR j := 0 TO 23 DO
+                suma := suma - mHr[i,j] * rf[j];
+            END_FOR;
+            mf[i] := suma;
+        END_FOR;
+        mf[0] := mf[0] - cHuQ * (QjObj - cQj0);
+        mf[5] := mf[5] - cHuR * (RgObj - cTg0);
+        FOR i := 0 TO 4 DO
+            li[i] := -cQj0;
+            ls[i] := Qmax - cQj0;
+            li[i + 5] := -21.0 - cTg0;
+            ls[i + 5] := -19.0 - cTg0;
+        END_FOR;
+        li[5] := MAX(li[5], RgObj - cTg0 - cDRg);
+        ls[5] := MIN(ls[5], RgObj - cTg0 + cDRg);
+        FOR i := 0 TO 9 DO
+            z[i] := LIMIT(li[i], z[i], ls[i]);
+        END_FOR;
+    END_IF;
+END_IF;
+
+(* ---------- 4: MPC, 10 barridos por ciclo hasta completar 80 ---------- *)
+
+IF Ocupado AND Activo AND (Barrido &lt; 80) THEN
+    FOR b := 1 TO 10 DO
+        FOR i := 0 TO 9 DO
+            suma := mf[i];
+            FOR j := 0 TO 9 DO
+                suma := suma + mH[i,j] * z[j];
+            END_FOR;
+            z[i] := LIMIT(li[i], z[i] - suma * mDi[i], ls[i]);
+        END_FOR;
+    END_FOR;
+    Barrido := Barrido + 10;
+    IF Barrido &gt;= 80 THEN
+        QjObj := z[0] + cQj0;
+        RgObj := z[5] + cTg0;
+    END_IF;
+END_IF;
+
+(* ---------- 5: H infinito, valvula y publicacion ---------- *)
+
+IF Ocupado AND Activo AND (Barrido &gt;= 80) THEN
+    Qj := LIMIT(0.0, QjObj, Qmax);
+
+    (* H infinito original, con la consigna en rampa *)
+    Rg := Rg + LIMIT(-cDRg / 10.0, RgObj - Rg, cDRg / 10.0);
+    e1 := Rg - Tg;
+    suma := hDk * e1;
+    FOR i := 0 TO 3 DO
+        suma := suma + hCk[i] * xk[i];
+    END_FOR;
+    Praw := cPh0 + cPs * suma;
+    PotN := LIMIT(0.0, Praw, cPmax);
+    PotN := LIMIT(Pot - cDP, PotN, Pot + cDP);
+    FOR i := 0 TO 3 DO
+        suma := hBk[i] * e1 + hAw[i] * (PotN - Praw);
+        FOR j := 0 TO 3 DO
+            suma := suma + hAk[i,j] * xk[j];
+        END_FOR;
+        xn[i] := suma;
+    END_FOR;
+    FOR i := 0 TO 3 DO
+        xk[i] := xn[i];
+    END_FOR;
+    Pot := PotN;
+
+    (* Fraccion de glicol frio que da Qj *)
+    Alfa := 0.0;
+    IF (Qj &gt; 0.0) AND (Tb &gt; Tg) THEN
+        Gm := Qj / (cCd * (Tb - Tg));
+        Alfa := LIMIT(0.0, Gm * cEf / (cEf - Gm * (1.0 - cEf)), 0.3);
+    END_IF;
+
+    (* Observador: prediccion para la muestra siguiente. oA = A - identidad, por precision *)
+    e1 := Qj - cQj0;
+    e2 := Pot - cPm0;
+    FOR i := 0 TO 4 DO
+        suma := oB[i,0] * e1 + oB[i,1] * e2;
+        FOR j := 0 TO 4 DO
+            suma := suma + oA[i,j] * xd[j];
+        END_FOR;
+        xt[i] := suma;
+    END_FOR;
+    FOR i := 0 TO 4 DO
+        xo[i] := xo[i] + xt[i];
+    END_FOR;
+
+    Val100k := REAL_TO_INT(100000.0 * Alfa);
+    Pot10 := REAL_TO_INT(10.0 * Pot);
+    Rg1000 := REAL_TO_INT(1000.0 * Rg);
+    Ref1000 := REAL_TO_INT(1000.0 * Ref);
+    Qd10 := REAL_TO_INT(LIMIT(-30000.0, 10.0 * xo[3], 30000.0));
+    IF K &gt;= 28800 THEN
+        Etapa := 4;
+        Activo := FALSE;
+    END_IF;
+    Ack := K;
+    Ocupado := FALSE;
+END_IF;
+
+(* ---------- 6: salidas y estado seguro ---------- *)
+
+IF NOT Activo THEN
+    Ocupado := FALSE;
+    Val100k := 0;
+    Pot10 := 0;
+END_IF;
+BombaGlicol := Activo;
+VentCond := Activo AND Circula AND PermFrio;
+Comp := VentCond AND FbVent AND (Pot10 &gt; 0);
+TMax := %SW31;
+</STSource>
+  </program>
+  <dataBlock>
+    <variables name="Marcha" typeName="EBOOL" topologicalAddress="%M100">
+      <comment>Pulsador de marcha</comment>
+    </variables>
+    <variables name="Paro" typeName="EBOOL" topologicalAddress="%M101">
+      <comment>Peticion de paro</comment>
+    </variables>
+    <variables name="FinS" typeName="EBOOL" topologicalAddress="%M102">
+      <comment>Azucar agotado, S &lt;= 0.001 S0</comment>
+    </variables>
+    <variables name="FlujoOK" typeName="EBOOL" topologicalAddress="%M103">
+      <comment>Caudal presente en la chaqueta</comment>
+    </variables>
+    <variables name="PermFrio" typeName="EBOOL" topologicalAddress="%M104">
+      <comment>Permiso del grupo frigorifico</comment>
+    </variables>
+    <variables name="FbVent" typeName="EBOOL" topologicalAddress="%M105">
+      <comment>Ventilador confirmado</comment>
+    </variables>
+    <variables name="FbBomba" typeName="EBOOL" topologicalAddress="%M106">
+      <comment>Bomba de glicol confirmada</comment>
+    </variables>
+    <variables name="SegOK" typeName="EBOOL" topologicalAddress="%M107">
+      <comment>Seguridad y sobrecargas sanas</comment>
+    </variables>
+    <variables name="Comp" typeName="EBOOL" topologicalAddress="%M110">
+      <comment>Permiso de marcha del compresor</comment>
+    </variables>
+    <variables name="Activo" typeName="EBOOL" topologicalAddress="%M111">
+      <comment>Lote en marcha</comment>
+    </variables>
+    <variables name="VentCond" typeName="EBOOL" topologicalAddress="%M112">
+      <comment>Ventilador del condensador</comment>
+    </variables>
+    <variables name="BombaGlicol" typeName="EBOOL" topologicalAddress="%M113">
+      <comment>Bomba de glicol</comment>
+    </variables>
+    <variables name="Fallo" typeName="EBOOL" topologicalAddress="%M114">
+      <comment>Alarma memorizada</comment>
+    </variables>
+    <variables name="Tb1000" typeName="INT" topologicalAddress="%MW300">
+      <comment>Cerveza, milesimas de C</comment>
+    </variables>
+    <variables name="Tg1000" typeName="INT" topologicalAddress="%MW301">
+      <comment>Glicol, milesimas de C</comment>
+    </variables>
+    <variables name="K" typeName="INT" topologicalAddress="%MW302">
+      <comment>Reloj virtual 0..28800, 30 s por muestra</comment>
+    </variables>
+    <variables name="Val100k" typeName="INT" topologicalAddress="%MW310">
+      <comment>Mezcladora, cienmilesimas</comment>
+    </variables>
+    <variables name="Pot10" typeName="INT" topologicalAddress="%MW311">
+      <comment>Potencia del compresor, decimas de W</comment>
+    </variables>
+    <variables name="Etapa" typeName="INT" topologicalAddress="%MW312">
+      <comment>0 reposo 1 fermenta 2 rampa 3 mantiene 4 fin 5 fallo</comment>
+    </variables>
+    <variables name="Ack" typeName="INT" topologicalAddress="%MW313">
+      <comment>Ultima muestra calculada</comment>
+    </variables>
+    <variables name="Rg1000" typeName="INT" topologicalAddress="%MW314">
+      <comment>Consigna de glicol, milesimas de C</comment>
+    </variables>
+    <variables name="Ref1000" typeName="INT" topologicalAddress="%MW315">
+      <comment>Consigna de cerveza, milesimas de C</comment>
+    </variables>
+    <variables name="Qd10" typeName="INT" topologicalAddress="%MW316">
+      <comment>Calor estimado por el observador, decimas de W</comment>
+    </variables>
+    <variables name="TMax" typeName="INT" topologicalAddress="%MW317">
+      <comment>Duracion maxima de la tarea MAST, ms</comment>
+    </variables>
+    <variables name="DatosOK" typeName="BOOL">
+      <comment>Logica interna</comment>
+    </variables>
+    <variables name="Inicio" typeName="BOOL">
+      <comment>Logica interna</comment>
+    </variables>
+    <variables name="Ocupado" typeName="BOOL">
+      <comment>Logica interna</comment>
+    </variables>
+    <variables name="VioCampo" typeName="BOOL">
+      <comment>Logica interna</comment>
+    </variables>
+    <variables name="Circula" typeName="BOOL">
+      <comment>Logica interna</comment>
+    </variables>
+    <variables name="CampoOK" typeName="BOOL">
+      <comment>Logica interna</comment>
+    </variables>
+    <variables name="Nueva" typeName="BOOL">
+      <comment>Logica interna</comment>
+    </variables>
+    <variables name="F1" typeName="BOOL">
+      <comment>Logica interna</comment>
+    </variables>
+    <variables name="F2" typeName="BOOL">
+      <comment>Logica interna</comment>
+    </variables>
+    <variables name="F3" typeName="BOOL">
+      <comment>Logica interna</comment>
+    </variables>
+    <variables name="i" typeName="INT">
+      <comment>Indices y memorias</comment>
+    </variables>
+    <variables name="j" typeName="INT">
+      <comment>Indices y memorias</comment>
+    </variables>
+    <variables name="b" typeName="INT">
+      <comment>Indices y memorias</comment>
+    </variables>
+    <variables name="K0" typeName="INT">
+      <comment>Indices y memorias</comment>
+    </variables>
+    <variables name="KRampa" typeName="INT">
+      <comment>Indices y memorias</comment>
+    </variables>
+    <variables name="Barrido" typeName="INT">
+      <comment>Indices y memorias</comment>
+    </variables>
+    <variables name="TbAnt" typeName="INT">
+      <comment>Indices y memorias</comment>
+    </variables>
+    <variables name="TgAnt" typeName="INT">
+      <comment>Indices y memorias</comment>
+    </variables>
+    <variables name="Tb" typeName="REAL">
+      <comment>Calculo</comment>
+    </variables>
+    <variables name="Tg" typeName="REAL">
+      <comment>Calculo</comment>
+    </variables>
+    <variables name="Ref" typeName="REAL">
+      <comment>Calculo</comment>
+    </variables>
+    <variables name="e1" typeName="REAL">
+      <comment>Calculo</comment>
+    </variables>
+    <variables name="e2" typeName="REAL">
+      <comment>Calculo</comment>
+    </variables>
+    <variables name="Qmax" typeName="REAL">
+      <comment>Calculo</comment>
+    </variables>
+    <variables name="suma" typeName="REAL">
+      <comment>Calculo</comment>
+    </variables>
+    <variables name="Qj" typeName="REAL">
+      <comment>Calculo</comment>
+    </variables>
+    <variables name="QjObj" typeName="REAL">
+      <comment>Calculo</comment>
+    </variables>
+    <variables name="Rg" typeName="REAL">
+      <comment>Calculo</comment>
+    </variables>
+    <variables name="RgObj" typeName="REAL">
+      <comment>Calculo</comment>
+    </variables>
+    <variables name="Praw" typeName="REAL">
+      <comment>Calculo</comment>
+    </variables>
+    <variables name="Pot" typeName="REAL">
+      <comment>Calculo</comment>
+    </variables>
+    <variables name="PotN" typeName="REAL">
+      <comment>Calculo</comment>
+    </variables>
+    <variables name="Alfa" typeName="REAL">
+      <comment>Calculo</comment>
+    </variables>
+    <variables name="Gm" typeName="REAL">
+      <comment>Calculo</comment>
+    </variables>
+    <variables name="hDk" typeName="REAL">
+      <comment>Constante de MPC_Datos</comment>
+    </variables>
+    <variables name="cPh0" typeName="REAL">
+      <comment>Constante de MPC_Datos</comment>
+    </variables>
+    <variables name="cPs" typeName="REAL">
+      <comment>Constante de MPC_Datos</comment>
+    </variables>
+    <variables name="cPmax" typeName="REAL">
+      <comment>Constante de MPC_Datos</comment>
+    </variables>
+    <variables name="cDP" typeName="REAL">
+      <comment>Constante de MPC_Datos</comment>
+    </variables>
+    <variables name="cHuQ" typeName="REAL">
+      <comment>Constante de MPC_Datos</comment>
+    </variables>
+    <variables name="cHuR" typeName="REAL">
+      <comment>Constante de MPC_Datos</comment>
+    </variables>
+    <variables name="cDRg" typeName="REAL">
+      <comment>Constante de MPC_Datos</comment>
+    </variables>
+    <variables name="cTb0" typeName="REAL">
+      <comment>Constante de MPC_Datos</comment>
+    </variables>
+    <variables name="cTg0" typeName="REAL">
+      <comment>Constante de MPC_Datos</comment>
+    </variables>
+    <variables name="cQj0" typeName="REAL">
+      <comment>Constante de MPC_Datos</comment>
+    </variables>
+    <variables name="cPm0" typeName="REAL">
+      <comment>Constante de MPC_Datos</comment>
+    </variables>
+    <variables name="cCd" typeName="REAL">
+      <comment>Constante de MPC_Datos</comment>
+    </variables>
+    <variables name="cEf" typeName="REAL">
+      <comment>Constante de MPC_Datos</comment>
+    </variables>
+    <variables name="xo" typeName="ARRAY[0..4] OF REAL">
+      <comment>Observador</comment>
+    </variables>
+    <variables name="xt" typeName="ARRAY[0..4] OF REAL">
+      <comment>Observador</comment>
+    </variables>
+    <variables name="xd" typeName="ARRAY[0..4] OF REAL">
+      <comment>Observador</comment>
+    </variables>
+    <variables name="xk" typeName="ARRAY[0..3] OF REAL">
+      <comment>Estados del H infinito</comment>
+    </variables>
+    <variables name="xn" typeName="ARRAY[0..3] OF REAL">
+      <comment>Estados del H infinito</comment>
+    </variables>
+    <variables name="hBk" typeName="ARRAY[0..3] OF REAL">
+      <comment>H infinito</comment>
+    </variables>
+    <variables name="hCk" typeName="ARRAY[0..3] OF REAL">
+      <comment>H infinito</comment>
+    </variables>
+    <variables name="hAw" typeName="ARRAY[0..3] OF REAL">
+      <comment>H infinito</comment>
+    </variables>
+    <variables name="xp" typeName="ARRAY[0..9] OF REAL">
+      <comment>MPC</comment>
+    </variables>
+    <variables name="z" typeName="ARRAY[0..9] OF REAL">
+      <comment>MPC</comment>
+    </variables>
+    <variables name="mf" typeName="ARRAY[0..9] OF REAL">
+      <comment>MPC</comment>
+    </variables>
+    <variables name="li" typeName="ARRAY[0..9] OF REAL">
+      <comment>MPC</comment>
+    </variables>
+    <variables name="ls" typeName="ARRAY[0..9] OF REAL">
+      <comment>MPC</comment>
+    </variables>
+    <variables name="mFe" typeName="ARRAY[0..9] OF REAL">
+      <comment>MPC</comment>
+    </variables>
+    <variables name="mDi" typeName="ARRAY[0..9] OF REAL">
+      <comment>MPC</comment>
+    </variables>
+    <variables name="rf" typeName="ARRAY[0..23] OF REAL">
+      <comment>Referencia futura menos cerveza</comment>
+    </variables>
+    <variables name="mH" typeName="ARRAY[0..9,0..9] OF REAL">
+      <comment>Matriz del MPC</comment>
+    </variables>
+    <variables name="mHx" typeName="ARRAY[0..9,0..9] OF REAL">
+      <comment>Matriz del MPC</comment>
+    </variables>
+    <variables name="mHr" typeName="ARRAY[0..9,0..23] OF REAL">
+      <comment>Matriz del MPC</comment>
+    </variables>
+    <variables name="oA" typeName="ARRAY[0..4,0..4] OF REAL">
+      <comment>Matriz del observador menos identidad</comment>
+    </variables>
+    <variables name="oB" typeName="ARRAY[0..4,0..1] OF REAL">
+      <comment>Matriz del observador</comment>
+    </variables>
+    <variables name="oL" typeName="ARRAY[0..4,0..1] OF REAL">
+      <comment>Matriz del observador</comment>
+    </variables>
+    <variables name="hAk" typeName="ARRAY[0..3,0..3] OF REAL">
+      <comment>Matriz del H infinito</comment>
+    </variables>
+    <variables name="Vigila" typeName="TON">
+      <comment>Vigilancia de comunicacion, 5 s</comment>
+    </variables>
+    <variables name="Espera" typeName="TON">
+      <comment>Espera de bomba y ventilador, 3 s</comment>
+    </variables>
+    <variables name="FlancoMarcha" typeName="R_TRIG">
+      <comment>Flanco de marcha</comment>
+    </variables>
+  </dataBlock>
+</STExchangeFile>

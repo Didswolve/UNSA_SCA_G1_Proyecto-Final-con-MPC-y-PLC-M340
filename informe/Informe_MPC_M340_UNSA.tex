@@ -1,0 +1,1384 @@
+
+\documentclass[12pt,a4paper,oneside]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,textcomp}
+\usepackage[spanish,es-tabla,es-noshorthands]{babel}
+\usepackage{amsmath,amssymb,graphicx,xcolor,booktabs,tabularx,array,longtable,listings,enumitem}
+\usepackage[a4paper,left=2.3cm,right=2.3cm,top=2.5cm,bottom=2.5cm,
+  headheight=28pt,headsep=13.9bp,footskip=30pt]{geometry}
+\usepackage{fancyhdr,titlesec,caption,subcaption,tikz}
+\usepackage[titles]{tocloft}
+\usepackage[section]{placeins}
+\usepackage[nocompress]{cite}
+\renewcommand{\citeleft}{[}
+\renewcommand{\citeright}{]}
+\renewcommand{\citepunct}{], [}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{azulA}{HTML}{102C57}
+\definecolor{azulB}{HTML}{235894}
+\definecolor{azulC}{HTML}{377DC3}
+\definecolor{gris}{HTML}{647382}
+\definecolor{borde}{HTML}{BED4EB}
+\definecolor{fondo}{HTML}{EEF4FC}
+\definecolor{verde}{HTML}{1C733C}
+\definecolor{morado}{HTML}{7D2D9B}
+
+\newcommand{\ConfigurarEncabezado}{%
+  \fancyhf{}%
+  \fancyhead[L]{\raisebox{9.6bp}{\small\bfseries\color{azulA}\EncIzq}}%
+  \fancyhead[R]{\raisebox{9.6bp}{\small\color{azulB}\EncDer}}%
+  \fancyfoot[C]{\small\bfseries\color{azulB}\thepage}%
+  \renewcommand{\headrulewidth}{0.5pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+  \renewcommand{\headrule}{{\color{borde}\hrule width\headwidth height\headrulewidth}}%
+}
+\fancypagestyle{informe}{\ConfigurarEncabezado}
+\fancypagestyle{plain}{\ConfigurarEncabezado}
+\pagestyle{informe}
+\setlength{\parindent}{0.62cm}
+\setlength{\parskip}{0pt}
+\linespread{1}
+
+\setcounter{secnumdepth}{3}
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\Alph{subsection}}
+\renewcommand{\thesubsubsection}{\arabic{subsubsection}}
+\makeatletter
+\renewcommand{\p@subsection}{\thesection-}
+\renewcommand{\p@subsubsection}{\thesection-\thesubsection}
+\makeatother
+\titleformat{\section}{\Large\bfseries\color{azulA}\raggedright}{\thesection.}{0.5em}{}
+  [{\color{azulB}\titlerule[0.4pt]}]
+\titleformat{\subsection}{\large\bfseries\color{azulB}\raggedright}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{azulC}\raggedright}{\thesubsubsection)}{0.5em}{}
+\titlespacing{\section}{0pt}{13pt plus 2pt}{2.6pt}
+\titlespacing{\subsection}{0pt}{4.5pt plus 2pt}{1.5pt}
+\titlespacing{\subsubsection}{0pt}{4.5pt plus 2pt}{1.5pt}
+\usepackage{indentfirst}
+
+\setcounter{tocdepth}{3}
+\renewcommand{\cftsecleader}{\hfill}
+\renewcommand{\cftsecaftersnum}{.}
+\renewcommand{\cftsubsecaftersnum}{.}
+\renewcommand{\cftsubsubsecaftersnum}{)}
+\setlength{\cftbeforesecskip}{11.7pt}
+\setlength{\cftbeforesubsecskip}{3pt}
+\setlength{\cftbeforesubsubsecskip}{0pt}
+\setlength{\cftsecindent}{0pt}
+\setlength{\cftsecnumwidth}{2.4em}
+\setlength{\cftsubsecindent}{2.4em}
+\setlength{\cftsubsecnumwidth}{1.7em}
+\setlength{\cftsubsubsecindent}{4.1em}
+\setlength{\cftsubsubsecnumwidth}{1.6em}
+
+\setlist{leftmargin=29.3bp,itemsep=10pt,parsep=0pt,topsep=10pt,partopsep=0pt}
+\setlist[itemize]{label={\raisebox{0.2ex}{\rule{3.6bp}{3.6bp}}},labelsep=7bp}
+\setlist[enumerate]{label=\arabic*.,labelsep=0.5em}
+
+\captionsetup{font=small,labelfont={bf,color=azulA},labelsep=colon,skip=6pt}
+\captionsetup[figure]{labelsep=period}
+\captionsetup[table]{position=top,labelsep=newline,justification=centering,textfont=sc,skip=6pt}
+\renewcommand{\thetable}{\Roman{table}}
+\addto\captionsspanish{\renewcommand{\figurename}{Fig.}\renewcommand{\tablename}{TABLA}}
+\renewcommand{\lstlistingname}{Listing}
+
+\lstset{language=Python,
+  basicstyle=\ttfamily\fontsize{8}{9.27}\selectfont,
+  keywordstyle=\color{azulA},
+  commentstyle=\itshape\color{verde},
+  stringstyle=\color{morado},
+  numbers=left,numberstyle=\tiny\color{gris},numbersep=5pt,
+  frame=single,framerule=0.6pt,rulecolor=\color{borde},backgroundcolor=\color{fondo},
+  framesep=3bp,xleftmargin=10bp,xrightmargin=3.6bp,
+  breaklines=true,breakindent=20bp,showstringspaces=false,keepspaces=true,tabsize=4,
+  captionpos=b,aboveskip=14pt,belowskip=8pt,upquote=true,columns=fullflexible,
+  literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1
+           {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1 {Ñ}{{\~N}}1
+           {¿}{{?`}}1 {¡}{{!`}}1 {°}{{$^\circ$}}1}
+
+\newcommand{\Th}[1]{\leavevmode\normalfont\small\bfseries\color{azulA}#1}
+\newcommand{\Resumen}[1]{\textbf{\textit{Resumen}---#1}\par}
+\newcommand{\PalabrasClave}[1]{\textbf{\textit{Palabras clave}---#1}\par}
+\widowpenalty=10000 \clubpenalty=10000
+\raggedbottom
+
+\newcommand{\Portada}{%
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1bp,y=-1bp,shift={(current page.north west)},
+  every node/.style={inner sep=0pt,outer sep=0pt},
+  c/.style={anchor=base,align=center},
+  execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000{}}]
+\fill[azulA] (65.2,66.9) rectangle (69.7,767.5);
+\fill[azulC] (71.7,66.9) rectangle (73.2,767.5);
+\node[c,font=\bfseries\color{azulA}\fontsize{17.2}{21.6}\selectfont]
+  at (311,104) {UNIVERSIDAD NACIONAL DE\\SAN AGUSTÍN DE AREQUIPA};
+\node[c,font=\large\scshape\color{azulB}] at (311,138) {\Facultad};
+\node[c,font=\normalsize\scshape\color{azulB}] at (311,158) {\Escuela};
+\fill[borde] (99,174) rectangle (523,174.8);
+\node[anchor=north] at (311,189) {\includegraphics[height=119bp]{imagenes/escudo.png}};
+\node[c,font=\small\bfseries\color{azulB}] at (311,336) {\MakeUppercase{\Curso}};
+\node[c,font=\Large\bfseries\color{azulA}] at (311,364) {\MakeUppercase{\TipoInforme}};
+\node[anchor=north,align=center,fill=fondo,draw=borde,line width=.45pt,
+  text width=400bp,inner xsep=11.7bp,inner ysep=15.5bp,
+  font=\color{azulA}\bfseries\fontsize{16.5}{20.7}\selectfont]
+  at (311,388) {Control predictivo basado en modelo (MPC)\\con Modicon M340 para una\\bomba de calor industrial\par\vspace{7bp}
+  {\color{azulB}\normalfont\fontsize{13.6}{16.3}\selectfont Validación en gemelo digital y \textit{hardware-in-the-loop}\par}};
+\node[anchor=north west,text width=424bp] at (99,543) {%
+  \setlength{\parindent}{0pt}\linespread{1}\selectfont
+  \begin{tabular}{@{}p{104bp}@{}p{317bp}@{}}
+  \textcolor{azulA}{\textbf{Docente}} & \Docente\\[10bp]
+  \textcolor{azulA}{\textbf{Grupo}} & \Grupo\\[10bp]
+  \textcolor{azulA}{\textbf{Integrantes}} & Condori Ramos, Alexander Luis\\[5bp]
+  & Mamani Mamani, Romario Wiliam\\[5bp]
+  & Riveros Peralta, Wild Dietmar
+  \end{tabular}};
+\fill[borde] (99,684) rectangle (523,684.9);
+\node[c,font=\bfseries\color{azulA}] at (311,711) {\CiudadPais};
+\node[c,font=\normalsize\color{azulB}] at (311,731) {\Anio};
+\end{tikzpicture}
+\end{titlepage}
+\pagenumbering{arabic}
+\hypersetup{pageanchor=true}
+\pagestyle{informe}}
+\renewcommand{\theHsubsection}{\theHsection.\arabic{subsection}}
+\renewcommand{\theHsubsubsection}{\theHsubsection.\arabic{subsubsection}}
+
+\newcommand{\Universidad}{Universidad Nacional de San Agustín de Arequipa}
+\newcommand{\Facultad}{Facultad de Producción y Servicios}
+\newcommand{\Escuela}{Escuela Profesional de Ingeniería Electrónica}
+\newcommand{\Curso}{Sistemas de Control Avanzado}
+\newcommand{\TipoInforme}{Informe final de proyecto}
+\newcommand{\Tema}{Control predictivo basado en modelo (MPC) con Modicon M340 para una bomba de calor industrial: validación en gemelo digital y Hardware-in-the-Loop}
+\newcommand{\Docente}{Ing. Juan Carlos Cutipa Luque}
+\newcommand{\Grupo}{1}
+\newcommand{\Integrantes}{\item Condori Ramos, Alexander Luis\item Mamani Mamani, Romario Wiliam\item Riveros Peralta, Wild Dietmar}
+\newcommand{\CiudadPais}{Arequipa -- Perú}
+\newcommand{\Anio}{2026}
+\newcommand{\EncIzq}{SCA -- MPC en M340 para bomba de calor}
+\newcommand{\EncDer}{UNSA -- Ing. Electrónica}
+\hypersetup{pdftitle={Control predictivo con Modicon M340 para una bomba de calor industrial},pdfauthor={Alexander Luis Condori Ramos, Romario Wiliam Mamani Mamani y Wild Dietmar Riveros Peralta},pdfsubject={Sistemas de Control Avanzado, UNSA}}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{etoolbox}
+\pretocmd{\section}{\FloatBarrier\Needspace{12\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{6\baselineskip}}{}{}
+\pretocmd{\subsubsection}{\Needspace{4\baselineskip}}{}{}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\topfraction}{.91}
+\renewcommand{\bottomfraction}{.86}
+\renewcommand{\textfraction}{.08}
+\renewcommand{\floatpagefraction}{.72}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+\setlength{\cftsecnumwidth}{1.25cm}
+\setlength{\cftsubsecindent}{1cm}
+\setlength{\cftsubsubsecindent}{1.72cm}
+\addto\captionsspanish{\renewcommand{\contentsname}{Índice}\renewcommand{\refname}{Referencias}}
+\urlstyle{same}
+\begin{document}
+\Portada
+\tableofcontents
+\newpage
+
+
+\thispagestyle{empty}
+\vspace*{71bp}
+\phantomsection\addcontentsline{toc}{section}{Resumen}
+\begin{center}{\Large\bfseries\color{azulA}Resumen}\end{center}
+\vspace{2bp}
+{\color{borde}\hrule height .65pt}
+\vspace{15bp}
+\begingroup
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{11pt}
+\linespread{1.18}\selectfont
+Se implementó en un Modicon M340 un controlador predictivo basado en modelo (MPC) para regular la temperatura de un fermentador de 100~L. El programa coordina la extracción de calor de la chaqueta y la consigna de un depósito de 70~L de glicol. Un regulador $H_\infty$ ajusta la potencia del compresor. El control se evaluó con una planta no lineal de ocho estados en MATLAB.
+
+El MPC cumplió los criterios de aceptación en los cinco escenarios simulados de 240~h. En el caso con perturbaciones combinadas, el error máximo de la cerveza fue de 0,0290~°C frente a 0,1686~°C con el control proporcional e integral (PI) sin acceso a los estados biológicos. En el lote nominal, la energía del compresor calculada con el MPC fue de 24,84~kWh. El PI con consigna de glicol a $-19$~°C alcanzó un consumo similar, aunque su error de glicol excedió el límite admisible.
+
+El simulador de Control Expert completó las 240~h con un error máximo de 0,0167~°C. El M340 físico reprodujo las primeras 30~h en dos ensayos, con un error máximo de 0,0064~°C y una duración máxima de tarea de 10~ms. Ante la pérdida simulada de caudal, el programa anuló ambos mandos. La interrupción del enlace USB limitó la verificación física a la etapa inicial del lote.
+\par\endgroup
+
+\vspace{12bp}\noindent\textbf{\textit{\color{azulA}Palabras clave}}---Control predictivo, Modicon M340, bomba de calor, fermentación, gemelo digital, Modbus TCP.\par\clearpage
+
+\section{Introducción}
+
+\subsection{Demanda de frío durante el lote}
+
+La levadura libera un máximo de 29,3~W a las 55,3~h del lote nominal. La chaqueta del fermentador alcanza su mayor extracción de calor a las 143,6~h, cuando el sustrato está prácticamente agotado. En ese instante se requieren 118,6~W para mantener el descenso de temperatura y compensar el calor que entra por las paredes del recipiente.
+
+La mezcladora regula la fracción de glicol frío que entra en la chaqueta. Al abrirla, el líquido del depósito recibe más calor desde el fermentador. Si el compresor tarda en compensar ese aporte, el glicol se calienta y disminuye la capacidad de enfriamiento de la chaqueta. La temperatura de la cerveza depende, por tanto, de dos acciones con tiempos de respuesta distintos.
+
+El objetivo del proyecto fue ejecutar en el controlador lógico programable (PLC) Modicon M340 una estrategia que coordinara esas acciones durante la fermentación, el descenso y el mantenimiento en frío. Se plantearon tres objetivos específicos.
+
+\begin{itemize}
+
+\item Formular un modelo térmico y comprobar su aproximación lineal mediante escalones de calor y potencia.
+
+\item Comparar el seguimiento de la receta y el consumo calculado del compresor con tres configuraciones de control proporcional e integral (PI).
+
+\item Verificar el programa en el simulador de Control Expert y medir en la CPU física la duración de la tarea, la respuesta a las órdenes y la actuación ante una pérdida de caudal.
+
+\end{itemize}
+
+\subsection{Receta y alcance del banco de ensayos}
+
+La receta nominal de la Fig.~\ref{f:cobertura} mantiene el producto a 13~°C durante 120~h. El descenso hasta $-1{,}5$~°C toma 24~h y el mantenimiento ocupa las 96~h restantes. El paso al descenso exige también el aviso de agotamiento del azúcar. Cuando el aviso llega antes de la hora 120, el controlador puede anticipar el cambio de pendiente sin adelantar la transición de etapa.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.89\linewidth]{../figuras/cobertura.pdf}
+\caption{Trayectoria nominal y duración de las pruebas. Los dos registros de la CPU física cubren el mismo intervalo inicial de 30~h.}\label{f:cobertura}
+\end{figure}
+
+El gemelo digital representa el fermentador, la circulación de glicol y la bomba de calor. En la simulación con hardware en el lazo (\textit{hardware-in-the-loop}, HIL), la CPU física recibe las temperaturas y determina los mandos. MATLAB integra la planta y registra la respuesta. La energía del compresor se calculó integrando la potencia simulada. Los tiempos de comunicación y de ejecución de la tarea sí se midieron en el banco.
+
+\section{Fundamentos del diseño}
+
+\subsection{Fermentación e intercambio de calor}
+
+Rodman y Gerogiorgis estudiaron la influencia de las condiciones de fermentación sobre la evolución del producto \cite{r1}. La cinética de De Andrés-Toro y colaboradores distingue poblaciones de levadura con distintos niveles de actividad \cite{r2}. Para el fermentador de 100~L se emplearon los parámetros de fermentación convencional recogidos por Pilarski y Gerogiorgis \cite{r3} y el balance energético estudiado por Rodman \cite{r4}. La tasa de consumo del sustrato permite calcular el calor generado dentro del tanque.
+
+El ciclo de compresión de vapor toma como referencia el banco de Bejarano y colaboradores \cite{r5}. Su capacidad frigorífica nominal de 474,43~W corresponde al calor extraído por unidad de tiempo. Los 505,67~W corresponden a la potencia nominal del compresor. El modelo representa el retraso entre ambos mediante la capacidad térmica del evaporador. Para estudiar arranques y paradas individuales se necesitaría una descripción más detallada de la distribución del refrigerante, como la de Li y Alleyne \cite{r6}.
+
+\subsection{Predicción de la demanda y estimación de las cargas}
+
+El MPC evalúa una secuencia de acciones, aplica la primera y repite la optimización después de actualizar las mediciones \cite{r7}. Con un horizonte de dos horas, a la hora 119 el predictor ya considera la primera hora de enfriamiento. Una variación imprevista del ambiente, en cambio, debe estimarse a partir de su efecto sobre las temperaturas.
+
+La estimación de perturbaciones permite compensar errores persistentes del predictor \cite{r8}. Dos termómetros bastan para observar el efecto térmico conjunto de las cargas, aunque pueden resultar insuficientes para identificar por separado el calor biológico y el que atraviesa las paredes. El uso de un depósito como reserva de frío relaciona la planificación de las acciones con el trabajo eléctrico de la bomba de calor \cite{r9}.
+
+\subsection{Ejecución industrial}
+
+La literatura sobre MPC en PLC incluye tanto el cálculo local como el uso de un servidor externo para problemas de mayor dimensión \cite{r10}. Horváth y colaboradores estudiaron la prueba integrada del optimizador en un PLC industrial \cite{r11}. Otros trabajos documentan su implementación en distintas plataformas \cite{r12}, \cite{r13}. En el M340 se eligió el cálculo local de diez variables. Las matrices constantes se prepararon en MATLAB y el PLC actualiza los términos que dependen de las mediciones y de la receta.
+
+\section{Modelo y dimensionamiento de la planta}
+
+\subsection{Circuito térmico e instrumentación}
+
+La Fig.~\ref{f:plano} muestra el recorrido del calor desde la cerveza hasta el ambiente. La chaqueta transfiere energía al glicol y el evaporador la retira del depósito. El compresor aporta el trabajo necesario para que el condensador ceda calor al aire. El tanque, el depósito y el evaporador pueden almacenar energía, de modo que un cambio de potencia tarda en manifestarse en la temperatura del producto.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{../figuras/d_plano.pdf}
+\caption{Plano funcional del fermentador y de la bomba de calor. Las líneas discontinuas representan señales de control.}\label{f:plano}
+\end{figure}
+
+En la simulación, TT-1 entrega la temperatura de la cerveza $T_b$ y TT-2 la del glicol $T_g$. El M340 envía a TV-1 la fracción de mezcla $\alpha$ y a K-1 la potencia $P$. La señal de agotamiento del sustrato permite autorizar el enfriamiento. Los instrumentos del plano representan funciones del modelo. Durante los ensayos con el PLC, MATLAB suministró las mediciones y recibió ambos mandos.
+
+La planta tiene ocho estados físicos. Cinco describen la composición del producto y tres corresponden a $T_b$, $T_g$ y la temperatura de evaporación $T_e$. Se supone mezcla uniforme en cada recipiente y se desprecia el almacenamiento de energía en la chaqueta. Los balances tampoco incluyen el tiempo de transporte del glicol por las tuberías.
+
+\subsection{Fermentación y carga térmica}
+
+La cinética de De Andrés-Toro y colaboradores \cite{r2} emplea aquí los parámetros de fermentación convencional de Pilarski y Gerogiorgis \cite{r3}. En la Fig.~\ref{f:F13} se observa el acoplamiento entre la temperatura y el consumo de azúcar. La temperatura modifica las tasas de reacción y la desaparición del sustrato libera calor dentro del tanque.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.83\linewidth]{imagenes/Pilsen/03_Imagenes_del_usuario/im1.png}
+\caption{Estados biológicos y generación de calor en el lote de 100~L. El dióxido de carbono queda fuera del vector de estados.}\label{f:F13}
+\end{figure}
+
+El lote comienza con 0,08~g/L de biomasa activa $X_A$, 1,92~g/L de biomasa en adaptación $X_L$ y 2~g/L de células muertas en suspensión $X_D$. La concentración inicial de sustrato es $S_0=130$~g/L y la de etanol $E$ es nula. El tiempo de integración se expresa en segundos. Las tasas específicas se dividen entre 3600 para convertirlas de horas inversas a segundos inversos.
+
+\begin{equation}\label{e:activas}
+\dot X_A=\frac{(\mu_x-\mu_{DT})X_A+\mu_L X_L}{3600}
+\end{equation}
+
+\begin{equation}\label{e:lagmuertas}
+\dot X_L=-\frac{\mu_L X_L}{3600},\qquad \dot X_D=\frac{\mu_{DT}X_A-\mu_{SD}X_D}{3600}
+\end{equation}
+
+El término $\mu_L X_L$ representa la incorporación de nuevas células activas desde la población en adaptación. La muerte celular transfiere biomasa a $X_D$ y la sedimentación la retira de la suspensión. El consumo de sustrato $S$ y la producción de etanol dependen de la biomasa activa según
+
+\begin{equation}\label{e:consumos}
+\dot S=-\frac{\mu_{s0}}{3600}\frac{S}{k_s+S}X_A,\qquad \dot E=\frac{\mu_{e0}}{3600}\frac{S}{k_s+S}\max\left(0,1-\frac{E}{0{,}5S_0}\right)X_A.
+\end{equation}
+
+El factor $S/(k_s+S)$ reduce el consumo cerca del agotamiento. A 13~°C vale 0,993 al inicio y 0,125 al alcanzar 0,13~g/L de sustrato. El crecimiento depende del sustrato remanente según $\mu_x=\mu_{x0}S/(0{,}5S_0+E)$. La tasa de sedimentación se calcula como $\mu_{SD}=\mu_{SD0}(0{,}5S_0)/(0{,}5S_0+E)$. El aumento del etanol reduce ambas tasas para una concentración fija de sustrato.
+
+Cada coeficiente de la Tabla~\ref{t:coefcin} se calcula como $\theta=\exp[A_\theta+B_\theta/(T_b+273{,}15)]$, con $T_b$ en grados Celsius. La última columna permite comprobar la evaluación a la temperatura inicial.
+
+\begin{table}[htbp]\centering\small
+\caption{Parámetros de fermentación convencional y evaluación a 13~°C}\label{t:coefcin}
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.19000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.18000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.38000\linewidth-2\tabcolsep\relax}}
+\toprule
+\Th{Coeficiente} & \Th{$A_\theta$} & \Th{$B_\theta$ (K)} & \Th{Valor calculado a 286,15~K}\\
+\midrule
+$\mu_{SD0}$ & 33,82 & $-10\,033{,}28$ & 0,28851~h$^{-1}$\\
+$\mu_{x0}$ & 108,31 & $-31\,934{,}09$ & 0,03729~h$^{-1}$\\
+$\mu_{s0}$ & $-41{,}92$ & $11\,654{,}64$ & 0,30396~h$^{-1}$\\
+$\mu_{e0}$ & 3,27 & $-1267{,}24$ & 0,31393~h$^{-1}$\\
+$\mu_{DT}$ & 130,16 & $-38\,313$ & 0,02396~h$^{-1}$\\
+$\mu_L$ & 30,72 & $-9501{,}54$ & 0,08335~h$^{-1}$\\
+$k_s$ & $-119{,}63$ & $34\,203{,}95$ & 0,90623~g/L\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La potencia térmica liberada es $Q_{\mathrm{fer}}=-H_s V_b\dot S$, con $H_s=587$~J/g y $V_b=100$~L. Entre 130 y 0,13~g/L se consumen 12\,987~g de azúcar y se liberan 7,62~MJ. El lote nominal alcanza ese umbral a las 107,2~h. La potencia media hasta ese instante es de 19,75~W y el máximo de 29,3~W ocurre a las 55,3~h.
+
+El descenso de temperatura requiere que hayan transcurrido 120~h y que $S$ sea igual o inferior al umbral. La cinética continúa hasta que se cumplen ambas condiciones. Al iniciar la rampa se fijan las cinco concentraciones y se anula $Q_{\mathrm{fer}}$ para evitar extrapolar las tasas a temperaturas de almacenamiento. El modelo deja fuera la maduración y la calidad sensorial.
+
+\subsection{Balances de energía y mezcla de glicol}
+
+El balance del fermentador sigue el tratamiento de Rodman \cite{r4}. La potencia $Q_j$ sale de la cerveza y entra en el depósito. El ambiente a temperatura $T_a$ intercambia calor con ambos recipientes a través de sus paredes. Las bombas aportan $Q_{\mathrm{aux}}$ al glicol y las perturbaciones de carga se introducen mediante $Q_{\mathrm{ext}}$. El flujo $Q_{ge}$ pasa del depósito al evaporador.
+
+\begin{equation}\label{e:balcerveza}
+C_b\dot T_b=Q_{\mathrm{fer}}+UA_b(T_a-T_b)-Q_j
+\end{equation}
+
+\begin{equation}\label{e:balglicol}
+C_g\dot T_g=Q_j+UA_g(T_a-T_g)+Q_{\mathrm{aux}}+Q_{\mathrm{ext}}-Q_{ge}
+\end{equation}
+
+La Tabla~\ref{t:tanques} recoge los valores nominales redondeados que se usan en los cálculos de dimensionamiento. Para la integración, MATLAB emplea $UA_b=2{,}2222222222$~W/K y conserva la precisión del archivo \texttt{dimensionamiento.mat} para $C_g$ y $c_p$. El calor específico efectivo se infirió de la potencia del evaporador y del salto térmico de referencia.
+
+\begin{table}[htbp]\centering\small
+\caption{Parámetros nominales del tanque, del depósito y de la circulación}\label{t:tanques}
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.19000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.30000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.51000\linewidth-2\tabcolsep\relax}}
+\toprule
+\Th{Símbolo} & \Th{Valor} & \Th{Criterio de modelado}\\
+\midrule
+$C_b$ & 400\,000~J/K & Capacidad térmica asignada a 100~L de producto.\\
+$C_g$ & 251\,664,5~J/K & Capacidad térmica asignada a 70~L de glicol.\\
+$UA_b$ & 2,222~W/K & Conductancia del fermentador al ambiente.\\
+$UA_g$ & 1~W/K & Conductancia del depósito al ambiente.\\
+$UA_j$ & 210~W/K & Conductancia efectiva de la chaqueta.\\
+$\dot m_j$ & 0,2~kg/s & Caudal másico nominal de recirculación.\\
+$c_p$ & 3370,37~J/(kg$\cdot$K) & Calor específico efectivo del glicol.\\
+$T_a$ & 20~°C & Ambiente del caso nominal.\\
+$Q_{\mathrm{aux}}$ & 30~W & Aporte térmico de las bombas al depósito.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+En la Fig.~\ref{f:F15}, la válvula combina una fracción $\alpha$ de glicol frío con una fracción $1-\alpha$ de retorno. La bomba mantiene el caudal total $\dot m_j$. En los balances se usa $T_b$ para el producto, $T_i$ para la entrada y $T_o$ para la salida de la chaqueta.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{imagenes/Pilsen/03_Imagenes_del_usuario/im3.png}
+\caption{Recirculación del glicol y transferencia de calor a través de la pared del fermentador.}\label{f:F15}
+\end{figure}
+
+La capacidad calorífica por unidad de tiempo $C_d$ y la eficacia $\varepsilon$ determinan el aumento de temperatura del fluido en cada paso por la chaqueta.
+
+\begin{equation}\label{e:eficacia}
+C_d=\dot m_j c_p,\qquad \varepsilon=1-\exp\left(-\frac{UA_j}{C_d}\right)
+\end{equation}
+
+La mezcla cumple $T_i=\alpha T_g+(1-\alpha)T_o$ y la salida satisface $T_o=T_i+\varepsilon(T_b-T_i)$. Al eliminar ambas temperaturas de $Q_j=C_d(T_o-T_i)$ se obtiene
+
+\begin{equation}\label{e:chaquetadirecta}
+Q_j=C_d\frac{\alpha\varepsilon}{\alpha+(1-\alpha)\varepsilon}(T_b-T_g)
+\end{equation}
+
+Si el caudal se anula, el programa asigna $Q_j=0$ antes de evaluar \eqref{e:eficacia}. Con circulación nominal, $C_d\varepsilon=180{,}44$~W/K. Al final del enfriamiento, la cerveza está a $-1{,}5$~°C y el límite de entrada de $-3$~°C admite un salto local de 1,5~K. La capacidad de intercambio en ese punto es de 270,65~W, siempre que el depósito conserve suficiente frío.
+
+En el caso 5, el caudal y la conductancia disminuyen un 20~\% y el calor específico baja un 10~\%. La eficacia aumenta de 26,77 a 29,26~\% porque el glicol se aproxima más a la temperatura del producto en cada paso. Sin embargo, el menor caudal transporta menos energía. El producto $C_d\varepsilon$ se reduce a 142,01~W/K y el límite local de extracción pasa a 213,01~W.
+
+\subsection{Evaporador y ciclo de compresión}
+
+La Fig.~\ref{f:F17} corresponde a la etapa inicial del diseño, en la que el compresor se encendía y apagaba mediante la señal binaria $\sigma$. La versión utilizada por el MPC admite modulación continua de $P$ entre cero y la potencia nominal. Los transitorios de arranque y parada descritos por Li y Alleyne \cite{r6} quedan fuera de esta aproximación.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{imagenes/Pilsen/03_Imagenes_del_usuario/im5.png}
+\caption{Circuito secundario de glicol y ciclo frigorífico por compresión de vapor en el diseño inicial.}\label{f:F17}
+\end{figure}
+
+El evaporador acumula la diferencia entre el calor recibido del glicol y la potencia frigorífica $Q_e$. El ciclo entrega al ambiente $Q_c$, que incluye el trabajo del compresor. Las temperaturas de evaporación y condensación se expresan en kelvin.
+
+\begin{equation}\label{e:balevaporador}
+C_e\dot T_e=Q_{ge}-Q_e,\qquad Q_{ge}=K_e(T_g+273{,}15-T_e)
+\end{equation}
+
+\begin{equation}\label{e:capacidad}
+Q_e=\eta P\frac{T_e}{T_c-T_e},\qquad Q_c=Q_e+P
+\end{equation}
+
+El banco de Bejarano y colaboradores \cite{r5} proporciona el punto de referencia de 474,43~W de capacidad y 505,67~W de potencia con glicol a $-20$~°C. Se supone una evaporación a $-30$~°C. Al dividir la capacidad por el salto de 10~K se obtiene $K_e$. La fracción $\eta$ resulta del cociente entre el desempeño frigorífico de referencia y el ideal de Carnot. La Tabla~\ref{t:cicloparam} distingue estos cálculos de las hipótesis de diseño.
+
+\begin{table}[htbp]\centering\small
+\caption{Parámetros de la representación reducida de la bomba de calor}\label{t:cicloparam}
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.20000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.26000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.54000\linewidth-2\tabcolsep\relax}}
+\toprule
+\Th{Magnitud} & \Th{Valor} & \Th{Procedencia o función}\\
+\midrule
+$C_e$ & 10\,000~J/K & Hipótesis de acumulación térmica.\\
+$K_e$ & 47,443~W/K & Cálculo a partir del salto supuesto de 10~K.\\
+$\eta$ & 0,2701 & Fracción calculada del desempeño ideal.\\
+$T_c$ & 313,15~K & Condensación nominal supuesta a 40~°C.\\
+$T_{e,\mathrm{dis}}$ & 243,15~K & Evaporación supuesta para el ajuste estacionario.\\
+$P_{\mathrm{nom}}$ & 505,67~W & Potencia de referencia y límite superior del mando.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+El equilibrio por sí solo deja indeterminada la capacidad térmica $C_e$. Si se fija momentáneamente la potencia frigorífica y se mantiene constante la temperatura del glicol, la escala de tiempo del contacto es $C_e/K_e$, unos 211~s en el diseño nominal. En el arranque nominal, el modelo fija $T_b=13$~°C y $T_g=-20$~°C y prepara un flujo inicial de 100~W hacia el evaporador. De \eqref{e:balevaporador} resulta $T_e(0)=253{,}15-100/K_e\simeq251{,}04$~K, distinto del valor empleado para el ajuste estacionario.
+
+\subsection{Geometría y demanda durante la rampa}
+
+La Fig.~\ref{f:geometria} representa el fermentador mediante un cilindro equivalente de 120~L brutos y 100~L útiles. La altura del líquido supera en 54~mm la de la chaqueta. El área lateral de 1,05~m$^2$ y el coeficiente global supuesto de 200~W/(m$^2\cdot$K) dan la conductancia de 210~W/K usada en \eqref{e:eficacia}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{../figuras/geometria.pdf}
+\caption{Secciones de los recipientes y vista en planta del depósito. Las bandas azules indican la altura activa de la chaqueta y el rayado representa el aislamiento supuesto.}\label{f:geometria}
+\end{figure}
+
+El dimensionamiento inicial por ciclos consideró 600~s de funcionamiento mínimo y una variación admisible de 2~K. El volumen mínimo calculado fue 61,57~L y se eligieron 70~L. Esa reserva equivale a 503,3~kJ por cada 2~K. Un exceso neto de 100~W durante los 300~s entre dos decisiones del MPC elevaría la temperatura del depósito en 0,119~K si persistiera sin corrección.
+
+Enfriar la cerveza de 13 a $-1{,}5$~°C exige retirar 5,80~MJ de energía sensible. Durante una rampa lineal de duración $\tau$, la chaqueta también retira el calor que atraviesa la pared. Si $t$ mide el tiempo desde el inicio del descenso y ambas duraciones se expresan en segundos, \eqref{e:balcerveza} da
+
+\begin{equation}\label{e:rampaideal}
+Q_{j,\mathrm{ideal}}(t)=\frac{14{,}5 C_b}{\tau}+UA_b\left(T_a-13+14{,}5\frac{t}{\tau}\right),\qquad 0<t<\tau
+\end{equation}
+
+La Fig.~\ref{f:rampa} muestra el aumento de la carga conforme se enfría el producto. A 20~°C de ambiente, la extracción ideal comienza en 82,68~W y alcanza 114,90~W justo antes de terminar la rampa. La simulación nominal registra un máximo de 118,6~W. Al comenzar el mantenimiento desaparecen los 67,13~W de la pendiente y quedan 47,77~W de carga ambiental.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.89\linewidth]{../figuras/rampa.pdf}
+\caption{Potencia de la chaqueta para un descenso ideal de 24~h con tres temperaturas ambientales. El origen coincide con la hora 120 del lote nominal.}\label{f:rampa}
+\end{figure}
+
+\subsection{Integración y cierre energético}
+
+El modelo previo en Simulink de la Fig.~\ref{f:F01} muestra la separación entre el cálculo del mando y el avance del proceso. El retardo unitario conserva los estados de una muestra para utilizarlos en la siguiente. En la etapa predictiva, la integración de la planta permanece en MATLAB y el programa del PLC sustituye al bloque de control.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.86\linewidth]{imagenes/F01.png}
+\caption{Modelo de Simulink de la etapa PI, con los bloques de control, integración y memoria de estados.}\label{f:F01}
+\end{figure}
+
+MATLAB integra la planta mediante Runge-Kutta de cuarto orden con paso de 30~s. Cada lote de 240~h comprende 28\,800 intervalos. Las cuatro evaluaciones de cada paso mantienen la misma orden de control. El vector de integración incluye los ocho estados físicos y dos acumuladores que registran el calor de fermentación y la energía neta transferida al conjunto.
+
+Al sumar \eqref{e:balcerveza}, \eqref{e:balglicol} y \eqref{e:balevaporador} se cancelan los flujos internos $Q_j$ y $Q_{ge}$. La potencia neta que modifica la energía almacenada es
+
+\begin{equation}\label{e:potencianeta}
+\Phi=Q_{\mathrm{fer}}+UA_b(T_a-T_b)+UA_g(T_a-T_g)+Q_{\mathrm{aux}}+Q_{\mathrm{ext}}-Q_e.
+\end{equation}
+
+La integral de $\Phi$ se calcula con las mismas etapas y pesos del integrador. Los incrementos de temperatura se toman respecto del inicio del lote.
+
+\begin{equation}\label{e:residuoenergia}
+R_k=C_b\Delta T_b+C_g\Delta T_g+C_e\Delta T_e-\int_{0}^{t_k}\Phi(t)\,dt
+\end{equation}
+
+El criterio del proyecto exige un máximo absoluto inferior a 0,01~J. En el caso nominal del MPC se obtuvo $7{,}26\times10^{-8}$~J. El cierre comprueba la coherencia de los flujos y la acumulación de energía. Para aislar el error de integración se contrastó el método de Runge-Kutta de cuarto orden (RK4) con el integrador DOP853 de SciPy en una prueba independiente en lazo abierto.
+
+Se partió del equilibrio en frío, con cerveza a $-1{,}5$~°C, glicol a $-20$~°C y ambiente a 20~°C. Los parámetros redondeados dan 47,773~W de extracción y 108,688~W de potencia del compresor. La potencia de equilibrio con los parámetros de MATLAB sin redondear es de 108,691~W. Durante las primeras dos horas se elevó un 20~\% la extracción de la chaqueta. Entre las horas 3 y 5 se aplicaron 25~W adicionales al compresor. El ensayo duró 12~h y cada integrador se reinició en los cambios de mando conservando las temperaturas.
+
+La Fig.~\ref{f:verpaso} compara cinco pasos de integración y tres capacidades del evaporador. En los quince ensayos el mayor error correspondió a la temperatura de evaporación. Al reducir el paso de 30 a 15~s con la capacidad nominal de 10~kJ/K, la desviación máxima cayó de $1{,}05\times10^{-6}$ a $6{,}16\times10^{-8}$~K. Para el glicol, el error a 30~s fue de $3{,}95\times10^{-8}$~K, inferior a la resolución de 0,001~°C del enlace. Esta comparación se limita a las órdenes prescritas.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.89\linewidth]{../figuras/verpaso.pdf}
+\caption{Error máximo de temperatura frente a la referencia DOP853 en el ensayo térmico en lazo abierto. Ambas escalas son logarítmicas.}\label{f:verpaso}
+\end{figure}
+
+\section{Diseño del control predictivo y del lazo robusto}
+
+\subsection{Distribución de las acciones de control}
+
+Cada vatio que la chaqueta retira de la cerveza entra como carga en el depósito de glicol. Esta relación, visible en los balances \eqref{e:balcerveza} y \eqref{e:balglicol}, vincula dos procesos con tiempos de respuesta diferentes. La mezcladora modifica de inmediato la extracción en el modelo. El compresor actúa primero sobre el evaporador y su efecto llega al tanque a través del glicol.
+
+La Fig.~\ref{f:lazos} muestra cómo se distribuye el cálculo. Cada 300~s el MPC determina la extracción de calor $Q_j$ y el objetivo de temperatura $r_g$ del depósito. Cada 30~s el regulador $H_\infty$ ajusta la potencia $P$ del compresor. En ese mismo intervalo se actualizan el estado estimado y la apertura $\alpha$ que corresponde a la extracción solicitada.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{../figuras/d_lazo.pdf}
+\caption{Relación entre el MPC, el regulador de glicol y el observador a partir de las mediciones de la cerveza y del depósito.}\label{f:lazos}
+\end{figure}
+
+La Fig.~\ref{f:ritmo} muestra las diez oportunidades de corregir la potencia entre dos decisiones del MPC. El observador actualiza las cargas y las temperaturas estimadas en cada muestra.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{../figuras/d_tiempos.pdf}
+\caption{Sincronización del intercambio Modbus, el observador y los dos reguladores durante 600~s de tiempo simulado.}\label{f:ritmo}
+\end{figure}
+
+Las temperaturas medidas $T_b$ y $T_g$ pueden ser iguales en dos instantes y, sin embargo, requerir potencias distintas por la energía acumulada en el evaporador y la evolución previa del regulador. El predictor incorpora ambas dinámicas.
+
+\subsection{Síntesis y alcance del regulador de glicol}
+
+La síntesis se realizó con el glicol a $-20$~°C y una extracción de 200~W en el evaporador. En ese punto, $T_e=248{,}934$~K y $P_0=191{,}009$~W. Para la planta lineal $G_s$ se normalizaron la potencia con 200~W y la temperatura con 1~K. El diseño por sensibilidad mixta busca un regulador estabilizante $K$ que minimice la norma de los tres canales ponderados de la Fig.~\ref{f:sens} \cite{r14}.
+
+\begin{equation}\label{e:normamixta}
+\gamma(K)=\left\|\begin{bmatrix}W_1S_o\\W_2KS_o\\W_3T_o\end{bmatrix}\right\|_\infty,\qquad S_o=\frac{1}{1+G_sK},\qquad T_o=1-S_o.
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.86\linewidth]{../figuras/d_hinf.pdf}
+\caption{Canales de error, esfuerzo de control y salida en la síntesis por sensibilidad mixta del lazo de glicol.}\label{f:sens}
+\end{figure}
+
+Un valor pequeño de $S_o$ atenúa las perturbaciones aditivas en la salida. El ruido del sensor se transmite a la temperatura real a través de $-T_o$. Como ambas sensibilidades suman uno, los pesos asignan al primer objetivo mayor exigencia a baja frecuencia y al segundo mayor exigencia a alta frecuencia. El peso de $KS_o$ penaliza las variaciones de potencia.
+
+\begin{equation}\label{e:pesosmixtos}
+W_1=\frac{s/2+1/1200}{s+0{,}001/1200},\qquad W_2=0{,}1,\qquad W_3=\frac{s/0{,}002+0{,}1}{s/0{,}02+1}.
+\end{equation}
+
+A frecuencia nula, $W_1$ alcanza 1\,000 mientras que $W_3$ vale 0,1. Al aumentar la frecuencia, los pesos tienden a 0,5 y 10, respectivamente. Esta elección favorece el rechazo de cambios lentos en la carga térmica y reduce la respuesta del compresor a las oscilaciones rápidas de la lectura.
+
+El controlador obtenido es de cuarto orden y alcanzó $\gamma=0{,}783$ en el modelo nominal. El análisis de incertidumbre consideró $C_e$ entre la mitad y el doble de su valor, cambios de $\pm20$~\% en $K_e$ y $\eta$, de $\pm19$~\% en $C_g$ y de $\pm5$~K en $T_c$. La cota inferior del margen de estabilidad robusta fue 1,318. El margen de desempeño robusto se situó entre 0,740 y 0,802. Por tanto, el lazo lineal continuo conserva la estabilidad en la familia estudiada, aunque algunas combinaciones incumplen el desempeño ponderado.
+
+La discretización por Tustin proporciona los cuatro estados $x_K$ del regulador. Para el error $e(k)=r_{g,a}(k)-T_g(k)$, donde $r_{g,a}$ es la consigna aplicada tras limitar su velocidad, la potencia solicitada y la actualización previa a la corrección por saturación son
+
+\begin{equation}\label{e:controlinterno}
+\begin{aligned}P^\star(k)&=P_0+200\,[C_K x_K(k)+D_K e(k)],\\x_K^\star(k+1)&=A_K x_K(k)+B_K e(k).\end{aligned}
+\end{equation}
+
+El programa limita la potencia entre 0 y 505,67~W y admite cambios de hasta 30~W por muestra, equivalentes a 1~W/s. Si la potencia limitada $P$ difiere de $P^\star$, suma a $x_K^\star(k+1)$ una corrección proporcional a $P-P^\star$ para evitar la acumulación de acción integral.
+
+\subsection{Elección de la entrada térmica y validación lineal}
+
+Con el glicol a $-20$~°C, la diferencia térmica disponible en la chaqueta pasa de 33~K en fermentación a 18,5~K en frío. Una misma apertura produce extracciones distintas. Al linealizar con $\alpha$ como entrada, el error relativo alcanzó 6,3~\%, por encima del criterio de 5~\%. La elección de $Q_j$ conserva los coeficientes $-1/C_b$ y $1/C_g$ en las derivadas de temperatura de ambos balances.
+
+La apertura se recupera despejando $\alpha$ en \eqref{e:chaquetadirecta}. Con $q=Q_j/[C_d(T_b-T_g)]$ y $T_b>T_g$, la inversión resulta
+
+\begin{equation}\label{e:inversamezcla}
+\alpha=\frac{q\varepsilon}{\varepsilon-(1-\varepsilon)q}=\frac{Q_j\varepsilon}{C_d\varepsilon(T_b-T_g)-(1-\varepsilon)Q_j}.
+\end{equation}
+
+Para $0\le q\le\varepsilon$, el denominador de la primera fracción es al menos $\varepsilon^2$. Si $T_b\le T_g$ o $Q_j\le0$, el programa fija $\alpha=0$. MATLAB admite fracciones hasta uno y el M340 limita la apertura a 0,3 antes de convertirla a un entero. Por ejemplo, a 13~°C y con el depósito a $-20$~°C, 40~W requieren $\alpha\simeq0{,}001807$. En ese punto, una cuenta de $10^{-5}$ en la fracción representa unos 0,22~W.
+
+La Tabla~\ref{t:escalones} reúne ocho ensayos de 12~h a partir de los dos equilibrios. Durante la linealización en fermentación se mantuvieron las concentraciones del instante de mayor aporte térmico y se recalculó el calor generado al variar $T_b$. En frío se congeló la cinética. El error relativo divide la máxima discrepancia absoluta entre modelos por la máxima desviación de la planta no lineal respecto del equilibrio. Ambos máximos abarcan las dos salidas y todos los instantes.
+
+\begin{table}[htbp]\centering\small
+\caption{Comparación del modelo lineal con la planta no lineal en 12~h}\label{t:escalones}
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.24000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.19000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.19000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.19000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.19000\linewidth-2\tabcolsep\relax}}
+\toprule
+\Th{Punto} & \Th{Escalón} & \Th{Error relativo (\%)} & \Th{Error de $T_b$ (°C)} & \Th{Error de $T_g$ (°C)}\\
+\midrule
+Frío & $Q_j+20$~\% & 0,24 & 0,0002 & 0,0029\\
+Frío & $Q_j-20$~\% & 0,20 & 0,0001 & 0,0024\\
+Frío & $P+25$~W & 3,74 & 0,0003 & 0,1190\\
+Frío & $P-25$~W & 3,94 & 0,0003 & 0,1351\\
+Fermentación & $Q_j+20$~\% & 0,40 & 0,0046 & 0,0024\\
+Fermentación & $Q_j-20$~\% & 0,38 & 0,0044 & 0,0022\\
+Fermentación & $P+25$~W & 3,77 & 0,0001 & 0,1206\\
+Fermentación & $P-25$~W & 3,98 & 0,0001 & 0,1376\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La aproximación lineal conserva la dependencia local de la capacidad frigorífica respecto de la potencia y de la temperatura de evaporación. Al derivar la expresión de $Q_e$ con las temperaturas en kelvin se obtiene
+
+\begin{equation}\label{e:derivadasfrio}
+\frac{\partial Q_e}{\partial P}=\frac{\eta T_e}{T_c-T_e},\qquad \frac{\partial Q_e}{\partial T_e}=\frac{\eta P T_c}{(T_c-T_e)^2}.
+\end{equation}
+
+La Fig.~\ref{f:escalones} muestra que, al aumentar $Q_j$, las curvas de ambos modelos casi coinciden. Las discrepancias mayores se concentran en el glicol al cambiar $P$. La capacidad frigorífica por vatio de compresor disminuye al enfriarse el evaporador, de modo que mantener la ganancia lineal del equilibrio exagera ligeramente el enfriamiento. El mayor error relativo, 3,98~\%, se obtuvo al reducir 25~W la potencia en fermentación.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.89\linewidth]{../figuras/g_modelo_lineal.pdf}
+\caption{Respuesta de la planta no lineal y del modelo lineal ante incrementos de extracción de la chaqueta y de potencia del compresor.}\label{f:escalones}
+\end{figure}
+
+\subsection{Estimación de cargas y predicción a cinco minutos}
+
+El observador de Kalman reconstruye las tres temperaturas y dos aportes de calor desconocidos, $Q_d$ en la cerveza y $Q_x$ en el glicol. Estas cargas agrupan efectos que las mediciones disponibles no permiten separar, como la fermentación y las pérdidas al ambiente. Mantenerlas constantes dentro del horizonte ayuda a compensar desviaciones persistentes \cite{r8}. Cada 30~s se corrige la estimación previa $\hat x^-$ con las lecturas en desviaciones respecto del equilibrio frío.
+
+\begin{equation}\label{e:kalmanmpc}
+\hat x(k)=\hat x^-(k)+L[y(k)-C\hat x^-(k)],\qquad y(k)=\begin{bmatrix}\Delta T_b(k)\\\Delta T_g(k)\end{bmatrix}.
+\end{equation}
+
+La ganancia fija $L$ se obtuvo mediante una ecuación de Riccati discreta. Las desviaciones estándar de diseño para las mediciones de cerveza y glicol son 0,003 y 0,015~K. Los módulos de los polos del observador quedaron entre 0,719 y 0,963. Para predecir la siguiente muestra se emplean el calor solicitado tras aplicar los límites y la potencia limitada, antes de la cuantización de las salidas.
+
+El predictor utiliza la linealización en frío. A los cinco estados estimados se agregan los cuatro del regulador y una componente unitaria que permite considerar la diferencia entre $P_0$ y la potencia de equilibrio en frío de 108,691~W. Con matrices rápidas $A$, $B$ y decisiones retenidas $v=(\Delta Q_j,\Delta r_g)^{\mathsf T}$, diez pasos de 30~s dan la transición del vector ampliado $X$.
+
+\begin{equation}\label{e:agrupacion}
+X(i+1)=F X(i)+Gv(i),\qquad F=A^{10},\qquad G=\sum_{m=0}^{9}A^m B.
+\end{equation}
+
+La diferencia numérica entre la transición agrupada y diez actualizaciones del mismo predictor fue de $1{,}8\times10^{-14}$ en la prueba de diseño. Esta verificación algebraica utiliza una consigna constante en cada intervalo. En la ejecución, el objetivo cambia gradualmente y el compresor está sujeto a límites.
+
+\subsection{Horizonte, costo y restricciones}
+
+La referencia $r_b$ baja 14,5~K en 24~h, a razón de 0,05035~K cada cinco minutos. Si el aviso de agotamiento del azúcar llega antes de las 120~h, el controlador puede anticipar la rampa. A las 119~h, por ejemplo, prevé una hora a 13~°C y otra de descenso. Si el aviso llega después de las 120~h, el descenso comienza al recibirlo.
+
+El horizonte de dos horas se divide en 24 intervalos. Como muestra la Fig.~\ref{f:bloques}, cada decisión se mantiene durante bloques de 1, 1, 2, 4 y 16 intervalos. Así se conservan dos ajustes independientes en los primeros diez minutos y se reducen de 48 a diez las variables de decisión. Solo se aplica el primer par de acciones y el horizonte se desplaza al recibir las siguientes mediciones \cite{r7}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.89\linewidth]{../figuras/bloques.pdf}
+\caption{Distribución de los 24 intervalos de predicción en bloques de 5, 5, 10, 20 y 80~min.}\label{f:bloques}
+\end{figure}
+
+El costo incluye el error de seguimiento, la potencia media prevista $\overline P$ y los movimientos $\delta$ entre bloques. El primer movimiento se calcula respecto de los objetivos de la solución anterior. La Tabla~\ref{t:pesoscosto} compara la contribución de cada término.
+
+\begin{equation}\label{e:costompc}
+\begin{aligned}J={}&\sum_{i=1}^{24}\left[w_T(T_b(i)-r_b(i))^2+w_P\overline P(i)\right]\\&+\sum_{j=1}^{5}\left[w_Q(\delta Q_j(j))^2+w_R(\delta r_g(j))^2\right].\end{aligned}
+\end{equation}
+
+\begin{table}[htbp]\centering\small
+\caption{Escala de las penalizaciones para variaciones ilustrativas de una sola magnitud}\label{t:pesoscosto}
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.29000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.19000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.32000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.20000\linewidth-2\tabcolsep\relax}}
+\toprule
+\Th{Término} & \Th{Peso} & \Th{Variación considerada} & \Th{Aporte a $J$}\\
+\midrule
+Seguimiento & $w_T=2\,500$ & 0,01~°C de error & 0,25\\
+Potencia media & $w_P=0{,}05$ & 5~W adicionales & 0,25\\
+Extracción & $w_Q=0{,}0025$ & Cambio de 10~W & 0,25\\
+Consigna de glicol & $w_R=400$ & Cambio de 0,03~K & 0,36\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+El glicol que entra en la chaqueta debe permanecer a $-3$~°C o más y como máximo 5~K por debajo de la cerveza. Tampoco puede entrar a menor temperatura que el depósito. Estas condiciones determinan la cota de extracción instantánea.
+
+\begin{equation}\label{e:limitej}
+0\le Q_j\le C_d\varepsilon\max\!\left[0,\min\!\left\{T_b-\max(-3,T_b-5),\ T_b-T_g\right\}\right].
+\end{equation}
+
+El programa utiliza la misma cota en los cinco bloques y vuelve a limitar la orden con cada medición de 30~s. Con el depósito a $-20$~°C, la cota es 902,18~W cuando la cerveza se encuentra a 13~°C y baja a 270,65~W al llegar a $-1{,}5$~°C. La potencia sostenible depende además de la capacidad frigorífica. El objetivo $r_g$, en grados Celsius, cumple
+
+\begin{equation}\label{e:limiterg}
+-21\le r_g\le -19,\qquad |\delta r_g(1)|\le 0{,}03.
+\end{equation}
+
+La consigna aplicada se acerca al objetivo con cambios de hasta 0,003~K por muestra rápida. Un aumento de 1~K requiere al menos 34 decisiones del MPC y 334 actualizaciones internas. El intervalo de \eqref{e:limiterg} restringe la consigna. La temperatura del depósito puede salir transitoriamente de ese intervalo.
+
+\subsection{Solución del problema cuadrático en el PLC}
+
+El vector $z$ contiene cinco extracciones y cinco consignas en desviaciones respecto del punto frío. Al sustituir \eqref{e:agrupacion} en el costo, las predicciones son funciones afines de $z$. La potencia media contribuye al término lineal $f$, mientras que las penalizaciones cuadráticas determinan la matriz $H$. El problema con límites inferiores $\ell$ y superiores $u$ toma la forma
+
+\begin{equation}\label{e:qpcaja}
+\min_{\ell\le z\le u}\ \frac{1}{2}z^{\mathsf T}Hz+f^{\mathsf T}z.
+\end{equation}
+
+Como los pesos de ambos movimientos son positivos y el primer cambio se calcula respecto de un objetivo conocido, toda variación no nula de $z$ modifica al menos una diferencia entre objetivos. La penalización de movimientos aporta así una matriz definida positiva. El seguimiento añade una contribución semidefinida positiva. Por tanto, existe un único mínimo si los límites permiten alguna solución factible.
+
+En \texttt{MPC\_Datos.st}, los bloques cruzados de $H$ son nulos. Las cinco filas asociadas a la consigna tampoco contienen términos de estado ni de referencia en las matrices \texttt{mHx} y \texttt{mHr}. Al fijar $Q_j$, el modelo de la cerveza queda desacoplado de la consigna del glicol. El objetivo $r_g$ depende del costo de potencia, del objetivo previo y de las restricciones. El regulador rápido responde a las desviaciones medidas del glicol.
+
+Para minimizar el costo respecto de una coordenada se mantienen fijas las nueve restantes. Como $H_{ii}>0$, se calcula el mínimo de la parábola y se proyecta al intervalo admisible. Si $H_i$ es la fila correspondiente, la actualización es
+
+\begin{equation}\label{e:proyeccionmpc}
+z_i\leftarrow\min\!\left\{u_i,\ \max\!\left[\ell_i,\ z_i-\frac{H_i z+f_i}{H_{ii}}\right]\right\}.
+\end{equation}
+
+Cada coordenada utiliza de inmediato los valores actualizados de las anteriores. La matriz de diez por diez y los recíprocos de su diagonal se calculan antes de transferir el programa. Así se sustituyen las divisiones repetidas por multiplicaciones y se evita invertir matrices en la tarea. El programa proyecta la solución previa sobre los nuevos límites y realiza 80 barridos repartidos entre ocho ciclos de tarea. En 300 problemas generados al azar, la mayor diferencia observada en la primera extracción respecto de \texttt{quadprog} de MATLAB fue de 0,0029~W. Esta comparación cuantifica el error en la acción inmediata para los problemas ensayados.
+
+\section{Implementación del control en el Modicon M340}
+
+\subsection{Distribución del cálculo y proyectos de Control Expert}
+
+En el banco de ensayo, MATLAB R2024a integra el modelo de ocho estados, transmite las temperaturas de cerveza y glicol y conserva el registro del lote. El controlador lógico programable (PLC) estima las cargas térmicas, resuelve el problema predictivo y determina la mezcla de glicol y la potencia del compresor. El aviso de agotamiento del azúcar procede del modelo de la planta. Con esa señal, el PLC puede autorizar el descenso de temperatura sin conocer la concentración de biomasa ni el calor instantáneo de fermentación.
+
+La Tabla~\ref{t:destino} distingue las tres aplicaciones preparadas en EcoStruxure Control Expert Classic 16.2 \cite{r15}. El programa de la escena de Factory I/O corresponde al avance con control proporcional integral (PI). Los otros dos proyectos ejecutan la misma estrategia predictiva en destinos distintos.
+
+\begin{table}[htbp]\centering\small
+\caption{Proyectos de Control Expert e interfaz de cada ensayo}\label{t:destino}
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.23000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.43000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.34000\linewidth-2\tabcolsep\relax}}
+\toprule
+\Th{Ensayo} & \Th{Proyecto de ingeniería} & \Th{Interfaz de proceso}\\
+\midrule
+MPC simulado & \texttt{MPC\_M340.STU} & MATLAB y simulador de Control Expert.\\
+MPC en el banco & \texttt{MPC\_M340\_PLC\_real.STU} & MATLAB y CPU física por USB.\\
+PI y supervisor & \texttt{Fermentador\_M340.STU} & Puente de MATLAB y escena de Factory I/O.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Los proyectos STU están protegidos con contraseña. Su identificación se basó en los nombres de archivo y los destinos documentados. Para el MPC se comparó el contenido de \texttt{unitpro.xef} de las dos exportaciones ZEF con el archivo de intercambio \texttt{MPC\_M340.XST} y las fuentes de Texto Estructurado (ST). Tras normalizar los saltos de línea, cada bloque de los dos ZEF y del XST coincidió con su respectivo archivo de texto, \texttt{MPC\_Datos.st} o \texttt{MPC\_Control.st}. También coinciden los nombres, tipos y direcciones de las 98 variables declaradas en ambos ZEF y el XST. De ellas, 13 ocupan marcas y 11 ocupan palabras con dirección explícita.
+
+\subsection{Ejecución cíclica de la tarea MAST}
+
+En ambos destinos, la tarea MAST es cíclica y tiene una vigilancia de 250~ms. La sección \texttt{MPC\_Datos} carga las matrices preparadas en MATLAB y activa la marca \texttt{DatosOK}. A continuación, \texttt{MPC\_Control} supervisa la marcha del lote y atiende las condiciones de fallo. La Fig.~\ref{f:flujo} muestra cómo la tarea reanuda un cálculo pendiente mientras la computadora conserva las temperaturas de la misma muestra.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.78\linewidth]{../figuras/d_flujo.pdf}
+\caption{Flujo de la tarea MAST. El contador de barridos conserva el avance del optimizador entre ciclos del PLC.}\label{f:flujo}
+\end{figure}
+
+Cada muestra válida representa 30~s de proceso. El observador y el lazo $H_\infty$ se actualizan con esa frecuencia. Para preservar correcciones pequeñas en aritmética \texttt{REAL}, el observador guarda la diferencia entre cada temperatura estimada y su medición. Al llegar un dato, el programa resta las lecturas consecutivas en cuentas enteras, convierte el cambio a grados Celsius y le resta la diferencia almacenada para obtener la innovación.
+
+El MPC se resuelve en $K=0$ y cada diez muestras posteriores. El siguiente fragmento de \texttt{MPC\_Control.st} ejecuta diez barridos por ciclo de MAST mientras el lote permanece activo y el optimizador está ocupado.
+
+\Needspace{10\baselineskip}
+\begin{lstlisting}[language={},morekeywords={IF,AND,THEN,FOR,TO,DO,END_FOR,END_IF,LIMIT},caption={Diez barridos por ciclo en \texttt{MPC\_Control.st}, líneas 172 a 180.}]
+    FOR b := 1 TO 10 DO
+        FOR i := 0 TO 9 DO
+            suma := mf[i];
+            FOR j := 0 TO 9 DO
+                suma := suma + mH[i,j] * z[j];
+            END_FOR;
+            z[i] := LIMIT(li[i], z[i] - suma * mDi[i], ls[i]);
+        END_FOR;
+    END_FOR;
+\end{lstlisting}
+
+En cada coordenada, el acumulador suma a \texttt{mf[i]} el producto de la fila correspondiente de \texttt{mH} por el vector \texttt{z}. El inverso del elemento diagonal, \texttt{mDi[i]}, determina la corrección. La función \texttt{LIMIT} restringe el nuevo valor al intervalo admisible. La siguiente coordenada ya utiliza esa actualización.
+
+Ocho ciclos completan los 80 barridos de diez coordenadas. El programa recupera de \texttt{z[0]} y \texttt{z[5]} las primeras acciones de calor y consigna, respectivamente, y restituye sus valores de operación. La inversa de la chaqueta determina la mezcla. El lazo rápido ajusta la potencia y limita el cambio de consigna del glicol a 0,003~°C por muestra.
+
+\subsection{Etapas e interbloqueos del lote}
+
+La Fig.~\ref{f:etapas} distingue el reposo, las tres etapas activas y las dos formas de terminación. Desde la etapa 0, el flanco de marcha inicia la etapa 1 de fermentación si $K=0$, las matrices están disponibles, los permisos de seguridad y frío están habilitados y no hay orden de paro. El acuse inicial vale $-1$ para admitir la primera muestra.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.89\linewidth]{../figuras/d_etapas.pdf}
+\caption{Transiciones de la secuencia del MPC. El aviso de agotamiento se activa al alcanzar el umbral de sustrato de 0,13~g/L.}\label{f:etapas}
+\end{figure}
+
+La etapa 1 mantiene la referencia en 13~°C hasta que coinciden el aviso de agotamiento y un mínimo de 14\,400 intervalos, equivalentes a 120~h. Al iniciar la etapa 2, el PLC guarda el contador $K_0$. La rampa dura 2\,880 intervalos desde $K_0$. En la etapa 3 se mantienen $-1{,}5$~°C. El cierre de la etapa 4 se determina con el contador absoluto $K=28\,800$. Por tanto, un retraso del agotamiento más allá de las 120~h acortaría el mantenimiento.
+
+La bomba se activa con el lote. Su confirmación y la señal de caudal establecen la circulación. Con circulación y permiso de frío se habilita el ventilador. El compresor requiere, además, la confirmación del ventilador y una potencia positiva. La Tabla~\ref{t:interbloqueosM} recoge los plazos de estas comprobaciones en tiempo real.
+
+\begin{table}[htbp]\centering\small
+\caption{Vigilancia y respuesta del programa predictivo}\label{t:interbloqueosM}
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.42000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.33000\linewidth-2\tabcolsep\relax}}
+\toprule
+\Th{Función} & \Th{Condición} & \Th{Respuesta}\\
+\midrule
+Arranque de campo & Faltan circulación o confirmación del ventilador. & Espera inicial de hasta 3~s.\\
+Circulación & Falta bomba o caudal tras la primera confirmación conjunta o vence la espera inicial. & Fallo \texttt{F2} si falta circulación.\\
+Ventilador & Se pierde su confirmación o falta al vencer la espera inicial. & Fallo \texttt{F3}.\\
+Permisos & Se pierde la habilitación de seguridad o de frío. & Fallo \texttt{F1} en el ciclo de detección.\\
+Comunicación & Lote activo y cálculo libre durante 5~s continuos sin muestra válida. & Fallo \texttt{F1}. La espera no se acumula durante los barridos.\\
+Paro normal & Se ordena parar sin fallo activo. & Retorno a la etapa 0.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Una vez confirmado el campo, una pérdida de caudal lleva a la etapa 5 sin repetir la espera inicial. El programa desactiva el lote, anula la mezcla y la potencia y retira las órdenes de bomba, ventilador y compresor. La última referencia y el acuse pueden permanecer visibles en memoria.
+
+\subsection{Sincronización y escalas de Modbus TCP}
+
+La Fig.~\ref{f:intercambio} muestra el intercambio coordinado por \texttt{hil\_mpc.m}. MATLAB actualiza el aviso de agotamiento antes de escribir juntas las temperaturas y el contador $K$. Con el campo confirmado y el cálculo libre, el PLC exige que $K$ sea igual al último acuse más uno. Esta condición impide aceptar una muestra repetida o saltar un intervalo.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.89\linewidth]{../figuras/intercambio.pdf}
+\caption{Intercambio de una muestra entre MATLAB y el PLC. El acuse identifica las temperaturas utilizadas para calcular los mandos.}\label{f:intercambio}
+\end{figure}
+
+Las marcas \texttt{\%M100} a \texttt{\%M107} llevan la marcha, el paro, el aviso de agotamiento y las condiciones de campo. El PLC devuelve las órdenes de equipos, el estado del lote y el fallo en \texttt{\%M110} a \texttt{\%M114}. El cliente lee juntas las ocho palabras de salida. En las etapas activas, el avance de la planta requiere que el acuse coincida con $K$. Si el controlador confirma una parada, el cliente conserva el registro final aunque falte el nuevo acuse. El lote completo del simulador contiene 28\,801 filas de palabras. La última recoge la etapa 4 y ambos mandos en cero, por lo que la energía se integra sobre 28\,800 intervalos.
+
+La Tabla~\ref{t:mapasM} compara las palabras de 16 bits con signo de ambas aplicaciones. La misma dirección puede cambiar de unidad e incluso de función al sustituir un programa por otro.
+
+\begin{table}[htbp]\centering\small
+\caption{Direcciones y unidades de la escena PI y del ensayo MPC}\label{t:mapasM}
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.26000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.36000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.38000\linewidth-2\tabcolsep\relax}}
+\toprule
+\Th{Palabra} & \Th{Escena con PI} & \Th{Ensayo con MPC}\\
+\midrule
+{\color{azulA}\texttt{\%MW300} y \texttt{\%MW301}} & Cerveza y glicol en centésimas de °C. & Cerveza y glicol en milésimas de °C.\\
+{\color{azulA}\texttt{\%MW302}} & Ambiente en centésimas de °C. & Contador de muestra $K$.\\
+{\color{azulA}\texttt{\%MW303} y \texttt{\%MW304}} & Calor de fermentación en décimas de W y contador $K$. & Fuera del intercambio.\\
+{\color{azulA}\texttt{\%MW310}} & Mezcla en milésimas de fracción. & Mezcla en cienmilésimas de fracción.\\
+{\color{azulA}\texttt{\%MW311}} & Referencia de cerveza en centésimas de °C. & Potencia en décimas de W.\\
+{\color{azulA}\texttt{\%MW312} y \texttt{\%MW313}} & Etapa y acuse. & Etapa y acuse.\\
+{\color{azulA}\texttt{\%MW314} y \texttt{\%MW315}} & Fuera del intercambio. & Consignas de glicol y cerveza en milésimas de °C.\\
+{\color{azulA}\texttt{\%MW316} y \texttt{\%MW317}} & Fuera del intercambio. & Carga estimada de cerveza en décimas de W y máximo de tarea en ms.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+El MPC de MATLAB admite una fracción de mezcla de hasta 1. El ST la limita a 0,30, equivalente a 30\,000 cuentas y compatible con el máximo entero positivo de 32\,767. El mayor valor de los cinco casos de MATLAB fue 0,01549. En el PLC simulado se registraron hasta 1\,028 cuentas, equivalentes a 0,01028. La diferencia entre los límites quedó fuera del intervalo de operación observado.
+
+\subsection{Escena de Factory I/O con control PI}
+
+El ensayo previo de la Fig.~\ref{f:F03} utilizó un PLC simulado. El tablero permite ordenar la marcha, introducir un corte de caudal y visualizar las temperaturas. La rutina \texttt{puente\_factoryio.m} integra la planta de siete estados y devuelve a la escena las mediciones. Las 38 redes del diseño en lenguaje de contactos se trasladaron a Texto Estructurado en \texttt{Fermentador\_M340.st}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\linewidth]{imagenes/F03.png}
+\caption{Fermentador, depósito de glicol y tablero de la escena de Factory I/O empleados con el PI y el supervisor frigorífico.}\label{f:F03}
+\end{figure}
+
+El PI compensa el calor de fermentación, el intercambio con el ambiente y la pendiente de la referencia. El supervisor solicita frío al alcanzar $-19$~°C tras al menos 5~min de reposo y retira la demanda a $-21$~°C o menos tras 10~min de marcha. Estos tiempos corresponden a la planta simulada. Las variantes de PI utilizadas para comparar el desempeño con el MPC en MATLAB emplean el mismo lazo $H_\infty$ del control predictivo. La escena con supervisor por histéresis quedó fuera de esa comparación y de los ensayos HIL.
+
+En la Fig.~\ref{f:F04}, las marcas \texttt{\%M97}, \texttt{\%M98} y \texttt{\%M99} transmiten al programa el corte de caudal, la emergencia y el reinicio del lote. La consigna del tablero se asigna a \texttt{\%MW311}. En el programa predictivo esa dirección corresponde a la potencia del compresor, de modo que cambiar de proyecto exige revisar la asignación de señales.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{imagenes/F04.png}
+\caption{Asignación de las órdenes, temperaturas, etapa y contador de la escena PI en el cliente Modbus TCP de Factory I/O.}\label{f:F04}
+\end{figure}
+
+La Fig.~\ref{f:F07} ilustra cómo comprobar la escala con una muestra del tablero. En la etapa 1 y la muestra 1625, los indicadores superiores muestran 1306, $-1988$ y 1300 cuentas. Con la escala de la escena se obtienen 13,06~°C para la cerveza, $-19{,}88$~°C para el glicol y 13,00~°C para la referencia. El error instantáneo de la cerveza es de 0,06~°C.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.81\linewidth]{imagenes/F07.png}
+\caption{Lectura del tablero durante la fermentación con PI. Cada cuenta de los tres indicadores superiores representa 0,01~°C.}\label{f:F07}
+\end{figure}
+
+\subsection{Configuración y alcance del ensayo físico}
+
+La Fig.~\ref{f:F18} muestra el tablero del laboratorio. Las temperaturas y los mandos circularon por palabras de memoria. Los bornes de entrada y salida quedaron fuera del lazo, pues la planta siguió ejecutándose en MATLAB.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\linewidth]{imagenes/Pilsen/03_Imagenes_del_usuario/im6.png}
+\caption{Tablero didáctico del Modicon M340 con bastidor, módulos y conexiones de campo.}\label{f:F18}
+\end{figure}
+
+La Fig.~\ref{f:bus} detalla la conexión de la computadora a la CPU. El controlador USB proporciona la vía de comunicación del cliente de MATLAB. El módulo de red situado junto al procesador no interviene en este intercambio.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{../figuras/d_conexion.pdf}
+\caption{Enlace de la computadora con la CPU y disposición de los módulos en la primera lectura del bastidor.}\label{f:bus}
+\end{figure}
+
+La Tabla~\ref{t:bastidorM} contrasta los destinos declarados en las exportaciones ZEF. La primera lectura del bus documentaba una fuente CPS 2010. La segunda lectura, utilizada para compilar, coincide con la fuente CPS 2000 del proyecto físico. Las dos lecturas describen configuraciones distintas, sin constancia de una sustitución del equipo. Las versiones de CPU corresponden a cada destino de compilación.
+
+\begin{table}[htbp]\centering\small
+\caption{Configuraciones del simulador y del banco según los archivos ZEF}\label{t:bastidorM}
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.29000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.32000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.39000\linewidth-2\tabcolsep\relax}}
+\toprule
+\Th{Elemento} & \Th{Simulador} & \Th{Proyecto del M340 físico}\\
+\midrule
+Bastidor & BMX XBP 0800 & BMX XBP 0800\\
+Alimentación & BMX CPS 2000 & BMX CPS 2000\\
+CPU en posición 0 & BMX P34 2020, v3.60 & BMX P34 2020, v3.50\\
+Red en posición 1 & Sin módulo & BMX NOE 0100.2, v2.00\\
+Digital en posición 2 & Sin módulo & BMX DDM 16025, v2.00\\
+Analógico en posición 3 & Sin módulo & BMX AMM 0600, v1.00\\
+Memoria configurada & 512 bits y 1\,024 palabras & 512 bits y 1\,024 palabras\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Tras guardar la aplicación anterior, el grupo compiló el proyecto con un aviso y sin errores. En la Fig.~\ref{f:F11}, los indicadores \texttt{EQUAL} y \texttt{RUN} acreditan la coincidencia del proyecto y la ejecución en marcha. La identificación del enlace USB distingue esta conexión de la del simulador.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\linewidth]{imagenes/F11.png}
+\caption{Estado de Control Expert tras transferir el programa predictivo al M340 físico.}\label{f:F11}
+\end{figure}
+
+\addtocontents{toc}{\protect\newpage}
+
+\section{Método de evaluación}
+
+\subsection{Planta y configuraciones de control}
+
+Se evaluaron el seguimiento de la temperatura de la cerveza y la energía del compresor en cinco escenarios de 240~h. La planta de ocho estados se simuló en MATLAB R2024a. El primer nivel de prueba ejecutó también los reguladores en MATLAB. En los dos siguientes, el control se trasladó al simulador de Control Expert y al Modicon M340 del laboratorio. En ambos, cada acuse del PLC permitió avanzar 30~s de proceso. Los tiempos de comunicación y ejecución se midieron en tiempo real.
+
+En MATLAB se compararon cuatro configuraciones que comparten el regulador rápido $H_\infty$. El PI original recibe los estados biológicos y parámetros del escenario para compensar el calor de fermentación y calcular la apertura de la mezcladora. Su consigna base de glicol es $-20$~°C. Se repitió el ensayo con el mismo PI a $-19$~°C para distinguir el efecto de la consigna sobre el consumo.
+
+La tercera configuración, denominada PI con medidas, emplea parámetros nominales y anula la compensación del calor de fermentación. Conserva las ganancias $K_p=150$~W/K y $K_i=0{,}02$~W/(K$\cdot$s). La cuarta corresponde al MPC con estimación de cargas. Ambas utilizan las temperaturas de la cerveza y del glicol. La condición de agotamiento del azúcar habilita el descenso sin indicar la potencia térmica liberada.
+
+En el PI con medidas se redondea la temperatura del glicol a la milésima de grado antes de sumar el ruido en el lazo rápido. El MPC añade el ruido antes de redondear y entrega la apertura en cienmilésimas y la potencia en décimas de vatio. Las diferencias observadas incluyen estas decisiones de implementación y la posibilidad de modificar la consigna del glicol.
+
+\subsection{Receta y perturbaciones}
+
+La receta mantiene 13~°C durante 120~h, desciende hasta $-1{,}5$~°C en 24~h y conserva ese valor durante 96~h. Con $h$ en horas, la referencia en grados Celsius se expresa mediante \eqref{e:refensayo}.
+
+\begin{equation}\label{e:refensayo}
+r_b(h)=13-\frac{14{,}5}{24}\min\left\{24,\max\left(0,h-120\right)\right\}.
+\end{equation}
+
+Un desfase de un periodo del supervisor durante la rampa introduciría una diferencia aparente de $14{,}5/288\approx0{,}0503$~°C, superior al máximo observado con el MPC en todos los casos. Para evitar este sesgo, se contrastaron la referencia y la temperatura de la cerveza en el mismo instante de muestreo.
+
+La Tabla~\ref{t:escenarios} identifica las variaciones respecto del punto nominal. Los pulsos se aplican al depósito de glicol desde el primer instante indicado hasta antes del segundo. El MPC y el PI con medidas conservan sus parámetros nominales al cambiar la planta.
+
+\begin{table}[htbp]\centering\small
+\caption{Condiciones de la planta durante las cinco simulaciones de 240 horas}\label{t:escenarios}
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.11000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.48000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.41000\linewidth-2\tabcolsep\relax}}
+\toprule
+\Th{Caso} & \Th{Condiciones térmicas y de intercambio} & \Th{Excitación externa y medición}\\
+\midrule
+1 & Parámetros nominales de la planta y del ciclo frigorífico. & Ambiente a 20~°C, sin carga adicional.\\
+2 & Ambiente a 20~°C hasta las 48~h, a 30~°C desde las 48~h y a 24~°C desde las 96~h. & Carga de 80~W entre las 60 y las 84~h. Cambio de consigna del PI de 160 a 180~h.\\
+3 & Se duplica $C_e$. La variación de $K_e$ es de $\pm20$~\%, $\eta$ disminuye 20~\% y $T_c$ varía $\pm5$~K. & Ruido en la medición de la temperatura del glicol.\\
+4 & Se duplica $C_e$. Disminuyen $K_e$ y $\eta$ en 20~\% y $C_g$ en 19~\%. Se eleva $T_c$ en 5~K. & Ambiente a 30~°C y carga de 120~W de 128 a 136~h.\\
+5 & Se reduce $C_e$ a la mitad y aumenta $C_g$ en 19~\%. Disminuyen $UA_j$ y el caudal en 20~\% y $c_p$ en 10~\%. Varían $K_e$, $\eta$ y $T_c$. & Ambiente entre 20 y 30~°C, carga de 100~W entre las 130 y 138~h y ruido de medición.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+En el caso 2, entre las horas 160 y 180, las tres variantes del PI elevan 0,5~K la consigna base. El PI a $-19$~°C pasa así a $-18{,}5$~°C, por encima del máximo permitido al MPC. Esta diferencia afecta la comparación energética del lote.
+
+Los casos 3 y 5 emplean una variación sinusoidal de $T_c$ de amplitud 5~K y periodo de 48~h. En el caso 3, $K_e$ oscila con periodo de 24~h y $\eta$ disminuye gradualmente un 20~\% alrededor de la hora 72. En el caso 5, $K_e$ experimenta esa disminución alrededor de la hora 96, $\eta$ oscila un $\pm20$~\% cada 36~h y la temperatura ambiente sigue un ciclo de 24~h.
+
+Las disminuciones graduales siguen el factor $1-0{,}1[1+\tanh((h-h_0)/2)]$ con $h_0=72$~h para el caso 3 y $h_0=96$~h para el caso 5. Las cargas adicionales del depósito equivalen a 1,92~kWh térmicos en el caso 2, 0,96~kWh en el caso 4 y 0,80~kWh en el caso 5.
+
+Solo se añadió ruido al glicol en los casos 3 y 5. En \eqref{e:ruidoensayo}, $t$ se expresa en segundos y el ruido en grados Celsius.
+
+\begin{equation}\label{e:ruidoensayo}
+n_5(t)=0{,}02\sin\left(\frac{2\pi t}{300}\right),\qquad n_3(t)=n_5(t)+0{,}005\sin\left(\frac{2\pi t}{120}\right).
+\end{equation}
+
+\subsection{Indicadores y criterios de aceptación}
+
+El error $e_b[k]=T_b[k]-r_b[k]$ es positivo cuando el producto está más caliente de lo requerido. El máximo absoluto $M_b$ y la raíz del error cuadrático medio (RMSE) se calcularon sobre $N$ pares de temperatura y referencia mediante \eqref{e:errorensayo}.
+
+\begin{equation}\label{e:errorensayo}
+M_b=\max_{0\leq k<N}|e_b[k]|,\qquad \mathrm{RMSE}_b=\sqrt{\frac{1}{N}\sum_{k=0}^{N-1}e_b[k]^2}.
+\end{equation}
+
+El modelo usa $P$ como potencia mecánica del compresor. Su integración trapezoidal da el trabajo del ciclo. Estimar el consumo de la red requeriría el rendimiento del motor y del variador. En \eqref{e:energiaensayo}, $n=N-1$, $\Delta t=30$~s y el resultado se expresa en kilovatios hora. Se excluyeron los consumos auxiliares.
+
+\begin{equation}\label{e:energiaensayo}
+E_{\mathrm{comp}}=\frac{\Delta t}{3{,}6\times10^6}\left(\frac{P[0]+P[n]}{2}+\sum_{k=1}^{n-1}P[k]\right).
+\end{equation}
+
+El error máximo debía ser inferior a 0,15~°C en la cerveza y a 1~°C en el glicol. Se exigió además un error del glicol inferior a 0,15~°C durante las últimas 6~h y un error final de la cerveza menor de 0,1~°C. La potencia debía permanecer entre 0 y 505,67~W, con una pendiente máxima de 1~W/s. La verificación incluyó estados finitos, concentraciones mayores o iguales a $-10^{-8}$~g/L, entrada a la chaqueta de al menos $-3{,}02$~°C y residuo energético menor de 0,01~J.
+
+Se revisaron en Python las cinco series temporales de MATLAB \cite{r15}. Cada archivo incluye 28\,801 muestras para 28\,800 intervalos. Los máximos y las RMSE recalculados para las tres configuraciones con trayectorias de cerveza difirieron del resumen de MATLAB en menos de $1{,}1\times10^{-6}$~°C. En las diez series de potencia disponibles, del PI original y del MPC, la discrepancia energética fue menor de $2\times10^{-6}$~kWh. Para el PI a $-19$~°C se dispuso únicamente de indicadores globales.
+
+\section{Resultados en simulación numérica}
+
+\subsection{Balance térmico y seguimiento nominal}
+
+En la Fig.~\ref{f:lote}, el sustrato disminuye de 130 a 0,13~g/L a las 107,2~h y la concentración de etanol alcanza 56,76~g/L. El calor de fermentación alcanza 29,3~W a las 55,3~h. La mayor demanda de la chaqueta se presenta durante el descenso, cuando deben retirarse tanto la energía sensible del producto como el calor que ingresa por la pared.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.89\linewidth]{../figuras/g_proceso.pdf}
+\caption{Sustrato, etanol y potencias térmicas de la fermentación y de la chaqueta en el lote nominal.}\label{f:lote}
+\end{figure}
+
+La chaqueta llega a extraer 118,6~W a las 143,575~h. El pico de extracción se produce casi al final de la rampa, mucho después del máximo de generación interna. La separación entre ambos eventos permite distinguir la respuesta ante el agotamiento del azúcar de la respuesta a la pendiente de la receta.
+
+En la Fig.~\ref{f:nominal}, el panel de error compara el MPC con el PI con medidas. Este último alcanza 0,0276~°C a las 106,57~h, durante la caída del calor de fermentación. Los paneles de glicol y potencia corresponden al PI con estados y al MPC.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\linewidth]{../figuras/g_caso1.pdf}
+\caption{Temperatura de la cerveza y referencia, error de seguimiento, temperatura del glicol y potencia del compresor en MATLAB.}\label{f:nominal}
+\end{figure}
+
+El MPC alcanza su máximo absoluto de 0,0167~°C a las 120~h. La cerveza se encuentra entonces 0,016726~°C por debajo de la receta y a las 144~h queda 0,016711~°C por encima. Los extremos de signo opuesto coinciden con los dos cambios de pendiente.
+
+\subsection{Error máximo en los cinco casos}
+
+La Tabla~\ref{t:resultadoscasos} presenta los máximos absolutos de la cerveza y la energía acumulada en 240~h. El MPC registra un máximo menor que el PI con medidas en los cinco escenarios. La comparación cambia cuando el PI dispone de los estados biológicos y los parámetros del escenario.
+
+\begin{table}[htbp]\centering\small
+\caption{Error máximo de la cerveza y energía del compresor por estrategia}\label{t:resultadoscasos}
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.10000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.20000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.19000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.16000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.19000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.16000\linewidth-2\tabcolsep\relax}}
+\toprule
+\Th{Caso} & \Th{PI con estados (°C)} & \Th{PI con medidas (°C)} & \Th{MPC (°C)} & \Th{PI con estados (kWh)} & \Th{MPC (kWh)}\\
+\midrule
+1 & 0,0001 & 0,0276 & 0,0167 & 25,64 & 24,84\\
+2 & 0,1025 & 0,1037 & 0,0250 & 30,88 & 30,01\\
+3 & 0,0001 & 0,0276 & 0,0168 & 30,16 & 29,22\\
+4 & 0,0001 & 0,1077 & 0,0215 & 46,88 & 45,62\\
+5 & 0,0664 & 0,1686 & 0,0290 & 31,13 & 30,21\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+En los casos 1, 3 y 4, el error máximo del PI con estados es más de dos órdenes de magnitud inferior al del MPC. La escala logarítmica de la Fig.~\ref{f:errores} permite distinguir esos valores de los próximos al límite de 0,15~°C. En el caso 2 los máximos de los dos PI representados difieren apenas en 0,00127~°C.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.89\linewidth]{../figuras/g_casos.pdf}
+\caption{Error máximo de la cerveza por estrategia y límite de aceptación en los cinco escenarios.}\label{f:errores}
+\end{figure}
+
+La Tabla~\ref{t:margenensayo} compara las estrategias que regulan a partir de las dos temperaturas. La reducción relativa es $100(1-M_{\mathrm{MPC}}/M_{\mathrm{PI}})$, con el PI con medidas como referencia. El margen se obtiene al restar cada máximo al límite de 0,15~°C. Las diferencias se calcularon antes del redondeo.
+
+\begin{table}[htbp]\centering\small
+\caption{Diferencias de error máximo y margen respecto de la tolerancia}\label{t:margenensayo}
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.11000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.23000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.20000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.22000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.24000\linewidth-2\tabcolsep\relax}}
+\toprule
+\Th{Caso} & \Th{Disminución (m°C)} & \Th{Reducción (\%)} & \Th{Margen del PI (m°C)} & \Th{Margen del MPC (m°C)}\\
+\midrule
+1 & 10,9 & 39,36 & 122,4 & 133,3\\
+2 & 78,8 & 75,94 & 46,3 & 125,0\\
+3 & 10,8 & 39,21 & 122,4 & 133,2\\
+4 & 86,2 & 80,05 & 42,3 & 128,5\\
+5 & 139,6 & 82,80 & $-18{,}6$ & 121,0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Error durante la rampa y el lote completo}
+
+Para la Tabla~\ref{t:etapasrmse} se asignaron las muestras anteriores a la hora 120 a la primera etapa, las comprendidas desde la hora 120 hasta antes de la 144 a la rampa y las restantes al mantenimiento. Las columnas del PI corresponden al regulador con medidas.
+
+\begin{table}[htbp]\centering\small
+\caption{RMSE de la cerveza por tramo y lote completo en milésimas de grado Celsius}\label{t:etapasrmse}
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.10000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.18000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.14000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.14000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.15000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.15000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.14000\linewidth-2\tabcolsep\relax}}
+\toprule
+\Th{Caso} & \Th{MPC inicial} & \Th{MPC rampa} & \Th{MPC frío} & \Th{PI rampa} & \Th{PI lote} & \Th{MPC lote}\\
+\midrule
+1 & 0,697 & 1,648 & 0,432 & 0,072 & 6,006 & 0,768\\
+2 & 1,609 & 1,640 & 0,433 & 0,072 & 13,514 & 1,280\\
+3 & 0,695 & 1,639 & 0,438 & 0,072 & 6,007 & 0,766\\
+4 & 1,303 & 1,643 & 0,431 & 0,073 & 12,186 & 1,092\\
+5 & 1,854 & 4,010 & 1,884 & 67,170 & 44,921 & 2,178\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+En los casos 1 a 4 el PI con medidas obtiene una RMSE menor durante la rampa. Su compensación incluye el término $-C_b\dot r_b$, que calcula la potencia sensible requerida por la pendiente. En el caso nominal la RMSE durante el descenso es de 0,072~m°C con el PI y 1,648~m°C con el MPC. Al incluir la primera etapa y el mantenimiento, la comparación se invierte, con 6,006 y 0,768~m°C, respectivamente.
+
+En el caso 5, el caudal y el calor específico disminuyen al 80 y 90~\% de sus valores nominales. Su producto se reduce al 72~\%, mientras la conductancia de la chaqueta queda al 80~\%. La apertura calculada con la inversa nominal produce una extracción distinta de la prevista. En esta rampa, la RMSE del PI alcanza 67,170~m°C y la del MPC, 4,010~m°C.
+
+\subsection{Instante de los máximos y cargas adicionales}
+
+En el caso 2, el máximo del MPC se presenta 10~min después del cambio de ambiente de las 48~h. El PI con medidas alcanza su máximo a las 49~h y 17~min. Ambos preceden al pulso de 80~W. En el caso 4, el máximo del MPC ocurre a los 15~min del arranque, aunque la mayor carga externa se aplica a las 128~h.
+
+La Fig.~\ref{f:detalle} permite separar el inicio de la rampa del pulso de 100~W del caso 5. El MPC alcanza 0,0290~°C de error máximo a las 120~h y 15~min. El PI con medidas llega a 0,1686~°C a las 121~h y 41~min. Los dos máximos preceden a la carga externa.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.89\linewidth]{../figuras/detalle.pdf}
+\caption{Error absoluto de la cerveza en el caso 5. La línea vertical marca el inicio de la rampa y la franja azul identifica la carga de 100~W.}\label{f:detalle}
+\end{figure}
+
+Entre las horas 130 y 138, el máximo absoluto se reduce a 0,0479~°C para el PI con medidas y a 0,0017~°C para el MPC. En el lote completo se registraron 209 muestras con desviaciones de al menos 0,15~°C para ese PI y ninguna para el MPC. Las perturbaciones simultáneas impiden aislar la contribución de cada parámetro al error observado.
+
+\subsection{Energía del compresor y aceptación de los lotes}
+
+En la Fig.~\ref{f:energia}, el MPC consume entre 2,69 y 3,12~\% menos energía que el PI original con estados. El caso 4 registra la mayor diferencia absoluta, 1,26~kWh, y la menor reducción porcentual, porque el consumo de referencia también alcanza su máximo en ese escenario.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.89\linewidth]{../figuras/energia.pdf}
+\caption{Energía del compresor en lotes de 240~h con el PI original con estados y con el MPC.}\label{f:energia}
+\end{figure}
+
+La Tabla~\ref{t:comparapi19} examina el efecto de elevar la consigna base del PI original. La diferencia $\Delta E$ corresponde al consumo del MPC menos el del PI a $-19$~°C, expresado en vatios hora. Las últimas columnas muestran el error máximo del glicol $M_g$ en grados Celsius.
+
+\begin{table}[htbp]\centering\small
+\caption{Energía del compresor y seguimiento de la consigna de glicol}\label{t:comparapi19}
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.10000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.16000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.16000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.16000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.13000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.15000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.14000\linewidth-2\tabcolsep\relax}}
+\toprule
+\Th{Caso} & \Th{PI med. (kWh)} & \Th{PI a $-19$ (kWh)} & \Th{MPC (kWh)} & \Th{$\Delta E$ (Wh)} & \Th{$M_g$ PI a $-19$} & \Th{$M_g$ MPC}\\
+\midrule
+1 & 25,63949 & 24,83512 & 24,83822 & 3,11 & 1,0147 & 0,4515\\
+2 & 30,87916 & 29,97072 & 30,00552 & 34,81 & 1,0147 & 0,4515\\
+3 & 30,15961 & 29,22166 & 29,22412 & 2,47 & 1,0137 & 0,4639\\
+4 & 46,88327 & 45,61987 & 45,62377 & 3,91 & 1,0000 & 0,7863\\
+5 & 31,12832 & 30,19967 & 30,20840 & 8,73 & 1,0113 & 0,5744\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+El PI a $-19$~°C consume entre 2,47 y 34,81~Wh menos que el MPC. En el caso nominal ambas energías se redondean a 24,84~kWh, aunque difieren en 3,11~Wh. La mayor separación ocurre en el caso 2, cuando el PI admite temporalmente una consigna más cálida que el MPC. El cambio de consigna explica buena parte de la diferencia respecto del PI original.
+
+El glicol parte de $-20$~°C. El PI a $-19$~°C comienza con una desviación de 1~°C, suficiente para incumplir el criterio estricto incluso en el caso 4, donde el máximo coincide con el límite. El MPC ajusta la consigna aplicada al lazo rápido en pasos de hasta 0,003~K cada 30~s y su mayor desviación del glicol es de 0,7863~°C.
+
+\textbf{El MPC cumplió todos los criterios en los cinco casos.} El PI original con estados también cumplió en los cinco, el PI con medidas en cuatro y el PI a $-19$~°C en ninguno por el error inicial del glicol.
+
+\section{Verificación del programa y ensayos HIL}
+
+\subsection{Reproducción del cálculo en precisión simple}
+
+Se tradujeron las secciones de Texto Estructurado a un programa de 32 bits. Este programa y el controlador de MATLAB recibieron la misma secuencia de temperaturas de cada uno de los cinco escenarios \cite{r15}. Así se aisló la discrepancia de los mandos sin realimentarla a la planta.
+
+La Tabla~\ref{t:reproduccion} compara las mayores diferencias de las 144\,000 muestras con la resolución de cada señal.
+
+\begin{table}[htbp]\centering\small
+\caption{Diferencias máximas al reproducir las entradas del controlador}\label{t:reproduccion}
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.30000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.23000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.25000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.22000\linewidth-2\tabcolsep\relax}}
+\toprule
+\Th{Magnitud} & \Th{Diferencia} & \Th{Resolución} & \Th{Pasos de escala}\\
+\midrule
+Fracción de mezcla & $10^{-5}$ & $10^{-5}$ & 1\\
+Potencia del compresor & 0,5~W & 0,1~W & 5\\
+Referencia térmica & 0,001~°C & 0,001~°C & 1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La diferencia de 0,5~W equivale a cinco incrementos de la palabra de potencia. Un único redondeo al escribir la salida resulta insuficiente para explicar esa diferencia.
+
+Las nueve comprobaciones de supervisión dieron la respuesta prevista. El paro condujo a la etapa 0. La emergencia, la pérdida del permiso frigorífico, el corte de caudal y la caída del ventilador provocaron un fallo. La falta de muestras nuevas activó la etapa 5 a los 5\,020~ms en la traducción del programa. También se rechazó un salto del contador y se comprobó que el rearranque tras un fallo exigía volver a $K=0$.
+
+\subsection{Lote completo en el simulador de Control Expert}
+
+Al cerrar el lazo con la planta de MATLAB, el simulador de Control Expert completó las 240~h en 1\,975~s reales. La Fig.~\ref{f:simulado} muestra los transitorios en los cambios de pendiente de la receta y el aumento de potencia durante el descenso.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\linewidth]{../figuras/g_sim240.pdf}
+\caption{Evolución de la cerveza, error de seguimiento, glicol y potencia durante 240~h simuladas con el programa del M340 en Control Expert.}\label{f:simulado}
+\end{figure}
+
+El error absoluto alcanzó 0,0167~°C al terminar la rampa y la RMSE fue de 0,00077~°C. Solo 20 de las 28\,800 muestras superaron 0,010~°C, umbral utilizado para localizar los transitorios. Se concentraron alrededor de las horas 120 y 144.
+
+El glicol varió entre $-20{,}23$ y $-18{,}83$~°C. Aunque el extremo superior supera en 0,17~°C la mayor consigna permitida, la restricción se aplica a $r_g$. El máximo de $|T_g-r_g|$ fue de 0,4515~°C, inferior al límite de 1~°C. Apareció en $K=115$, a los 57~min y 30~s del arranque.
+
+La Tabla~\ref{t:energiaetapahil} recoge la energía calculada al mantener cada orden de potencia durante 30~s de proceso. El acuse adicional de valor 28\,800 confirmó el cierre del lote en la etapa 4, con ambos mandos en cero.
+
+\begin{table}[htbp]\centering\small
+\caption{Energía del compresor por etapa con el PLC simulado}\label{t:energiaetapahil}
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.27000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.17000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.15000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.21000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.20000\linewidth-2\tabcolsep\relax}}
+\toprule
+\Th{Etapa} & \Th{Intervalos} & \Th{Horas} & \Th{Media (W)} & \Th{Energía (kWh)}\\
+\midrule
+Fermentación & 14\,400 & 120 & 91,53 & 10,9841\\
+Descenso & 2\,880 & 24 & 154,39 & 3,7053\\
+Mantenimiento & 11\,520 & 96 & 105,72 & 10,1492\\
+Lote completo & 28\,800 & 240 & 103,49 & 24,8386\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+El descenso exigió la mayor potencia media. La fermentación acumuló más energía porque duró cinco veces más. En mantenimiento, la mayor diferencia térmica respecto del ambiente elevó la potencia media a 105,72~W.
+
+\subsection{Diferencias acumuladas al cerrar el lazo}
+
+Para cada magnitud $y$ se compararon las salidas del PLC simulado y de MATLAB en el mismo índice $k$ de la ejecución nominal.
+
+\begin{equation}\label{e:dhil}
+d_y(k)=y_{\mathrm{PLC}}(k)-y_{\mathrm{MATLAB}}(k),\qquad D_y=\max_k |d_y(k)|.
+\end{equation}
+
+Los residuos de \eqref{e:dhil} en la Fig.~\ref{f:diferencias} no muestran una deriva sostenida. Las máximas diferencias absolutas fueron 0,00100~°C en la cerveza, 0,0011~°C en el glicol y 1,9~W en la potencia.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.89\linewidth]{../figuras/g_diferencia.pdf}
+\caption{Diferencias entre Control Expert y MATLAB en la ejecución nominal. Las temperaturas se representan en milésimas de grado y la potencia en vatios.}\label{f:diferencias}
+\end{figure}
+
+Al redondear a dos decimales, ambos consumos coinciden en 24,84~kWh. Para medir la diferencia con la misma regla de integración se tomó la potencia inicial de cada intervalo de 30~s. Las contribuciones positivas sumaron 32,757~Wh y las negativas $-32{,}767$~Wh. El saldo fue de $-0{,}010$~Wh a la precisión de las series exportadas.
+
+La discrepancia de potencia supera los 0,5~W de la prueba con entradas comunes. En lazo cerrado, una variación del mando modifica la temperatura del evaporador y luego la del depósito. La medición siguiente cambia y el regulador vuelve a corregir el mando.
+
+\subsection{Cobertura de los registros con el M340 físico}
+
+La Tabla~\ref{t:comparahil} compara el lote simulado con las pruebas realizadas en la CPU BMX P34 2020. La planta se mantuvo en MATLAB en las cuatro ejecuciones. En ambos intentos largos se perdió la conexión USB después del último punto guardado, a las 30~h.
+
+\begin{table}[htbp]\centering\small
+\caption{Indicadores del PLC simulado y de las tres ejecuciones en el M340 físico}\label{t:comparahil}
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.36000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.16000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.16000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.16000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.16000\linewidth-2\tabcolsep\relax}}
+\toprule
+\Th{Indicador} & \Th{Simulado 240~h} & \Th{Real 3,3~h} & \Th{Real 30~h (1)} & \Th{Real 30~h (2)}\\
+\midrule
+Muestras & 28\,800 & 401 & 3\,601 & 3\,601\\
+Error máximo (°C) & 0,0167 & 0,0064 & 0,0064 & 0,0064\\
+RMSE (°C) & 0,00077 & 0,00139 & 0,00064 & 0,00064\\
+Energía (kWh) & 24,84 & 0,22 & 2,53 & 2,53\\
+Diferencia de $T_b$ con MATLAB (°C) & 0,00100 & 0,00003 & 0,00069 & 0,00069\\
+Respuesta media (ms) & 68 & 19 & 18 & 18\\
+Respuesta máxima (ms) & 1\,300 & 101 & 116 & 187\\
+MAST máxima (ms) & 6 (sim.) & 9 & 10 & 10\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Los 6~ms del simulador son el valor que informa \texttt{TMax}. La prueba breve abarca 400 intervalos de 30~s, equivalentes a 3~h y 20~min. Cada intento largo conserva 3\,601 puntos y 3\,600 intervalos.
+
+La suma original de las 3\,601 órdenes incluye un periodo adicional de 95,2~W y da 2,52639~kWh. Al integrar las 30~h exactas se obtienen 2,52559~kWh y una potencia media de 84,2~W. A dos decimales, ambas estimaciones coinciden en 2,53~kWh.
+
+Los dos intentos cubren el mismo 12,5~\% inicial de la receta. Cada fila coincide con el simulador en temperaturas, referencias, potencia, mezcla y etapa, a la precisión de los CSV. El registro termina antes del máximo de calor de fermentación a las 55,3~h. Quedan por comprobar en el M340 la rampa, el mantenimiento y el cierre normal del lote.
+
+La Fig.~\ref{f:hil} muestra el segundo intento. El error de temperatura de la cerveza alcanzó 0,0064~°C a los 5~min, mientras el observador ajustaba la estimación de carga. La referencia del glicol aumentó gradualmente hasta $-19$~°C y la potencia disminuyó durante esa transición.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\linewidth]{../figuras/g_real30h.pdf}
+\caption{Segundo intento con la CPU física. Se muestran las primeras 30~h de la planta simulada y los mandos obtenidos por el M340.}\label{f:hil}
+\end{figure}
+
+El transitorio inicial pesa menos al ampliar la ventana de 3,3 a 30~h. Por ello, la RMSE baja de 0,00139 a 0,00064~°C aunque se conserva el mismo máximo.
+
+\subsection{Tiempo de respuesta y duración de la tarea}
+
+La Fig.~\ref{f:latencias} distingue los tiempos de respuesta de la prueba breve según la intervención del MPC. La computadora midió cada transacción, incluidas las esperas del cliente, y el PLC devolvió por separado la duración máxima de la tarea MAST.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.89\linewidth]{../figuras/g_respuesta.pdf}
+\caption{Tiempo de respuesta en las 401 muestras de la prueba breve con el M340. Los símbolos distinguen las actualizaciones que incluyen el cálculo del MPC.}\label{f:latencias}
+\end{figure}
+
+En las 401 muestras, incluidas $K=0$ y $K=400$, hubo 41 actualizaciones del MPC con una media de 71,207~ms y 360 ordinarias con 12,719~ms. La media ponderada fue de 18,699~ms.
+
+El optimizador distribuye sus 80 barridos entre ocho ciclos. La versión disponible de \texttt{hil\_mpc.m} introduce además esperas de 55~ms en las muestras con optimización y 6~ms en las demás. Sin un identificador de versión del cliente en las trazas físicas resulta imposible atribuir la diferencia de tiempos exclusivamente al cálculo del MPC.
+
+La Tabla~\ref{t:percentileshil} presenta los percentiles obtenidos por interpolación lineal sobre las respuestas ordenadas. La última columna excluye la primera transacción. Se comprobaron en Python los acuses y las escalas de los seis pares de registros térmicos y de palabras del PLC.
+
+\begin{table}[htbp]\centering\small
+\caption{Distribución de tiempos de respuesta por registro, en milisegundos}\label{t:percentileshil}
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.29000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.15000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.14000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.14000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.13000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.15000\linewidth-2\tabcolsep\relax}}
+\toprule
+\Th{Ejecución} & \Th{Mediana} & \Th{P95} & \Th{P99} & \Th{$K$ del máximo} & \Th{Máximo $K>0$}\\
+\midrule
+Simulador, 240~h & 49,64 & 224,62 & 228,14 & 26\,351 & 1\,299,62\\
+CPU, 3,3~h & 12,36 & 69,67 & 73,82 & 0 & 77,07\\
+CPU, 30~h (1) & 12,29 & 69,73 & 72,48 & 0 & 81,75\\
+CPU, 30~h (2) & 12,23 & 69,45 & 71,41 & 0 & 78,25\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+En las tres pruebas físicas, el máximo ocurrió en la primera transacción. En los intentos de 30~h esos picos aparecen mucho antes de la interrupción del enlace. Los tiempos registrados solo describen las solicitudes que obtuvieron respuesta. El máximo del simulador apareció en $K=26\,351$, durante una actualización ordinaria en mantenimiento.
+
+El ciclo MAST más largo ocupó el 4~\% del límite de 250~ms. La respuesta máxima del M340 físico, de 186,63~ms, equivale al 0,622~\% de un paso de planta de 30~s. En el banco acelerado la computadora envía cada muestra al recibir los mandos anteriores. Con un periodo real de 30~s habría que adaptar la vigilancia de 5~s para evitar fallos entre muestras.
+
+\subsection{Interrupción de la sesión y pérdida de caudal}
+
+En el conjunto de los dos intentos largos, MATLAB registró una espera agotada y una conexión reiniciada. La Fig.~\ref{f:F12} documenta la interrupción del primer intento en Control Expert. Los mensajes identifican la pérdida de comunicación, pero no permiten determinar su causa.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.77\linewidth]{imagenes/F12.png}
+\caption{Pérdida del enlace USB durante la primera prueba larga con la CPU del laboratorio.}\label{f:F12}
+\end{figure}
+
+En una prueba independiente se retiró la señal simulada de caudal en $K=100$. La Fig.~\ref{f:fallo} muestra que la potencia pasó de 55,6~W a cero y la mezcla, de 0,073~\% a cero. El lote cambió de la etapa 1 a la 5 y el último acuse conservó el valor 99.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.89\linewidth]{../figuras/g_corte.pdf}
+\caption{Potencia, fracción de mezcla expresada en porcentaje y etapa ante el corte simulado de caudal en la muestra 100 del ensayo HIL.}\label{f:fallo}
+\end{figure}
+
+El simulador también pasó a la etapa 5. En ambos entornos se pudo leer el fallo y la anulación de los mandos. Esa respuesta distingue la retención deliberada del acuse de una pérdida de enlace.
+
+Para reducir el tráfico USB se ajustó el cliente a 2,5 consultas por muestra en promedio y se renovó la conexión cada 2\,000 muestras. La configuración completó las 240~h en el simulador. La prueba pendiente en el M340 deberá registrar los acuses antes y después de cada renovación y confirmar 28\,800 intervalos consecutivos hasta la etapa 4.
+
+\section{Discusión de resultados}
+
+\subsection{Margen frente a los límites de operación}
+
+El seguimiento de la receta y la reserva de potencia alcanzaron sus condiciones más exigentes en escenarios distintos. La Fig.~\ref{f:margenes} muestra los máximos del MPC como porcentaje del límite de cada variable. Así, una barra próxima al 100~\% indica qué restricción estuvo más cerca de activarse, aunque sus unidades sean distintas. Los tres máximos de una fila pueden corresponder a instantes diferentes.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.89\linewidth]{../figuras/margenes.pdf}
+\caption{Máximos del MPC respecto de los límites de error de la cerveza (0,15~°C), error del glicol (1~°C) y potencia del compresor (505,67~W). Cálculo a partir de los cinco registros del MPC en la comparación \cite{r15}.}\label{f:margenes}
+\end{figure}
+
+En el caso 4, el compresor alcanzó 442,7~W. Quedaron 62,97~W entre ese pico y el límite de potencia. El ambiente a 30~°C, la menor eficacia del ciclo y el aporte de 120~W al depósito explican la exigencia frigorífica. Incluso en esas condiciones, el error máximo de la cerveza alcanzó solo el 14,3~\% de su límite. El error del glicol estuvo bastante más cerca de su umbral, con un máximo de 0,7863~°C.
+
+El caso 5 produjo el mayor error de la cerveza, aunque la potencia máxima del compresor llegó a 339,4~W. El seguimiento se deterioró al comenzar el descenso con la chaqueta y el caudal modificados. La potencia disponible por sí sola no garantiza que la mezcla entregue al producto el flujo de calor previsto. Este resultado orienta una prueba posterior en la que se mida el caudal y se actualice la inversa de la chaqueta antes de repetir la rampa.
+
+\subsection{Qué aporta la predicción}
+
+En el ensayo nominal, el PI con medidas siguió la rampa con una RMSE inferior a la del MPC. La pendiente era conocida y el término de compensación del PI podía suministrar directamente los 67,13~W de enfriamiento sensible. En el resto del lote, la caída del calor biológico antes de la hora 120 hizo más difícil mantener la temperatura con ese PI. Al considerar las 240~h, la RMSE pasó de 6,006~m°C con el PI a 0,768~m°C con el MPC.
+
+La información disponible también determina el alcance de la comparación. El PI original utiliza el estado biológico y conoce los parámetros del escenario. En tres casos logró errores del orden de una diezmilésima de grado. La ventaja práctica del MPC se observa al trabajar con las dos temperaturas comunicadas al PLC y un aviso binario de agotamiento, sin requerir una medición continua del sustrato.
+
+El modelo Pilsen/lager de Aguilar \cite{r16} permite examinar la misma distinción entre transitorios y comportamiento sostenido en una receta de 360~h. La Fig.~\ref{f:pil3} muestra la reproducción numérica de su escenario con perturbación fuerte. El error del regulador proporcional, integral y derivativo (PID) cambia de signo al finalizar la perturbación y vuelve a cambiar durante la transición al frío. La evolución por tramo ayuda a localizar estos episodios, que un solo máximo por lote no identifica.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.78\linewidth]{imagenes/Pilsen/01_Reproduccion_numerica/E3/E3_Error.png}
+\caption{Error de seguimiento del PID y del MPC en el escenario E3 de la receta Pilsen. Reproducción numérica del modelo de Aguilar con paso de 0,25~h y optimización SLSQP \cite{r16}.}\label{f:pil3}
+\end{figure}
+
+En esa referencia externa se usa una orden normalizada de enfriamiento. La duración de la receta, el mando y el regulador de comparación son diferentes. Por ello se empleó la figura para interpretar el error durante las transiciones y se excluyeron sus curvas del cálculo de desempeño y energía del M340.
+
+\subsection{Interpretación del consumo}
+
+A primera vista, la diferencia nominal de 0,80~kWh entre el PI original y el MPC podría atribuirse al cálculo predictivo. Sin embargo, al elevar un grado la consigna del PI, el signo de la diferencia se invierte y la separación se reduce a 3,11~Wh. El valor inicial del glicol explica por qué esa alternativa, pese a consumir ligeramente menos, incumple la tolerancia desde la primera muestra.
+
+Una comparación que aislara el efecto del optimizador tendría que imponer a ambos reguladores la misma transición inicial, el mismo margen de consigna y la misma información de proceso. Hasta entonces, la variación de energía describe el efecto conjunto del control y la política de operación del depósito.
+
+\subsection{Alcance de la prueba industrial}
+
+La correspondencia de los dos registros físicos con el tramo inicial del simulador demuestra que el programa reproduce el arranque con el M340. El ensayo de corte de caudal aporta una comprobación distinta, pues exige abandonar el funcionamiento normal y anular ambos mandos. La coincidencia entre plataformas y la respuesta ante el fallo son los dos resultados verificables de la puesta en marcha en el banco.
+
+Los errores térmicos se calculan sobre las variables internas del modelo. Para extrapolarlos a una instalación haría falta conocer la incertidumbre y el emplazamiento de los sensores, la potencia mínima del compresor y el tiempo de transporte del glicol. En la comprobación previa del ciclo frigorífico \cite{r15}, la discrepancia de sobrecalentamiento alcanzó 0,0358~K frente al criterio de 0,0200~K. El cierre de los balances de energía demuestra consistencia interna y deja pendiente ese ajuste experimental.
+
+\section{Conclusiones}
+
+\begin{enumerate}
+
+\item Se implementó en el Modicon M340 el control coordinado de la mezcladora y el compresor. La CPU resolvió el problema de diez variables en ocho ciclos de tarea. El máximo de 10~ms por ciclo equivale al 4~\% del tiempo de vigilancia configurado.
+
+\item La extracción de calor como entrada del predictor redujo el peor error relativo de linealización del 6,3~\% al 3,98~\%. Los ocho escalones quedaron dentro del criterio de 5~\%.
+
+\item El MPC cumplió los criterios de aceptación de los cinco escenarios simulados. Con perturbaciones combinadas, el error máximo de la cerveza bajó de 0,1686~°C con el PI con medidas a 0,0290~°C con el MPC. La reducción fue de 82,80~\%.
+
+\item La energía del compresor calculada con el MPC fue entre 2,69~\% y 3,12~\% menor que con el PI original. El PI a $-19$~°C obtuvo un consumo ligeramente inferior al del MPC y quedó fuera de la tolerancia del glicol en los cinco casos.
+
+\item El programa completó las 240~h en el simulador de Control Expert con un error máximo de 0,0167~°C. En el M340 físico se verificaron dos veces las primeras 30~h y la anulación de los mandos al perder el caudal. Para acreditar la operación continua en esa CPU queda por registrar el lote completo, incluida la rampa y el mantenimiento en frío.
+
+\end{enumerate}
+
+\FloatBarrier\Needspace{230pt}\phantomsection\addcontentsline{toc}{section}{Referencias}\begin{thebibliography}{99}\setlength{\itemsep}{8pt}\interlinepenalty=10000
+
+\bibitem{r1} A. D. Rodman y D. I. Gerogiorgis, “Dynamic simulation and visualisation of fermentation: Effect of process conditions on beer quality,” \textit{IFAC-PapersOnLine}, vol. 49, n.º 7, pp. 615–620, 2016. doi: \href{https://doi.org/10.1016/j.ifacol.2016.07.236}{10.1016/j.ifacol.2016.07.236}.
+
+\bibitem{r2} B. de Andrés-Toro, J. M. Girón-Sierra, J. A. López-Orozco, C. Fernández-Conde, J. M. Peinado y F. García-Ochoa, “A kinetic model for beer production under industrial operational conditions,” \textit{Math. Comput. Simul.}, vol. 48, n.º 1, pp. 65–74, nov. 1998. doi: \href{https://doi.org/10.1016/S0378-4754(98)00147-5}{10.1016/S0378-4754(98)00147-5}.
+
+\bibitem{r3} D. W. Pilarski y D. I. Gerogiorgis, “Systematic parameter estimation and dynamic simulation of cold contact fermentation for alcohol-free beer production,” \textit{Processes}, vol. 10, n.º 11, art. 2400, nov. 2022. doi: \href{https://doi.org/10.3390/pr10112400}{10.3390/pr10112400}.
+
+\bibitem{r4} A. D. Rodman, “Dynamic optimisation and parameter estimation for biochemical process systems,” tesis doctoral, Univ. of Edinburgh, Edimburgo, Reino Unido, 2019. \url{https://hdl.handle.net/1842/36020}
+
+\bibitem{r5} G. Bejarano, J. A. Alfaya, D. Rodríguez, F. Morilla y M. G. Ortega, “Benchmark for PID control of refrigeration systems based on vapour compression,” \textit{IFAC-PapersOnLine}, vol. 51, n.º 4, pp. 497–502, 2018. doi: \href{https://doi.org/10.1016/j.ifacol.2018.06.144}{10.1016/j.ifacol.2018.06.144}.
+
+\bibitem{r6} B. Li y A. G. Alleyne, “A dynamic model of a vapor compression cycle with shut-down and start-up operations,” \textit{Int. J. Refrig.}, vol. 33, n.º 3, pp. 538–552, mayo 2010. doi: \href{https://doi.org/10.1016/j.ijrefrig.2009.09.011}{10.1016/j.ijrefrig.2009.09.011}.
+
+\bibitem{r7} E. F. Camacho y C. Bordons, \textit{Model Predictive Control}, 2.ª ed. Londres, Reino Unido, Springer, 2007. doi: \href{https://doi.org/10.1007/978-0-85729-398-5}{10.1007/978-0-85729-398-5}.
+
+\bibitem{r8} K. Okienková \textit{et al.}, “Offset-free model predictive control of the Van de Vusse reaction,” en \textit{Proc. 25th Int. Conf. Process Control}, Štrbské Pleso, Eslovaquia, 2025, pp. 1–6. doi: \href{https://doi.org/10.1109/PC65047.2025.11047507}{10.1109/PC65047.2025.11047507}.
+
+\bibitem{r9} D. R. Bayer, M. Hu, C. Miller y M. Pruckner, “Optimizing heat pump and electric vehicle flexibility through predictive home energy management systems within urban energy digital twins,” \textit{Energy Build.}, vol. 367, art. 117674, sep. 2026. doi: \href{https://doi.org/10.1016/j.enbuild.2026.117674}{10.1016/j.enbuild.2026.117674}.
+
+\bibitem{r10} J. Tarnawski, P. Kudełka y M. Korzeniowski, “Advanced control with PLC—Code generator for aMPC controller implementation and cooperation with external computational server for dealing with multidimensionality, constraints and LMI based robustness,” \textit{IEEE Access}, vol. 10, pp. 10597–10617, 2022. doi: \href{https://doi.org/10.1109/ACCESS.2022.3142054}{10.1109/ACCESS.2022.3142054}.
+
+\bibitem{r11} D. Horváth, R. Bacci di Capaci, M. Stremý y G. Pannocchia, “Integrated testing of model predictive control on industrial PLC,” en \textit{Proc. Cybern. Inform.}, 2025, pp. 1–6. doi: \href{https://doi.org/10.1109/KI64036.2025.10916464}{10.1109/KI64036.2025.10916464}.
+
+\bibitem{r12} D. Ferri Beltrán, “Implementación de algoritmos de control avanzados MPC en PLCs industriales,” trabajo final de grado, Univ. Politècnica de València, Valencia, España, 2019. \url{https://hdl.handle.net/10251/126114}
+
+\bibitem{r13} Á. R. Bereczki, “Implementation of model predictive control (MPC) on PLC platforms,” tesis de maestría, Technical Univ. of Liberec, Liberec, República Checa, 2026. \url{https://hdl.handle.net/15240/179338}
+
+\bibitem{r14} MathWorks, “mixsyn,” \textit{Robust Control Toolbox Documentation}. Consultado el 12 de diciembre de 2026. [En línea]. \url{https://www.mathworks.com/help/robust/ref/dynamicsystem.mixsyn.html}
+
+\bibitem{r15} A. L. Condori Ramos, R. W. Mamani Mamani y W. D. Riveros Peralta, «Control predictivo con Modicon M340 para una bomba de calor industrial», programas de Control Expert, modelos de MATLAB y registros de ensayo, Grupo 1, Sistemas de Control Avanzado, UNSA, Arequipa, Perú, dic. 2026. Archivos del proyecto, Anexo A.
+
+\bibitem{r16} A. L. Aguilar M., «Modelo de referencia Pilsen/lager», versión 1.0.1, material gráfico. Documentación del modelo, con una reproducción numérica de 360~h descrita en \texttt{LEEME.txt}.
+
+\end{thebibliography}
+
+\Needspace{575pt}\section*{ANEXO A. Repositorio del proyecto}\phantomsection\addcontentsline{toc}{section}{Anexo A. Repositorio del proyecto}
+
+\noindent\small\url{https://github.com/Didswolve/UNSA_SCA_G1_Proyecto-Final-con-MPC-y-PLC-M340}\par\normalsize
+
+La Tabla~\ref{t:repo} indica dónde consultar los modelos y los registros de cada ensayo \cite{r15}. El PDF está en la raíz del repositorio. El directorio \texttt{informe/} contiene el archivo fuente de \LaTeX{} y las imágenes empleadas en esta memoria.
+
+\begin{table}[htbp]\centering\small
+\caption{Localización de los modelos, programas y resultados del grupo}\label{t:repo}
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.45000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.55000\linewidth-2\tabcolsep\relax}}
+\toprule
+\Th{Directorio} & \Th{Contenido empleado en el informe}\\
+\midrule
+{\color{azulA}\texttt{src/02b\_planta\_bomba\_calor/}} & Balances de energía, cinética y modelo no lineal.\\
+{\color{azulA}\texttt{src/02c\_control\_robusto\_hinf/}} & Dimensionamiento, parámetros térmicos y diseño del regulador de glicol.\\
+{\color{azulA}\texttt{src/03b\_identificacion\_bomba/}} & Linealización y contraste de respuestas a escalones.\\
+{\color{azulA}\texttt{src/04b\_mpc\_bomba/}} & Diseño predictivo, comparación de cuatro configuraciones de control y cinco escenarios.\\
+{\color{azulA}\texttt{src/06b\_hil\_bomba/}} & Secciones ST y XST, matrices, cliente de MATLAB y ensayos HIL.\\
+{\color{azulA}\texttt{src/07\_factory\_io/}} & Escena del fermentador, conexión con MATLAB y programa PI con supervisor.\\
+{\color{azulA}\texttt{datos/}} & Trayectorias de MATLAB, temperaturas y palabras de memoria del PLC.\\
+{\color{azulA}\texttt{resultados/}} & Indicadores por controlador y contraste del programa en Texto Estructurado.\\
+{\color{azulA}\texttt{figuras/}} & Planos, diagramas de control y gráficas de los ensayos.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+El repositorio incluye el proyecto del simulador y las secciones de control comunes a los dos destinos de la Tabla~\ref{t:destino}. La configuración de red del M340 del laboratorio se conserva en el banco. Los registros del equipo físico se identifican con el prefijo \texttt{plc\_real\_}.
+
+\end{document}

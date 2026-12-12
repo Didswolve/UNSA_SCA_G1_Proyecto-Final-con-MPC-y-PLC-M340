@@ -1,0 +1,15 @@
+\documentclass[border=3pt]{standalone}\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,tikz}\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\definecolor{azulA}{HTML}{102C57}\definecolor{azulB}{HTML}{235894}\definecolor{azulC}{HTML}{377DC3}\definecolor{gris}{HTML}{647382}\definecolor{borde}{HTML}{BED4EB}\definecolor{fondo}{HTML}{EEF4FC}
+\tikzset{c/.style={draw=azulC,fill=fondo,line width=.8pt,align=center,minimum height=1.2cm,font=\small},k/.style={c,draw=azulA,line width=1.2pt},
+q/.style={-{Latex[length=2.2mm]},line width=1.1pt,azulA},l/.style={line width=1.1pt,azulA},s/.style={-{Latex[length=2mm]},dashed,line width=.8pt,azulB},sl/.style={dashed,line width=.8pt,azulB},
+e/.style={font=\footnotesize,align=center},su/.style={draw=azulA,circle,line width=.9pt,fill=white,minimum size=5.5mm,inner sep=0},
+ins/.style={draw=azulA,circle,line width=.9pt,fill=white,minimum size=9mm,inner sep=0,font=\scriptsize,align=center},ro/.style={k,diamond,aspect=2.1,inner sep=1pt,font=\footnotesize},
+es/.style={k,rounded corners=8pt,minimum height=1.6cm,minimum width=2.9cm}}
+\begin{document}\begin{tikzpicture}
+\foreach \i in {0,...,20} \draw[borde,line width=.5pt] (\i*.65,-.2)--(\i*.65,3.5);
+\foreach \i in {0,...,20} {\draw[azulC,fill=azulC] (\i*.65,1.35) rectangle +(.16,.5); \draw[azulC,fill=white] (\i*.65,0) rectangle +(.16,.5);}
+\foreach \i in {0,10,20} \draw[azulA,fill=azulA] (\i*.65,2.7) rectangle +(.28,.5);
+\node[e,left] at (-.25,2.95) {MPC: $Q_j$, $r_g$}; \node[e,left] at (-.25,1.6) {H$_\infty$ y observador: $P$}; \node[e,left] at (-.25,.25) {Modbus: $T_b$, $T_g$};
+\draw[{Latex[length=1.8mm]}-{Latex[length=1.8mm]},azulA,line width=.8pt] (0,3.75)-- node[above,e]{300 s} (6.5,3.75); \draw[{Latex[length=1.8mm]}-{Latex[length=1.8mm]},azulA,line width=.8pt] (6.5,2.2)-- (7.15,2.2) node[right,e,fill=white,inner sep=1.5pt,xshift=1mm]{30 s};
+\draw[q] (0,-.2)--(13.8,-.2); \foreach \i/\n in {0/0,5/5,10/10,15/15,20/20} \node[e,below] at (\i*.65,-.25) {\n}; \node[e,below] at (6.5,-.75) {Muestra $K$};
+\end{tikzpicture}\end{document}

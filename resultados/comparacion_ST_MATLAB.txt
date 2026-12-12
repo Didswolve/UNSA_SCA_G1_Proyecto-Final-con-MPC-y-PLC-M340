@@ -1,0 +1,17 @@
+﻿Caso 1, mayor diferencia:  V1 (1e-5) = 1  P (0,1 W) = 4  consigna glicol (mC) = 0  referencia (mC) = 1  fase = 0
+Caso 2, mayor diferencia:  V1 (1e-5) = 1  P (0,1 W) = 3  consigna glicol (mC) = 0  referencia (mC) = 1  fase = 0
+Caso 3, mayor diferencia:  V1 (1e-5) = 1  P (0,1 W) = 4  consigna glicol (mC) = 0  referencia (mC) = 1  fase = 0
+Caso 4, mayor diferencia:  V1 (1e-5) = 1  P (0,1 W) = 4  consigna glicol (mC) = 0  referencia (mC) = 1  fase = 0
+Caso 5, mayor diferencia:  V1 (1e-5) = 1  P (0,1 W) = 5  consigna glicol (mC) = 0  referencia (mC) = 1  fase = 0
+V1: diferencia media 0.039 cienmilesimas; mas de 3 en 0 de 144000 muestras; la peor equivale a 0.22 W de frio
+Ciclos del PLC por muestra, como maximo: 8
+OK     Paro: etapa 0, sin fallo, salidas a cero
+OK     Emergencia: etapa 5 y salidas a cero en el mismo ciclo
+OK     Sin permiso frigorifico: etapa 5
+OK     Corte de caudal: etapa 5
+OK     Ventilador caido: etapa 5
+OK     PC muda: etapa 5 a los 5020 ms de la ultima muestra
+OK     Salto de muestra: no se acepta
+OK     Tras fallo con K distinto de 0 no rearranca
+OK     Con K = 0 y Marcha vuelve a arrancar
+

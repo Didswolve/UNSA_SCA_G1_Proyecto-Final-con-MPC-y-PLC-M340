@@ -1,0 +1,9 @@
+regimen,escalon,relativo_pct,error_Tb_C,error_Tg_C
+Frío,Qj +20 %,0.24,0.0002,0.0029
+Frío,Qj -20 %,0.20,0.0001,0.0024
+Frío,P +25 W,3.74,0.0003,0.1190
+Frío,P -25 W,3.94,0.0003,0.1351
+Fermentación,Qj +20 %,0.40,0.0046,0.0024
+Fermentación,Qj -20 %,0.38,0.0044,0.0022
+Fermentación,P +25 W,3.77,0.0001,0.1206
+Fermentación,P -25 W,3.98,0.0001,0.1376

@@ -1,0 +1,16 @@
+\documentclass[border=3pt]{standalone}\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,tikz}\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\definecolor{azulA}{HTML}{102C57}\definecolor{azulB}{HTML}{235894}\definecolor{azulC}{HTML}{377DC3}\definecolor{gris}{HTML}{647382}\definecolor{borde}{HTML}{BED4EB}\definecolor{fondo}{HTML}{EEF4FC}
+\tikzset{c/.style={draw=azulC,fill=fondo,line width=.8pt,align=center,minimum height=1.2cm,font=\small},k/.style={c,draw=azulA,line width=1.2pt},
+q/.style={-{Latex[length=2.2mm]},line width=1.1pt,azulA},l/.style={line width=1.1pt,azulA},s/.style={-{Latex[length=2mm]},dashed,line width=.8pt,azulB},sl/.style={dashed,line width=.8pt,azulB},
+e/.style={font=\footnotesize,align=center},su/.style={draw=azulA,circle,line width=.9pt,fill=white,minimum size=5.5mm,inner sep=0},
+ins/.style={draw=azulA,circle,line width=.9pt,fill=white,minimum size=9mm,inner sep=0,font=\scriptsize,align=center},ro/.style={k,diamond,aspect=2.1,inner sep=1pt,font=\footnotesize},
+es/.style={k,rounded corners=8pt,minimum height=1.6cm,minimum width=2.9cm}}
+\begin{document}\begin{tikzpicture}
+\node[su] (a) at (0,0) {$+$}; \node[k,minimum width=1.8cm] (K) at (2.8,0) {$K(s)$}; \node[c,minimum width=1.8cm] (G) at (6.8,0) {$G_s(s)$};
+\draw[q] (-1.6,0) node[left,e]{$r_g$} -- (a); \draw[q] (a) -- node[below,e,pos=.45]{$e$} (K); \draw[q] (K) -- node[below,e]{$u$} (G); \draw[l] (G) -- (10.4,0); \draw[q] (10.4,0) -- (13.1,0) node[right,e]{$T_g$};
+\node[c,minimum width=1.4cm,minimum height=.9cm] (w1) at (2.8,1.8) {$W_1$}; \node[c,minimum width=1.4cm,minimum height=.9cm] (w2) at (6.8,1.8) {$W_2$}; \node[c,minimum width=1.4cm,minimum height=.9cm] (w3) at (11.4,1.8) {$W_3$};
+\fill[azulA] (1.1,0) circle (2pt) (4.8,0) circle (2pt) (9.6,0) circle (2pt);
+\draw[q] (1.1,0) |- (w1.west); \draw[q] (4.8,0) |- (w2.west); \draw[q] (9.6,0) |- (w3.west);
+\draw[q] (w1.north) -- ++(0,.6) node[above,e]{$z_1$: error}; \draw[q] (w2.north) -- ++(0,.6) node[above,e]{$z_2$: esfuerzo}; \draw[q] (w3.north) -- ++(0,.6) node[above,e]{$z_3$: salida};
+\draw[q] (9.6,0) -- (9.6,-1.3) -| node[pos=.9,right,e]{$-$} (a.south);
+\end{tikzpicture}\end{document}

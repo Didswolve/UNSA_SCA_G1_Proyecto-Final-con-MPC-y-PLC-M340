@@ -1,0 +1,205 @@
+{
+  "modelo": {
+    "A": [
+      [
+        -0.000192491751516654,
+        0.00018851820763848227
+      ],
+      [
+        0.004744334362937,
+        -0.0056172160677950981
+      ]
+    ],
+    "B": [
+      0,
+      -9.3822723724339732E-5
+    ],
+    "Bd": [
+      3.9735438781717582E-6,
+      0
+    ],
+    "C": [
+      1,
+      0
+    ],
+    "D": 0,
+    "x0_K": [
+      253.15,
+      243.14999999999998
+    ],
+    "P0_W": 505.670073795377,
+    "d0_W": 434.43343629370145,
+    "polos": [
+      -3.2345965812342024E-5,
+      -0.0057773618534994091
+    ],
+    "rango_controlabilidad": 2,
+    "rango_observabilidad": 2,
+    "residuo_equilibrio": 2.2586981902871675E-19,
+    "error_jacobiano": 2.0553177215720808E-13,
+    "grado_relativo": 2,
+    "LgLfh": -1.7687291712273034E-8,
+    "error_linealizacion_K": 8.54810383543736E-6,
+    "cumple": true
+  },
+  "escenarios": [
+    {
+      "caso": 1,
+      "error_Tb_C": 0.00025206189041160343,
+      "Tg_min_C": -21.21644823220797,
+      "Tg_max_C": -18.958347272862877,
+      "Te_min_C": -30.702002370250426,
+      "Te_max_C": -19.06017167502236,
+      "Tb_final_C": -1.5001067907190309,
+      "Pmax_W": 505.670073795377,
+      "residuo_energia_J": 6.0696038417518139E-8,
+      "residuo_biologico_J": 2.7197529561817646E-8,
+      "residuo_ciclo_W": 1.1368683772161603E-13,
+      "min_on_s": 1560,
+      "min_off_s": 3450,
+      "criterios": {
+        "finitos": true,
+        "dominio": true,
+        "concentraciones": true,
+        "seguimiento": true,
+        "final": true,
+        "energia": true,
+        "ciclo": true,
+        "glicol": true,
+        "tiempos": true
+      },
+      "cumple": true
+    },
+    {
+      "caso": 2,
+      "error_Tb_C": 0.00031168358825572895,
+      "Tg_min_C": -21.185654477427818,
+      "Tg_max_C": -18.941914841537518,
+      "Te_min_C": -30.716763217946891,
+      "Te_max_C": -19.081548841601091,
+      "Tb_final_C": -1.49996872297587,
+      "Pmax_W": 505.670073795377,
+      "residuo_energia_J": 6.7055225372314453E-8,
+      "residuo_biologico_J": 1.5832483768463135E-8,
+      "residuo_ciclo_W": 1.1368683772161603E-13,
+      "min_on_s": 1680,
+      "min_off_s": 2910,
+      "criterios": {
+        "finitos": true,
+        "dominio": true,
+        "concentraciones": true,
+        "seguimiento": true,
+        "final": true,
+        "energia": true,
+        "ciclo": true,
+        "glicol": true,
+        "tiempos": true
+      },
+      "cumple": true
+    },
+    {
+      "caso": 3,
+      "error_Tb_C": 0.00025999150155509021,
+      "Tg_min_C": -21.216211693771065,
+      "Tg_max_C": -18.960834348234286,
+      "Te_min_C": -30.705598482618171,
+      "Te_max_C": -19.060186375480697,
+      "Tb_final_C": -1.5001104115663595,
+      "Pmax_W": 505.670073795377,
+      "residuo_energia_J": 4.1909515857696533E-8,
+      "residuo_biologico_J": 2.4214386940002441E-8,
+      "residuo_ciclo_W": 1.1368683772161603E-13,
+      "min_on_s": 1560,
+      "min_off_s": 3390,
+      "criterios": {
+        "finitos": true,
+        "dominio": true,
+        "concentraciones": true,
+        "seguimiento": true,
+        "final": true,
+        "energia": true,
+        "ciclo": true,
+        "glicol": true,
+        "tiempos": true
+      },
+      "cumple": true
+    },
+    {
+      "caso": 4,
+      "error_Tb_C": 0.00032788434231345587,
+      "Tg_min_C": -21.291363948509094,
+      "Tg_max_C": -18.841984503260363,
+      "Te_min_C": -30.584137780449481,
+      "Te_max_C": -19.261913804194734,
+      "Tb_final_C": -1.5000613261939713,
+      "Pmax_W": 505.670073795377,
+      "residuo_energia_J": 5.5879354476928711E-8,
+      "residuo_biologico_J": 4.9360096454620361E-8,
+      "residuo_ciclo_W": 5.6843418860808015E-14,
+      "min_on_s": 2280,
+      "min_off_s": 2970,
+      "criterios": {
+        "finitos": true,
+        "dominio": true,
+        "concentraciones": true,
+        "seguimiento": true,
+        "final": true,
+        "energia": true,
+        "ciclo": true,
+        "glicol": true,
+        "tiempos": true
+      },
+      "cumple": true
+    },
+    {
+      "caso": 5,
+      "error_Tb_C": 0.00028760894981494367,
+      "Tg_min_C": -21.100432233212615,
+      "Tg_max_C": -18.953353545777482,
+      "Te_min_C": -30.243013943348984,
+      "Te_max_C": -19.0346995550388,
+      "Tb_final_C": -1.5000519547571234,
+      "Pmax_W": 505.670073795377,
+      "residuo_energia_J": 5.7741999626159668E-8,
+      "residuo_biologico_J": 7.1711838245391846E-8,
+      "residuo_ciclo_W": 1.1368683772161603E-13,
+      "min_on_s": 1680,
+      "min_off_s": 2460,
+      "criterios": {
+        "finitos": true,
+        "dominio": true,
+        "concentraciones": true,
+        "seguimiento": true,
+        "final": true,
+        "energia": true,
+        "ciclo": true,
+        "glicol": true,
+        "tiempos": true
+      },
+      "cumple": true
+    }
+  ],
+  "refinamiento": {
+    "error_Tb_C": 4.5884671617812955E-9,
+    "error_Tg_C": 2.467971508934852E-6,
+    "error_Te_K": 3.1349153402970842E-5,
+    "cumple": true
+  },
+  "equivalencia": [
+    {
+      "caso": 1,
+      "error_estados": 0,
+      "error_mandos": 0,
+      "cumple": true
+    },
+    {
+      "caso": 4,
+      "error_estados": 0,
+      "error_mandos": 0,
+      "cumple": true
+    }
+  ],
+  "parametros_dinamicos_identificados": false,
+  "validacion_fisica": false,
+  "cumple_numerico": true
+}
