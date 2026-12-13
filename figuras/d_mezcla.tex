@@ -1,0 +1,72 @@
+\documentclass[border=3pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{azulA}{HTML}{102C57}
+\definecolor{azulB}{HTML}{235894}
+\definecolor{azulC}{HTML}{377DC3}
+\definecolor{borde}{HTML}{BED4EB}
+\definecolor{fondo}{HTML}{EEF4FC}
+
+% Flujos calculados en chaqueta_mezcla_hinf.m.
+% Tb = cerveza, Tg = depósito, Ti = Tin, To = Tr.
+\begin{document}
+\begin{tikzpicture}[
+  every node/.style={align=center,font=\small},
+  equipo/.style={draw=azulA,line width=1.05pt,fill=white},
+  flujo/.style={-{Latex[length=2.35mm]},line width=1.15pt,azulA},
+  frio/.style={flujo,azulC},
+  mando/.style={flujo,dashed,azulB,line width=.85pt},
+  leyenda/.style={font=\footnotesize,text=azulA,inner sep=3pt}
+]
+% Chaqueta alrededor de TK-1 y sección del fermentador.
+\draw[draw=azulC,line width=1pt,fill=fondo,rounded corners=3pt]
+  (0,0) rectangle (3.9,4.95);
+\draw[equipo,rounded corners=8pt] (.5,.6) rectangle (3.4,5.55);
+\draw[draw=azulC,line width=.75pt] (.5,4.23) -- (3.4,4.23);
+\node at (1.95,3.13) {\textbf{TK-1}\\[3pt]Cerveza\\[2pt]$T_b$};
+\foreach \y in {1.5,1.92,2.34}
+  \draw[flujo] (2.92,\y) -- (3.75,\y);
+\node[leyenda] at (2.50,1.92) {$Q_j$};
+\draw[frio] (3.62,.89) -- (3.62,1.24);
+\draw[frio] (3.62,2.63) -- (3.62,4.18);
+\node[leyenda] at (1.95,.30) {Chaqueta};
+% Depósito de glicol, con salida al mezclador y retorno de igual caudal.
+\draw[equipo,rounded corners=6pt] (12.35,.15) rectangle (15.45,5.55);
+\begin{scope}
+  \clip[rounded corners=6pt] (12.35,.15) rectangle (15.45,5.55);
+  \fill[fondo] (12.38,.17) rectangle (15.42,4.73);
+\end{scope}
+\draw[azulC,line width=.8pt] (12.35,4.73) -- (15.45,4.73);
+\node at (13.9,2.85) {\textbf{TK-2}\\[3pt]Glicol\\[2pt]$T_g$};
+% La división del retorno se encuentra aguas arriba de la mezcladora.
+\draw[flujo] (3.9,4.4) -- node[above,leyenda] {Salida a $T_o$}
+  node[below,leyenda] {$\dot m_j$} (8.05,4.4);
+\fill[azulA] (8.05,4.4) circle (2.1pt);
+\draw[flujo] (8.05,4.4) -- node[above,leyenda] {Retorno al depósito}
+  node[below,leyenda] {$\alpha\dot m_j$ a $T_o$} (12.35,4.4);
+\draw[flujo] (8.05,4.4) -- node[pos=.48,right,leyenda] {Recirculación\\$(1-\alpha)\dot m_j$ a $T_o$} (8.05,1.34);
+% Válvula de tres vías TV-1 y bomba P-1.
+\draw[frio] (12.35,.86) -- node[above,leyenda] {Glicol frío}
+  node[below,leyenda] {$\alpha\dot m_j$ a $T_g$} (8.53,.86);
+\draw[equipo] (7.57,1.19)--(7.57,.53)--(8.05,.86)--cycle
+  (8.53,1.19)--(8.53,.53)--(8.05,.86)--cycle
+  (7.72,1.34)--(8.38,1.34)--(8.05,.86)--cycle;
+\node[leyenda,below] at (8.05,.42) {\textbf{TV-1}};
+\draw[frio] (7.57,.86) -- node[above,leyenda] {$\dot m_j$} (6.02,.86);
+\draw[equipo] (5.60,.86) circle (.42);
+\fill[azulA] (5.19,.86)--(5.85,1.16)--(5.85,.56)--cycle;
+\node[leyenda,below] at (5.60,.35) {\textbf{P-1}};
+\draw[frio] (5.18,.86) -- node[above,leyenda] {$T_i$} (3.9,.86);
+\node[draw=azulB,fill=fondo,line width=.75pt,minimum width=2.18cm,
+  minimum height=.83cm] (inversa) at (5.92,2.56) {Inversa de\\la chaqueta};
+\draw[mando] (inversa.east) -- node[pos=.61,above,leyenda] {$\alpha$}
+  (7.57,2.56) -- (7.57,1.19);
+% Dos relaciones que permiten contrastar las etiquetas con los balances.
+\draw[borde,line width=.7pt] (0,-.55) -- (15.45,-.55);
+\node at (3.86,-1.17) {$T_i=\alpha T_g+(1-\alpha)T_o$};
+\node at (11.59,-1.17) {$Q_j=\dot m_j\,c_p\,(T_o-T_i)$};
+\draw[borde,line width=.7pt] (7.725,-.86) -- (7.725,-1.48);
+\end{tikzpicture}
+\end{document}

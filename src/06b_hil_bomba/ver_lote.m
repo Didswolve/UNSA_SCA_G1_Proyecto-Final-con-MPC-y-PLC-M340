@@ -1,24 +1,35 @@
-function ver_lote(caso)
-% VER_LOTE  Muestra en vivo el lote que esta corriendo hil_mpc en otra ventana de MATLAB.
-%
-%   Solo lee la copia que hil_mpc guarda cada 10 h simuladas (unos 2 min reales).
-%   No se conecta al PLC. Cerrar la figura no detiene el lote.
-if nargin < 1, caso = 1; end
-aqui = fileparts(mfilename('fullpath'));
-origen = fullfile(aqui, sprintf('resultado_hil_caso_%d_parcial.mat', caso));
-copia = [tempname '.mat']; limpia = onCleanup(@() borrar(copia));
-g = figure('Name', 'Lote MPC + H infinito', 'NumberTitle', 'off', 'Color', 'w', 'Position', [80 60 1100 820]);
-tl = tiledlayout(g, 4, 1); title(tl, 'Esperando los primeros datos (unos 3 min)...');
-visto = 0;
+function ver_lote(carpeta)
+% VER_LOTE  Sigue solo la carpeta que hil_mpc imprime antes de iniciar el ensayo.
+% Se ejecuta desde otra sesion de MATLAB y no abre una conexion con el PLC.
+assert(nargin == 1 && (ischar(carpeta) || isstring(carpeta)) && ...
+    isfile(fullfile(carpeta,'registro.mat')), 'Indique la carpeta de una captura de hil_mpc.');
+s = load(fullfile(carpeta,'registro.mat'), 'registro');
+g = figure('Name', s.registro.id, 'NumberTitle', 'off', 'Color', 'w', 'Position', [80 60 1100 820]);
+tl = tiledlayout(g, 4, 1); title(tl, 'Esperando el primer parcial o el resultado final...');
+visto = '';
 while ishandle(g)
-    d = dir(origen);
-    % solo lee archivos ya cerrados: asi nunca coincide con el guardado del lote
-    if ~isempty(d) && d.datenum ~= visto && (now - d.datenum)*86400 > 5
+    final = fullfile(carpeta,'resultado.mat');
+    d = dir(fullfile(carpeta,'parcial_k*.mat'));
+    if isfile(final)
+        origen = final; variable = 'R';
+    elseif ~isempty(d)
+        [~, j] = max([d.datenum]);
+        origen = fullfile(carpeta, d(j).name); variable = 'Rp';
+    else
+        pause(3); continue
+    end
+    if ~strcmp(origen,visto)
         try
-            copyfile(origen, copia); S = load(copia, 'Rp'); visto = d.datenum; dibujar(tl, S.Rp);
+            reg = load(origen, variable);
         catch e
-            fprintf('Reintento: %s\n', e.message);
+            fprintf('Reintento de lectura: %s\n', e.message);
+            pause(3); continue
         end
+        R = reg.(variable);
+        assert(strcmp(R.registro.id, s.registro.id), 'La captura pertenece a otro ensayo.');
+        dibujar(tl, R);
+        if strcmp(variable,'R'), break; end
+        visto = origen;
     end
     pause(3);
 end
@@ -31,7 +42,7 @@ dibuja(tl, 2, h, e, 'Error (°C)', {});
 dibuja(tl, 3, h, [R.x(:,7) R.u(:,5)], 'Glicol (°C)', {'Glicol', 'Consigna del MPC'});
 dibuja(tl, 4, h, R.u(:,2), 'Compresor (W)', {});
 xlabel(nexttile(tl, 4), 'Tiempo simulado (h)');
-title(tl, sprintf('Caso %d: %.0f de 240 h | cerveza %.3f °C | error máximo %.4f °C | etapa %d', ...
+title(tl, sprintf('Caso %d: %.2f h | cerveza %.3f °C | error máximo %.4f °C | etapa %d', ...
     R.caso, h(end), R.x(end,6), max(abs(e)), R.plc(end,3)));
 drawnow;
 end
@@ -39,8 +50,4 @@ end
 function dibuja(tl, n, h, y, rotulo, nombres)
 a = nexttile(tl, n); plot(a, h, y); grid(a, 'on'); xlim(a, [0 240]); ylabel(a, rotulo);
 if ~isempty(nombres), legend(a, nombres); end
-end
-
-function borrar(f)
-if exist(f, 'file'), delete(f); end
 end

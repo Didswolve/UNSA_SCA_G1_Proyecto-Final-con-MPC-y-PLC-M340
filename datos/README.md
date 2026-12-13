@@ -16,6 +16,8 @@ Cada archivo contiene 28 801 instantes desde 0 hasta 240 h. `Tb` es la temperatu
 
 Las series de cerveza corresponden al PI con estados, el PI con medidas y el MPC. Solo el PI con estados y el MPC incluyen series de potencia. Los indicadores del PI con consigna base de −19 °C proceden de la tabla de MATLAB. La energía se integra por trapecios en 28 800 intervalos. Los campos con sufijo `_tabla` en [revision_casos.csv](../resultados/revision_casos.csv) conservan los valores de origen.
 
+El campo `Cumple` procede de MATLAB. Los CSV omiten algunas variables internas que intervienen en la decisión, entre ellas las concentraciones de levaduras. El [contraste adicional en Python](../resultados/contraste_pi.md) reproduce el PI con medidas y calcula sus variantes. Sus filas pertenecen a un [archivo independiente](../resultados/contraste_pi.csv). El campo `MPC_menos_PI_Wh` vale 1 000 veces la diferencia entre los trabajos calculados en kWh. Un valor positivo indica mayor trabajo del MPC. No se midió el consumo eléctrico de la red.
+
 Los archivos `validacion_*` corresponden a los escalones para contrastar la linealización. `lineal.csv`, `ejecucion.csv` y `casos.csv` conservan los valores redondeados de las tablas iniciales del grupo. Para comparar diferencias pequeñas se usan las trayectorias o la tabla completa.
 
 ## Registros de Control Expert y M340
@@ -39,5 +41,7 @@ Para el MPC, MATLAB escribe `Tb × 1000` y `Tg × 1000` en %MW300 y %MW301. El c
 | %MW316, %MW317 | Qd10, TMax | Carga estimada en décimas de W y máximo de MAST en ms |
 
 En HIL se integra la orden inicial de cada intervalo. El cierre normal aparece como una fila adicional de palabras en etapa 4. En una prueba de 30 h hay 3 601 instantes y 3 600 intervalos. La diferencia entre integrar los intervalos y sumar todas las filas se conserva en [revision_hil.csv](../resultados/revision_hil.csv). `respuesta_ms` mide el intercambio visto por MATLAB, mientras que `MAST_max_ms` procede del PLC.
+
+En el [corte de caudal físico](plc_real_corte_caudal.csv), `K=100` dura 46,1266 ms. La versión publicada de [hil_mpc.m](../src/06b_hil_bomba/hil_mpc.m) solicita una espera de 55 ms en cada múltiplo de diez. Falta la versión de la captura histórica para explicar la diferencia. La [última fila de palabras](plc_real_corte_caudal_palabras.csv) conserva la etapa 5, el acuse 99 y los dos mandos en cero. Estos valores acreditan la parada. La latencia de la transacción incluye varias operaciones y no mide el intervalo entre la pérdida de caudal y la orden de parada.
 
 El [mapa del PI de Factory I/O](../src/07_factory_io/LEEME.md) utiliza centésimas de grado y direcciones diferentes.

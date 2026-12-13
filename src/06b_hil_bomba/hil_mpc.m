@@ -1,10 +1,10 @@
-function R = hil_mpc(varargin)
+function [R, carpeta] = hil_mpc(varargin)
 % HIL_MPC  Planta de 8 estados en MATLAB controlada por el MPC + H infinito del M340.
 %
 %   MATLAB envia Tb, Tg y el aviso de azucar agotado; el PLC devuelve la apertura de la
 %   mezcladora y la potencia del compresor. Cada muestra son 30 s simulados. Sin Factory I/O.
 %
-%   hil_mpc                           caso 1, lote completo, simulador de este equipo
+%   [R, carpeta] = hil_mpc()          caso 1, lote completo, simulador de este equipo
 %   hil_mpc('caso',5,'k_max',2880)    caso 5, primeras 24 h
 %   hil_mpc('corte_k',500)            corta el caudal en la muestra 500 (prueba de fallo)
 %
@@ -17,7 +17,15 @@ assert(o.plc_real || strcmp(o.ip, '127.0.0.1'), 'Esa direccion no es el simulado
 aqui = fileparts(mfilename('fullpath'));
 addpath(fullfile(fileparts(aqui), '02c_control_robusto_hinf', 'matlab'));
 p = parametros_robusto(o.caso);
-equipo = 'hil'; nombre = 'M340 simulado'; if o.plc_real, equipo = 'plc_real'; nombre = 'M340 real'; end   % archivos separados
+equipo = 'sim'; nombre = 'M340 simulado'; if o.plc_real, equipo = 'plc_real'; nombre = 'M340 real'; end   % archivos separados
+
+% Reservar una carpeta exclusiva antes de abrir la conexion y arrancar los relojes.
+registro = identificar_ensayo(o, equipo, p.Ts, [mfilename('fullpath') '.m']);
+carpeta = fullfile(fileparts(fileparts(aqui)), 'ensayos_locales', registro.id);
+destino = java.io.File(carpeta);
+assert(destino.mkdirs(), 'No se pudo crear una carpeta nueva en %s', carpeta);
+save(fullfile(carpeta, 'registro.mat'), 'registro');
+fprintf('Carpeta de captura: %s\n', carpeta);
 
 so = []; sal = []; ent = []; trans = 0; ntx = 0;
 conecta(); cierre = onCleanup(@() so.close());
@@ -60,8 +68,8 @@ for k = 0:o.k_max
         fprintf('  t = %5.1f h  etapa %d  Tb = %7.3f C  ref = %7.3f C  Tg = %7.3f C  P = %5.1f W  V1 = %.3f %%\n', ...
             k*p.Ts/3600, w(3), X(i,6), u(4), X(i,7), u(2), 100*u(1));
         if k > 0                                                   % copia por si el equipo se apaga
-            Rp = struct('caso', o.caso, 't', (0:k)'*p.Ts, 'x', X(1:i,:), 'u', U(1:i,:), 'plc', W(1:i,:), 'latencia_s', lat(1:i));
-            save(fullfile(aqui, sprintf('resultado_%s_caso_%d_parcial.mat', equipo, o.caso)), 'Rp');
+            Rp = struct('registro', registro, 'caso', o.caso, 't', (0:k)'*p.Ts, 'x', X(1:i,:), 'u', U(1:i,:), 'plc', W(1:i,:), 'latencia_s', lat(1:i));
+            save(fullfile(carpeta, sprintf('parcial_k%05d.mat', k)), 'Rp');
         end
     end
 end
@@ -69,6 +77,9 @@ if leeM(111, 1), escribeM(101, 1); pause(0.2); escribeM(101, 0); end    % lote p
 m = i; if strcmp(motivo, 'lote terminado'), m = i - 1; end              % la ultima muestra ya va con salidas a cero
 R = struct('caso', o.caso, 'motivo', motivo, 'duracion_real_s', toc(t0), 't', (0:m-1)'*p.Ts, 'x', X(1:m,:), ...
     'u', U(1:m,:), 'z', Z(1:m,:), 'plc', W(1:i,:), 'y', Y(1:m,:), 'finS', F(1:m), 'latencia_s', lat(1:i), 'p', p);
+
+R.registro = registro;
+save(fullfile(carpeta, 'resultado.mat'), 'R');
 
 %% Resumen
 e = R.x(:,6) - R.u(:,4);
@@ -80,11 +91,16 @@ fprintf('Respuesta del PLC: media %.0f ms, maxima %.0f ms | tarea MAST maxima: %
 fprintf('Consultas Modbus por muestra: %.1f\n', ntx/i);
 S = fullfile(fileparts(aqui), '04b_mpc_bomba', 'resultados_mpc_hinf.mat');
 if exist(S, 'file') && isinf(o.corte_k)
-    A = load(S, 'R'); a = A.R(o.caso).mpc;
-    fprintf('Frente a la simulacion solo MATLAB: Tb %.4f C, Tg %.4f C, P %.1f W de diferencia maxima\n', ...
-        max(abs(a.x(1:m,6)-R.x(:,6))), max(abs(a.x(1:m,7)-R.x(:,7))), max(abs(a.u(1:m,2)-R.u(:,2))));
+    fprintf('Referencia local para la comparacion: %s\n', S);
+    A = load(S, 'R');
+    if numel(A.R) >= o.caso && ~isempty(A.R(o.caso).mpc) && size(A.R(o.caso).mpc.x,1) >= m
+        a = A.R(o.caso).mpc;
+        fprintf('Frente a la simulacion solo MATLAB: Tb %.4f C, Tg %.4f C, P %.1f W de diferencia maxima\n', ...
+            max(abs(a.x(1:m,6)-R.x(:,6))), max(abs(a.x(1:m,7)-R.x(:,7))), max(abs(a.u(1:m,2)-R.u(:,2))));
+    else
+        warning('La referencia guardada no cubre este caso o tramo.');
+    end
 end
-save(fullfile(aqui, sprintf('resultado_%s_caso_%d.mat', equipo, o.caso)), 'R');
 
 h = R.t/3600; g = figure('Visible', 'off', 'Color', 'w', 'Position', [100 100 1000 800]);
 tl = tiledlayout(g, 4, 1); title(tl, sprintf('MPC + H\\infty en el %s, planta en MATLAB, caso %d', nombre, o.caso));
@@ -92,7 +108,7 @@ nexttile; plot(h, R.x(:,6), h, R.u(:,4), '--'); grid on; ylabel('Cerveza (°C)')
 nexttile; plot(h, e); grid on; ylabel('Error (°C)');
 nexttile; plot(h, R.x(:,7), h, R.u(:,5), '--'); grid on; ylabel('Glicol (°C)'); legend('Glicol', 'Consigna del MPC');
 nexttile; plot(h, R.u(:,2)); grid on; ylabel('Compresor (W)'); xlabel('Tiempo simulado (h)');
-exportgraphics(g, fullfile(aqui, sprintf('resultado_%s_caso_%d.png', equipo, o.caso)), 'Resolution', 130); close(g);
+exportgraphics(g, fullfile(carpeta, 'resultado.png'), 'Resolution', 130); close(g);
 
 %% ---------------- funciones anidadas ----------------
     function conecta()
@@ -139,3 +155,20 @@ end
 
 function pausa(ms), java.lang.Thread.sleep(ms); end
 function h = alto(v), h = [floor(v/256) mod(v, 256)]; end
+
+function registro = identificar_ensayo(o, equipo, Ts, cliente)
+% Hash del cliente MATLAB que prepara esta captura. La CPU no informa su version.
+fid = fopen(cliente, 'rb');
+assert(fid ~= -1, 'No se pudo leer el cliente MATLAB.');
+cerrar = onCleanup(@() fclose(fid));
+md = java.security.MessageDigest.getInstance('SHA-256');
+md.update(fread(fid, Inf, '*int8'));
+huella = lower(reshape(dec2hex(typecast(md.digest(), 'uint8'), 2).', 1, []));
+utc = char(datetime('now','TimeZone','UTC','Format','yyyyMMdd''T''HHmmssSSS''Z'''));
+corte = 'lote';
+if isfinite(o.corte_k), corte = sprintf('corte%d', o.corte_k); end
+id = sprintf('%s_%s_c%d_k%d_%s_%s', utc, equipo, o.caso, o.k_max, corte, huella(1:10));
+registro = struct('id', id, 'inicio_utc', utc, 'cliente_sha256', huella, ...
+    'matlab', version('-release'), 'equipo', equipo, 'caso', o.caso, 'Ts_s', Ts, ...
+    'k_max', o.k_max, 'corte_k', o.corte_k, 'unidad', o.unidad);
+end

@@ -1,15 +1,33 @@
-# Procedencia de las imágenes
+# Fuentes de las figuras
 
-| Figura del informe | Archivo | Origen y alcance |
+La numeración corresponde al [informe de 46 páginas](../../Informe_MPC_M340_UNSA_46_paginas.pdf). El [escudo de la portada](escudo.png) pertenece a la Universidad Nacional de San Agustín de Arequipa. El resto de esta carpeta reúne capturas del Grupo 1 con los identificadores de su registro fotográfico.
+
+## Capturas del banco y de los modelos
+
+| Figura | Archivo | Procedencia |
 |---|---|---|
-| Portada | [escudo.png](escudo.png) | Escudo de la Universidad Nacional de San Agustín de Arequipa. |
-| 3, 4 y 5 | [im1](Pilsen/03_Imagenes_del_usuario/im1.png), [im3](Pilsen/03_Imagenes_del_usuario/im3.png), [im5](Pilsen/03_Imagenes_del_usuario/im5.png) | Esquemas de fermentación e intercambio térmico aportados con el material gráfico del proyecto. |
-| 8 | [F01](F01.png) | Captura del modelo previo con PI en Simulink. |
-| 18, 19 y 20 | [F03](F03.png), [F04](F04.png), [F07](F07.png) | Escena del grupo, configuración de señales y tablero de Factory I/O. |
-| 21 | [im6](Pilsen/03_Imagenes_del_usuario/im6.png) | Fotografía del tablero didáctico con Modicon M340. |
-| 23 y 33 | [F11](F11.png), [F12](F12.png) | Estado de Control Expert y pérdida del enlace USB en el banco. |
-| 36 | [E3_Error](Pilsen/01_Reproduccion_numerica/E3/E3_Error.png) | Reproducción numérica del escenario E3 del modelo Pilsen/lager v1.0.1 de Abad L. Aguilar M., referencia [16] del informe. |
+| 8 | [F01](F01.png) | Modelo de Simulink del avance previo del grupo, pág. 34. |
+| 18 | [F03](F03.png) | Vista de la escena de Factory I/O durante el llenado. |
+| 19 | [F04](F04.png) | Asignación de direcciones del [programa PI de Factory I/O](../../src/07_factory_io/LEEME.md). |
+| 20 | [F07](F07.png) | Indicadores de temperatura, etapa y muestra de esa escena. |
+| 23 | [F11](F11.png) | Estado de Control Expert al conectar el M340 por USB. |
+| 33 | [F12](F12.png) | Aviso de interrupción del enlace USB. La duración de la ejecución se obtiene de la [serie térmica](../../datos/plc_real_intento_1.csv). |
 
-La figura 36 compara PID y MPC durante 360 h con paso de 0,25 h y optimización SLSQP. El paquete de referencia documenta el método en su [nota original](Pilsen/LEEME.txt), que también describe otras figuras del paquete. Aquí se conserva la selección utilizada en el informe. La [licencia del repositorio de referencia](Pilsen/LICENCIA_repositorio.txt) corresponde al modelo externo.
+## Planos y diagramas de bloques
 
-Los planos, los diagramas de bloques y las curvas del estudio de 240 h se encuentran en [figuras](../../figuras/).
+Los enlaces a archivos TeX abren los dibujos editables. Los balances, el programa del PLC y el cliente de MATLAB determinan las señales representadas.
+
+| Figuras | Planos y diagramas | Fuente técnica |
+|---|---|---|
+| 2, 3 | [Planta](../../figuras/d_plano.tex) y [cinética](../../figuras/d_cinetica.tex) | [Modelo cinético](../../src/02c_control_robusto_hinf/matlab/cinetica_fermentacion_hinf.m), referencias [2]–[4] del informe. |
+| 4, 5, 6 | [Mezcla](../../figuras/d_mezcla.tex), [ciclo de compresión](../../figuras/d_ciclo.tex) y [recipientes](../../src/plano_equipo.py) | [Chaqueta](../../src/02c_control_robusto_hinf/matlab/chaqueta_mezcla_hinf.m), [balances](../../src/02c_control_robusto_hinf/matlab/balances_proceso_hinf.m) y [punto nominal, caso 1](../../src/02c_control_robusto_hinf/resultados/Capacidad_2026_11_04/mapa_capacidad.json). El banco de referencia se cita en [5]. |
+| 10–12, 14 | [Lazos](../../figuras/d_lazo.tex), [periodos](../../figuras/d_tiempos.tex), [regulador H∞](../../figuras/d_hinf.tex) y [bloques de decisión](../../src/analisis.py) | [Diseño del MPC](../../src/04b_mpc_bomba/disenar_mpc_hinf.m) y [control robusto](../../src/02c_control_robusto_hinf/matlab/). |
+| 15–17 | [Tarea MAST](../../figuras/d_flujo.tex), [etapas](../../figuras/d_etapas.tex) y [transacción](../../figuras/d_transaccion.tex) | [Código ST](../../src/06b_hil_bomba/MPC_Control.st), [cliente HIL](../../src/06b_hil_bomba/hil_mpc.m) y especificación Modbus [16]. Las direcciones las define el proyecto. |
+| 21, 22 | [Bastidor](../../figuras/d_bastidor.tex) y [rutas de comunicación](../../figuras/d_conexion.tex) | Configuración de compilación del banco y [proyecto del simulador](../../src/06b_hil_bomba/MPC_M340.ZEF), tabla IX del informe. El archivo de red físico se conserva en el laboratorio. |
+
+## Gráficas calculadas
+
+- Las figuras 1, 7 y 9 proceden de la [receta y duración de los registros](../../src/esquemas.py), el [balance de la rampa](../../src/analisis.py) y la [prueba del paso de integración](../../src/comprobacion.py).
+- Las figuras 13, 24–26, 29–32 y 34 se construyen con [graficas.py](../../src/informe/graficas.py) a partir de los [CSV del proyecto](../../datos/README.md).
+- Las figuras 27, 28 y 35 presentan el [inicio de la rampa](../../src/zonarampa.py), el [trabajo calculado](../../src/analisis.py) y los [márgenes de operación](../../src/margenes.py).
+- La figura 36 usa la columna `rg_MPC_C` de los cinco lotes y la variante `PI_rampa_interfaz` del [contraste numérico](../../resultados/contraste_pi.md). El [programa de la figura](../../src/figura_consigna.py) comprueba la coincidencia de las cinco consignas.

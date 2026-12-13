@@ -1,0 +1,57 @@
+\documentclass[border=3pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{azulA}{HTML}{102C57}
+\definecolor{azulB}{HTML}{235894}
+\definecolor{azulC}{HTML}{377DC3}
+\definecolor{gris}{HTML}{495D73}
+\definecolor{borde}{HTML}{C2D3E7}
+\definecolor{fondo}{HTML}{EEF4FC}
+\definecolor{teal}{HTML}{096D73}
+\begin{document}
+\begin{tikzpicture}[every node/.style={align=center,text=azulA,inner sep=1pt},
+  ida/.style={-{Latex[length=2.5mm]},line width=1.05pt,azulB},
+  vuelta/.style={-{Latex[length=2.5mm]},line width=1.05pt,teal},
+  titulo/.style={font=\bfseries,text=white},
+  flujo/.style={above=3pt},
+  margen/.style={anchor=west}]
+% Secuencia lógica del cliente, con la tarea MAST asíncrona a la derecha.
+\fill[azulA] (0,9.48) rectangle (3.05,10.20);
+\fill[azulA] (9.69,9.48) rectangle (12.53,10.20);
+\node[titulo] at (1.525,9.84) {MATLAB};
+\node[titulo] at (11.11,9.84) {M340};
+\node[azulB,font=\bfseries] at (6.31,9.84) {Modbus TCP};
+\draw[gris,dashed] (1.525,9.48) -- (1.525,1.9);
+\draw[gris,dashed] (11.11,9.48) -- (11.11,1.9);
+\draw[borde,fill=fondo] (0,1.9) rectangle (12.53,2.73);
+\node[font=\bfseries] at (6.265,2.31) {Lote activo y $\mathrm{Ack}=K$ \quad$\Rightarrow$\quad integrar 30 s y avanzar a $K+1$};
+\draw[ida] (1.525,8.55) -- node[flujo]{\texttt{\%M102}\quad Aviso \texttt{FinS} al cambiar o renovar el dato} (11.11,8.55);
+\draw[ida] (1.525,7.54) -- node[flujo]{\texttt{\%MW300\textendash 302}\quad $1000\,T_b$, $1000\,T_g$ y $K$ en un envío} (11.11,7.54);
+\draw[azulB,fill=white,line width=1pt] (1.435,6.45) rectangle (1.615,7.16);
+\node[margen] at (1.87,6.81) {Tras la espera, actualizar el campo cuando corresponda};
+\draw[draw=borde,fill=fondo] (.44,4.23) rectangle (12.09,6.18);
+\node[rotate=90,azulB,font=\small\bfseries] at (.95,5.205) {Campo};
+\draw[gris,dashed] (1.525,4.23) -- (1.525,6.18);
+\draw[gris,dashed] (11.11,4.23) -- (11.11,6.18);
+\draw[vuelta] (11.11,5.40) -- node[flujo]{\texttt{\%M110\textendash 114}\quad Órdenes y estado del lote} (1.525,5.40);
+\draw[ida] (1.525,4.52) -- node[flujo]{\texttt{\%M103\textendash 107}\quad Caudal, permisos y confirmaciones} (11.11,4.52);
+\draw[vuelta] (11.11,3.28) -- node[flujo]{\texttt{\%MW310\textendash 317}\quad $\alpha$, $P$, etapa, Ack, $r_g$, $r_b$, $\widehat Q_d$ y \texttt{TMax}} (1.525,3.28);
+\draw[azulB,fill=white,line width=.75pt] (12.88,1.9) rectangle (17,10.2);
+\fill[azulB] (12.88,9.48) rectangle (17,10.2);
+\node[titulo] at (14.94,9.84) {Tarea MAST};
+\node at (14.94,8.47) {\textbf{Admisión}\\[3pt]Campo confirmado\\Cálculo libre\\$K=\mathrm{Ack}+1$};
+\draw[azulC,-{Latex[length=2mm]}] (14.94,7.48)--(14.94,7.02);
+\fill[fondo] (13.01,5.09) rectangle (16.87,6.97);
+\node at (14.94,6.03) {\textbf{Si $K=10n$}\\[3pt]MPC en 8 ciclos\\10 barridos\\por ciclo};
+\draw[azulC,-{Latex[length=2mm]}] (14.94,5.02)--(14.94,4.56);
+\node at (14.94,3.87) {\textbf{Cada muestra}\\[3pt]Lazo $H_\infty$\\y mezcla};
+\draw[azulC,-{Latex[length=2mm]}] (14.94,3.17)--(14.94,2.71);
+\node[font=\bfseries] at (14.94,2.35) {$\mathrm{Ack}\gets K$};
+\draw[teal,fill=teal!5,line width=.75pt] (0,0) rectangle (17,1.45);
+\node[teal,font=\bfseries] at (2.38,.72) {Corte registrado\\en $K=100$};
+\draw[teal] (4.78,.22)--(4.78,1.23);
+\node at (10.89,.73) {\texttt{\%M103} (\texttt{FlujoOK}) a cero\quad$\longrightarrow$\quad etapa 5,\quad $\alpha=0$,\quad $P=0$,\quad $\mathrm{Ack}=99$\\[3pt]El cliente guarda el estado final y detiene la integración.};
+\end{tikzpicture}
+\end{document}

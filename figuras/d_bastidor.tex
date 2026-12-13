@@ -1,0 +1,53 @@
+\documentclass[border=3pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{azulA}{HTML}{102C57}
+\definecolor{azulB}{HTML}{235894}
+\definecolor{azulC}{HTML}{377DC3}
+\definecolor{gris}{HTML}{495D73}
+\definecolor{borde}{HTML}{C2D3E7}
+\definecolor{fondo}{HTML}{EEF4FC}
+\definecolor{teal}{HTML}{096D73}
+\begin{document}
+\begin{tikzpicture}[every node/.style={align=center,text=azulA,inner sep=1pt},
+  canal/.style={{Latex[length=2.4mm]}-{Latex[length=2.4mm]},teal,line width=1.35pt}]
+% Configuración de compilación documentada por el grupo. Vista funcional.
+\fill[azulA] (0,6.42) rectangle (17,7.14);
+\node[anchor=west,white,font=\bfseries] at (.23,6.78) {Modicon M340};
+\node[anchor=east,white] at (16.77,6.78) {Bastidor BMX XBP 0800};
+\draw[borde,line width=.8pt,fill=fondo] (0,2.59) rectangle (17,6.42);
+\foreach \x/\pos/\tipo/\modelo/\funcion in {
+1.42/Alim./CPS/2000/Fuente,
+3.96/0/P34/2020/CPU,
+6.50/1/NOE/0100.2/Red,
+9.04/2/DDM/16025/Digital,
+11.58/3/AMM/0600/Analógico}{
+  \draw[azulB,fill=white,line width=.7pt] (\x-1.20,2.79) rectangle (\x+1.20,5.73);
+  \node[font=\bfseries] at (\x,6.08) {\pos};
+  \node[font=\bfseries] at (\x,5.27) {BMX \tipo};
+  \node[font=\bfseries] at (\x,4.79) {\modelo};
+  \draw[borde] (\x-1.02,4.40) -- (\x+1.02,4.40);
+  \node at (\x,4.02) {\funcion};
+}
+\foreach \x/\pos in {13.42/4,14.38/5,15.34/6,16.30/7}{
+  \draw[borde,fill=white,line width=.7pt] (\x-.414,2.79) rectangle (\x+.414,5.73);
+  \node[gris,font=\bfseries] at (\x,6.08) {\pos};
+  \draw[borde,line width=1pt] (\x-.26,4.26)--(\x+.26,4.26);
+}
+\draw[teal,line width=1.3pt] (2.76,2.79) rectangle (5.16,5.73);
+\node[draw=teal,fill=teal!7,text=teal,minimum width=1.2cm,minimum height=.46cm,font=\bfseries\small] (usb) at (3.96,3.30) {USB};
+\draw[gris] (5.30,2.42) -- (5.30,2.2) -- (12.78,2.2) -- (12.78,2.42);
+\node[gris] at (9.04,1.87) {Módulos fuera del lazo HIL};
+\node[gris] at (14.85,2.05) {Posiciones libres};
+\draw[teal,fill=teal!6,line width=.9pt] (0,0) rectangle (5.16,1.25);
+\node at (2.58,.63) {\textbf{PC con MATLAB}\\[1pt]Controlador USB};
+\draw[canal] (3.96,1.25) -- (usb.south);
+\node[anchor=east,text=teal,font=\bfseries] at (3.66,2.05) {Modbus TCP};
+\draw[teal,line width=1.1pt,-{Latex[length=2.3mm]}] (5.74,.77) -- (5.74,1.24);
+\draw[azulB,line width=1.1pt,-{Latex[length=2.3mm]}] (5.74,.53) -- (5.74,.06);
+\node[anchor=west] at (6.01,1.01) {Hacia la CPU\quad $T_b$, $T_g$, muestra $K$ y señales de campo};
+\node[anchor=west] at (6.01,.29) {Hacia el PC\quad Mezcla $\alpha$, potencia $P$, etapa y acuse};
+\end{tikzpicture}
+\end{document}

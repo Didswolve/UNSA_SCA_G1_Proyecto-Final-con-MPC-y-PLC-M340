@@ -2,9 +2,10 @@
 """Revisa los CSV de Control Expert y M340 sin conectar al PLC.
 
 Uso desde cualquier carpeta: python3 /ruta/al/repositorio/src/revisar_hil.py
-Python >= 3.8, solo biblioteca estándar. El paso térmico es de 30 s. Se
-incluye el estado final para el error, pero solo se integran los intervalos
-delimitados por registros, con potencia constante al comienzo de cada uno.
+Python >= 3.8, solo biblioteca estándar. Cada ensayo tiene una duración y
+una secuencia de etapas previstas. El error usa todas las muestras térmicas.
+La energía usa la potencia al inicio de cada intervalo de 30 s. En el lote
+completo, la última fila de palabras registra el cierre sin muestra térmica.
 Los percentiles se interpolan linealmente en la posición (n-1)*p.
 """
 from argparse import ArgumentParser
@@ -13,12 +14,30 @@ from itertools import groupby
 from math import fsum, isfinite, sqrt
 from pathlib import Path
 from statistics import mean, median, quantiles
+from typing import NamedTuple
+from warnings import warn
 
 RAIZ = Path(__file__).resolve().parents[1]
 PASO_S = 30
 PASOS_H = 3600 // PASO_S
-ENSAYOS = ("plc_simulado_240h", "plc_real_3h", "plc_real_intento_1",
-           "plc_real_intento_2", "plc_simulado_corte_caudal_1", "plc_real_corte_caudal")
+PAUSA_MPC_MS = 55
+
+
+class Ensayo(NamedTuple):
+    intervalos: int
+    etapa_final: int
+
+
+# Protocolo del caso nominal. Los dos intentos físicos son tramos independientes.
+# Las pruebas de corte conservan el último acuse K=99 al pasar a fallo en K=100.
+ENSAYOS = {
+    "plc_simulado_240h": Ensayo(240 * PASOS_H, 4),
+    "plc_real_3h": Ensayo(400, 1),  # 3 h 20 min
+    "plc_real_intento_1": Ensayo(30 * PASOS_H, 1),
+    "plc_real_intento_2": Ensayo(30 * PASOS_H, 1),
+    "plc_simulado_corte_caudal_1": Ensayo(100, 5),
+    "plc_real_corte_caudal": Ensayo(100, 5),
+}
 ESCALAS = {"Val100k": ("alpha", 100000), "Pot10": ("P_W", 10),
            "Etapa": ("etapa", 1), "Rg1000": ("rg_C", 1000),
            "Ref1000": ("ref_C", 1000), "TMax": ("MAST_max_ms", 1)}
@@ -32,30 +51,70 @@ def leer(ruta):
     return filas
 
 
+def etapa_prevista(k, ensayo):
+    if k == ensayo.intervalos:
+        return ensayo.etapa_final
+    if k < 120 * PASOS_H:
+        return 1
+    return 2 if k < 144 * PASOS_H else 3
+
+
 def verificar(nombre, senal, palabras, base):
-    """Comprueba tiempo, acuses, escalas y diferencias de longitud de los CSV."""
-    n = len(senal)
-    fin = palabras[-1]
-    cierre = fin["Etapa"] == 4
-    fallo = fin["Etapa"] == 5
-    if len(palabras) != n + int(cierre) or n > len(base):
-        raise ValueError(f"{nombre}: longitud inesperada")
+    """Contrasta la definición del ensayo con las dos series y su reloj."""
+    ensayo = ENSAYOS[nombre]
+    m = ensayo.intervalos
+    n = m if ensayo.etapa_final == 4 else m + 1
+    if len(senal) != n or len(palabras) != m + 1 or len(base) < n:
+        raise ValueError(f"{nombre}: se esperan {n} filas térmicas, {m+1} filas de "
+                         f"palabras y al menos {n} filas de referencia. Se recibieron "
+                         f"{len(senal)}, {len(palabras)} y {len(base)}")
+    if senal[0]["Tb_C"] != 13 or senal[0]["Tg_C"] != -20:
+        raise ValueError(f"{nombre}: el estado inicial requiere 13 °C y −20 °C")
     for k, p in enumerate(palabras):
-        esperado = k - int(fallo and k == n - 1)
-        if p["Ack"] != esperado:
-            raise ValueError(f"{nombre}, K={k}: acuse inesperado")
+        fila = f"{nombre}, K={k}"
+        etapa = etapa_prevista(k, ensayo)
+        if p["Etapa"] != etapa:
+            raise ValueError(f"{fila}: se esperaba la etapa {etapa}")
+        acuse = k - 1 if etapa == 5 else k
+        if p["Ack"] != acuse:
+            raise ValueError(f"{fila}: se esperaba el acuse {acuse}")
+        if not all(-32768 <= v <= 32767 and v == int(v) for v in p.values()):
+            raise ValueError(f"{fila}: palabra fuera del formato INT del M340")
+        if not 0 < p["TMax"] <= 250 or (k and p["TMax"] < palabras[k-1]["TMax"]):
+            raise ValueError(f"{fila}: máximo de MAST incompatible con el ensayo")
+        # El registro Pot10 se redondea a décimas de W, incluso en el límite de 505,67 W.
+        if not 0 <= p["Pot10"] <= 5057 or not 0 <= p["Val100k"] <= 30000:
+            raise ValueError(f"{fila}: mando de potencia o mezcla fuera de rango")
+        if etapa in (4, 5):
+            if p["Pot10"] != 0 or p["Val100k"] != 0:
+                raise ValueError(f"{fila}: hay mandos distintos de cero al cierre")
+            if etapa == 5 and min(palabras[k-1]["Pot10"], palabras[k-1]["Val100k"]) <= 0:
+                raise ValueError(f"{fila}: faltan mandos activos antes del corte")
+        elif k and abs(p["Pot10"] - palabras[k-1]["Pot10"]) > 300:
+            raise ValueError(f"{fila}: la potencia varió más de 30 W en un paso")
+        if not -21000 <= p["Rg1000"] <= -19000 or abs(p["Qd10"]) > 30000:
+            raise ValueError(f"{fila}: consigna de glicol o carga fuera de rango")
+        # La referencia del PLC está cuantizada en milésimas de grado.
+        rampa = min(24, max(0, k/PASOS_H - 120))
+        if abs(p["Ref1000"] - (13000 - 14500*rampa/24)) > 0.500001:
+            raise ValueError(f"{fila}: referencia distinta de la receta nominal")
         if k >= n:
             continue
         x = senal[k]
+        if not x["respuesta_ms"] > 0:
+            raise ValueError(f"{fila}: tiempo de respuesta no positivo")
         # El tiempo de la simulación MATLAB está exportado con ocho cifras significativas.
         if abs(x["t_h"]-k/PASOS_H) > 1e-8 or abs(base[k]["t_h"]-k/PASOS_H) > 6e-6:
-            raise ValueError(f"{nombre}, K={k}: índice térmico desalineado")
+            raise ValueError(f"{fila}: índice térmico desalineado")
         for campo, (magnitud, escala) in ESCALAS.items():
             if abs(x[magnitud] * escala - p[campo]) > 1e-6:
-                raise ValueError(f"{nombre}, K={k}: discrepancia en {campo}")
-    if (cierre or fallo) and (fin["Pot10"] != 0 or fin["Val100k"] != 0):
-        raise ValueError(f"{nombre}: hay mandos distintos de cero al cierre")
-    return n if cierre else n - 1
+                raise ValueError(f"{fila}: discrepancia en {campo}")
+    if ensayo.etapa_final == 5 and senal[-1]["respuesta_ms"] < PAUSA_MPC_MS:
+        ms = senal[-1]["respuesta_ms"]
+        warn(f"{nombre}, K={m}: respuesta de {ms:g} ms inferior a la pausa nominal "
+             f"de {PAUSA_MPC_MS} ms. Falta identificar la versión de hil_mpc.m usada "
+             "en esta captura. Se conserva el tiempo registrado.", stacklevel=2)
+    return m
 
 
 def bloques(indices):

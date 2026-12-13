@@ -36,3 +36,6 @@ Thumbs.db
 *.lof
 *.lot
 informe/Informe_MPC_M340_UNSA.pdf
+
+# Capturas de banco y simulaciones nuevas
+/ensayos_locales/

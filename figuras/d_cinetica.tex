@@ -1,0 +1,59 @@
+\documentclass[border=3pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{azulA}{HTML}{102C57}
+\definecolor{azulB}{HTML}{235894}
+\definecolor{azulC}{HTML}{377DC3}
+\definecolor{borde}{HTML}{BED4EB}
+\definecolor{fondo}{HTML}{EEF4FC}
+
+% cinetica_fermentacion_hinf.m y balances_proceso_hinf.m
+\begin{document}
+\begin{tikzpicture}[
+  every node/.style={align=center,font=\small},
+  estado/.style={draw=azulA,line width=1pt,fill=fondo,
+    minimum height=1.38cm,minimum width=3.6cm},
+  bloque/.style={draw=azulC,line width=.8pt,fill=white,
+    minimum height=1.38cm,minimum width=3.6cm},
+  flecha/.style={-{Latex[length=2.35mm]},line width=1pt,azulA},
+  dato/.style={flecha,dashed,azulB},
+  rotulo/.style={font=\footnotesize,text=azulA,inner sep=2.8pt}
+]
+% Poblaciones en suspensión.
+\node[estado] (xl) at (0,6) {\textbf{Adaptación}\\[2pt]$X_L$};
+\node[estado] (xa) at (5.3,6) {\textbf{Biomasa activa}\\[2pt]$X_A$};
+\node[estado] (xd) at (10.6,6) {\textbf{Células muertas}\\[2pt]$X_D$};
+\draw[flecha] (xl) -- node[rotulo,above]{activación} (xa);
+\draw[flecha] (xa) -- node[rotulo,above]{muerte} (xd);
+\draw[flecha] ([xshift=-9mm]xa.north) -- ++(0,.53)
+  -- node[rotulo,above]{crecimiento} ++(1.8,0) -- ([xshift=9mm]xa.north);
+\draw[flecha] (xd.north) -- ++(0,.53) node[rotulo,above]{sedimentación};
+% La cinética entrega el consumo de azúcar y la concentración de sustrato.
+\node[bloque] (mu) at (0,3) {\textbf{Tasas cinéticas}\\[2pt]$\theta(T_b)$};
+\node[estado] (se) at (5.3,3) {\textbf{Sustrato y etanol}\\[2pt]$S,\ E$};
+\node[bloque] (fin) at (10.6,3) {\textbf{Umbral de azúcar}\\[2pt]$S\leq 0{,}13$ g/L};
+\draw[dato] (mu.north) -- node[rotulo,right]{$\mu_L$} (xl.south);
+\draw[dato] (mu.east) -- node[rotulo,above]{tasas} (se.west);
+\draw[dato] ([xshift=-8mm]xa.south) -- node[rotulo,left]{$X_A$} ([xshift=-8mm]se.north);
+\draw[dato] ([xshift=8mm]se.north) -- node[rotulo,left]{$S, E$} ([xshift=8mm]xa.south);
+\fill[azulB] (6.1,4.5) circle (1.6pt);
+\draw[dato] (6.1,4.5) -| node[pos=.34,above,rotulo]{$E$} (xd.south);
+\draw[dato] (se.east) -- node[rotulo,above]{$S$} (fin.west);
+% Conversión a calor y cierre del balance térmico.
+\node[estado] (tb) at (0,0) {\textbf{Cerveza}\\[2pt]$T_b$ en 100 L};
+\node[bloque] (qfer) at (5.3,0) {\textbf{Calor liberado}\\[2pt]$Q_{\mathrm{fer}}=-H_s V_b\,\dot S$};
+\node[bloque] (inicio) at (10.6,0) {\textbf{Inicio de rampa}\\[2pt]$t\geq120$ h y \texttt{FinS}};
+\draw[dato] (se.south) -- node[rotulo,right]{$\dot S$} (qfer.north);
+\draw[flecha] (qfer.west) -- node[rotulo,above]{$Q_{\mathrm{fer}}$} (tb.east);
+\draw[dato] (tb.north) -- node[rotulo,right]{$T_b$} (mu.south);
+\draw[dato] (fin.south) -- node[rotulo,right]{\texttt{FinS}} (inicio.north);
+\draw[flecha] ([xshift=-9mm]tb.south) ++(0,-.6)
+  -- ([xshift=-9mm]tb.south);
+\node[rotulo,below] at (-.9,-1.29) {$UA_b(T_a-T_b)$};
+\draw[flecha] ([xshift=9mm]tb.south) -- ++(0,-.6) node[rotulo,below]{$Q_j$};
+\draw[dato] (inicio.south) -- ++(0,-.6)
+  node[rotulo,below]{Composición fija y $Q_{\mathrm{fer}}=0$};
+\end{tikzpicture}
+\end{document}

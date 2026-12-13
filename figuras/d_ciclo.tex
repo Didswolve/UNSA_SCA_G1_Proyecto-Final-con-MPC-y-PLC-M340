@@ -1,0 +1,68 @@
+\documentclass[border=3pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{azulA}{HTML}{102C57}
+\definecolor{azulB}{HTML}{235894}
+\definecolor{azulC}{HTML}{377DC3}
+\definecolor{borde}{HTML}{BED4EB}
+\definecolor{fondo}{HTML}{EEF4FC}
+
+% Ciclo reducido de balances_proceso_hinf.m.
+% La potencia frigorífica Qe y el flujo de contacto Qge difieren en transitorio.
+\begin{document}
+\begin{tikzpicture}[
+  every node/.style={align=center,font=\small},
+  equipo/.style={draw=azulA,line width=1pt,fill=fondo},
+  tuberia/.style={-{Latex[length=2.35mm]},line width=1.1pt,azulA},
+  frio/.style={tuberia,azulC},
+  energia/.style={tuberia,azulB,dashed},
+  rotulo/.style={font=\footnotesize,inner sep=3pt,text=azulA}
+]
+% Depósito y transferencia al evaporador.
+\draw[equipo,rounded corners=6pt] (0,1.35) rectangle (2.62,5.23);
+\begin{scope}
+  \clip[rounded corners=6pt] (0,1.35) rectangle (2.62,5.23);
+  \fill[white] (.02,4.68) rectangle (2.60,5.21);
+\end{scope}
+\draw[azulC,line width=.7pt] (0,4.68) -- (2.62,4.68);
+\node at (1.31,3.1) {\textbf{TK-2}\\[3pt]Glicol\\[2pt]$T_g$};
+\draw[energia] (1.31,6.16) node[rotulo,above] {Chaqueta} -- node[right,rotulo] {$Q_j$} (1.31,5.23);
+\draw[energia] (2.62,3.29) -- node[above,rotulo] {$Q_{ge}$} (4.08,3.29);
+% Intercambiadores con serpentines y temperaturas equivalentes.
+\foreach \x/\id/\nombre/\temp/\colorlinea in
+ {5.45/1/Evaporador/e/azulC,12.55/2/Condensador/c/azulA}{
+ \draw[equipo] (\x-1.37,1.65) rectangle (\x+1.37,4.93);
+ \node at (\x,3.97) {\textbf{E-\id}\\[2pt]\nombre\\[2pt]$T_{\temp}$};
+ \draw[line width=1pt,\colorlinea,rounded corners=2pt]
+  (\x-.87,2.91) -- (\x+.87,2.91) -- (\x+.87,2.61)
+   -- (\x-.87,2.61) -- (\x-.87,2.31) -- (\x+.87,2.31)
+   -- (\x+.87,2.01) -- (\x-.87,2.01);
+}
+% Aspiración, compresión, descarga y rechazo de calor.
+\draw[equipo,fill=white] (9,5.83) circle (.53);
+\draw[fill=fondo,draw=azulA,line width=.9pt]
+ (8.63,5.46)--(9.48,5.65)--(9.48,6.01)--(8.63,6.20)--cycle;
+\node[rotulo,below] at (9,5.23) {\textbf{K-1}\\Compresor};
+\draw[frio] (5.45,4.93) |- node[pos=.75,above,rotulo]{Aspiración} (8.47,5.83);
+\draw[tuberia] (9.53,5.83) -- node[above,rotulo]{Descarga} (12.55,5.83) -- (12.55,4.93);
+\draw[energia] (9,7.12) -- node[rotulo,right] {$P$} (9,6.36);
+\node[rotulo,above] at (9,7.12) {Potencia modulada por $H_\infty$};
+\draw[energia] (13.92,3.29) -- node[above,rotulo] {$Q_c$} (15.61,3.29);
+\node[rotulo,below] at (14.98,3.29) {Ambiente};
+% Expansión y retorno al evaporador.
+\draw[tuberia] (12.55,1.65) |- (9.45,.72);
+\draw[draw=azulA,line width=1pt,fill=white]
+ (8.55,.4)--(8.55,1.04)--(9.45,.4)--(9.45,1.04)--cycle;
+\node[rotulo,above] at (9,1.1) {Expansión};
+\draw[frio] (8.55,.72) -| (5.45,1.65);
+\node[text=azulA] at (9,3.47) {$C_e\dot T_e=Q_{ge}-Q_e$};
+\node[text=azulA] at (9,2.78) {$Q_c=Q_e+P$};
+% Convenciones.
+\draw[borde,line width=.7pt] (0,.08) -- (15.61,.08);
+\draw[frio] (.87,-.42) -- (1.77,-.42) node[rotulo,right]{Baja presión};
+\draw[tuberia] (5.95,-.42) -- (6.85,-.42) node[rotulo,right]{Alta presión};
+\draw[energia] (10.94,-.42) -- (11.84,-.42) node[rotulo,right]{Flujo de energía};
+\end{tikzpicture}
+\end{document}
